@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дім Під Ключ — ремонт квартир під ключ у Києві</title>
+<meta name="description" content="Ремонт квартир під ключ у Києві: фіксована ціна в договорі, кошторис за 24 години, фотозвіт щотижня, гарантія 3 роки. Калькулятор вартості онлайн.">
+<meta property="og:title" content="Дім Під Ключ — ремонт квартир під ключ у Києві">
+<meta property="og:image" content="static/p/img/dimpk/hero-1600.webp">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/p/css/dimpk.css?v=7">
+</head>
+<body><script>window.STATIC = {"calc": {"min": 20, "max": 200, "types": {"cosmetic": {"label": "Косметичний ремонт", "rate": 9000}, "capital": {"label": "Капітальний ремонт", "rate": 15000}, "designer": {"label": "Дизайнерський ремонт", "rate": 22000}}, "options": {"demolition": {"label": "Демонтаж", "rate": 1200}, "electric": {"label": "Електрика", "rate": 2500}, "plumbing": {"label": "Сантехніка", "rate": 2200}, "ceilings": {"label": "Стелі", "rate": 1500}, "tiling": {"label": "Плитка", "rate": 1800}}}};</script>
+
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top">
+      <span class="logo__mark">ДП</span>
+      <span class="logo__txt">Дім Під Ключ<em>ремонт квартир · Київ</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#modules">Послуги</a><a href="#process">Процес</a><a href="#control">Контроль</a>
+      <a href="#estimate">Кошторис</a><a href="#lead">Заявка</a>
+    </nav>
+    <div class="hdr__cta">
+      <a class="phone" href="tel:+380738640064">+380 73 864 00 64</a>
+      <a class="btn btn--sm" href="#lead">Викликати замірника</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow"><i></i>Працюємо по Києву · 7 років</p>
+        <h1>Ремонт квартири<br><b>з контролем у смартфоні</b></h1>
+        <p class="hero__lead">Фіксована ціна в договорі, кошторис за 24 години після заміру, фотозвіт щотижня.
+          Ви бачите кожен етап, кожну витрату й кожну трасу — онлайн, навіть якщо ви за кордоном.</p>
+        <div class="hero__btns">
+          <a class="btn" href="#calc">Порахувати вартість</a>
+          <a class="btn btn--ghost" href="#estimate">Подивитись кошторис</a>
+        </div>
+        <div class="kpis">
+          <div><b>24 год</b><span>на кошторис після заміру</span></div>
+          <div><b>0 ₴</b><span>прихованих доплат по ходу</span></div>
+          <div><b>3 роки</b><span>гарантія на роботи</span></div>
+        </div>
+      </div>
+
+      <div class="term" id="calc">
+        <div class="term__bar"><span></span><span></span><span></span><p>Калькулятор кошторису</p></div>
+        <div class="term__body">
+          <label class="fld">
+            <span class="fld__lbl">Площа квартири <b id="areaOut">60 м²</b></span>
+            <input type="range" id="area" min="20" max="200" step="5" value="60">
+          </label>
+          <fieldset class="fld" style="border:0;padding:0;margin:0 0 18px">
+            <legend class="fld__lbl" style="margin-bottom:9px">Тип ремонту</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="work_type" value="cosmetic"><span>Косметичний</span></label>
+              <label class="pill"><input type="radio" name="work_type" value="capital" checked><span>Капітальний</span></label>
+              <label class="pill"><input type="radio" name="work_type" value="designer"><span>Дизайнерський</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fld" style="border:0;padding:0;margin:0">
+            <legend class="fld__lbl" style="margin-bottom:9px">Що включити</legend>
+            <div class="pills">
+              <label class="pill"><input type="checkbox" name="options" value="demolition" checked><span>Демонтаж</span></label>
+              <label class="pill"><input type="checkbox" name="options" value="electric" checked><span>Електрика</span></label>
+              <label class="pill"><input type="checkbox" name="options" value="plumbing" checked><span>Сантехніка</span></label>
+              <label class="pill"><input type="checkbox" name="options" value="ceilings"><span>Стелі</span></label>
+              <label class="pill"><input type="checkbox" name="options" value="tiling"><span>Плитка</span></label>
+            </div>
+          </fieldset>
+
+          <div class="term__rows">
+            <div class="term__row"><span>Роботи × площа</span><b id="rowBase">—</b></div>
+            <div class="term__row"><span>Опції</span><b id="rowOpts">—</b></div>
+            <div class="term__row"><span>Орієнтир</span><b id="rowMid">—</b></div>
+          </div>
+
+          <div class="term__total">
+            <p>Діапазон</p>
+            <b><span id="low">—</span> – <span id="high">—</span> ₴</b>
+          </div>
+          <a class="btn btn--wide" href="#lead" id="calcToLead">Передати кошторис</a>
+          <p class="term__note" id="calcNote">Рахуємо за цінами 2026 · без меблів і техніки</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="modules">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="mono">01 / Послуги</p>
+        <h2>Модулі робіт</h2>
+        <p class="sub">Можна взяти повний цикл, а можна окремий модуль — рахуємо за фактичний обсяг,
+          без «мінімальної суми замовлення».</p>
+      </div>
+      <div class="mods">
+        <article class="mod rv"><span class="mod__n">M-01</span><h3>Ремонт під ключ</h3>
+          <p>Чорнові й чистові роботи, інженерія, фінальне прибирання. Один договір — одна відповідальність.</p>
+          <div class="mod__price"><span>від</span><b>15 000 ₴/м²</b></div></article>
+        <article class="mod rv"><span class="mod__n">M-02</span><h3>Косметичний ремонт</h3>
+          <p>Стіни, стелі, підлога, двері. Без перепланування і без пилу в під'їзді.</p>
+          <div class="mod__price"><span>від</span><b>9 000 ₴/м²</b></div></article>
+        <article class="mod rv"><span class="mod__n">M-03</span><h3>Інженерія</h3>
+          <p>Електрика, щити, тепла підлога, розводка води. Кожна траса — з фотофіксацією до закриття.</p>
+          <div class="mod__price"><span>від</span><b>2 500 ₴/м²</b></div></article>
+        <article class="mod rv"><span class="mod__n">M-04</span><h3>Санвузол під ключ</h3>
+          <p>Гідроізоляція, плитка, інсталяція, вентиляція. Окремий модуль, якщо потрібна тільки ванна.</p>
+          <div class="mod__price"><span>від</span><b>28 000 ₴</b></div></article>
+        <article class="mod rv"><span class="mod__n">M-05</span><h3>Дизайн і 3D-проєкт</h3>
+          <p>Планування, розгортки, підбір матеріалів. Ви бачите результат до першого мішка цементу.</p>
+          <div class="mod__price"><span>від</span><b>900 ₴/м²</b></div></article>
+        <article class="mod rv"><span class="mod__n">M-06</span><h3>Офіси та комерція</h3>
+          <p>Робота в неробочі години, щоб бізнес не зупинявся. Проєкт під метраж і графік оренди.</p>
+          <div class="mod__price"><span></span><b>за проєктом</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="mono">02 / Процес</p>
+        <h2>Пайплайн від заявки до гарантії</h2>
+        <p class="sub">Кожен етап має строк і точку контролю. Нічого не «вирішується по телефону» —
+          усе фіксуємо письмово.</p>
+      </div>
+      <div class="pipe">
+        <div class="step rv"><span class="step__dot"></span><h3>Заявка</h3>
+          <p>Дзвінок або форма. Уточнюємо площу, стан, задачу і бюджетну рамку.</p>
+          <p class="step__sla">Відповідь ≤ 15 хв</p></div>
+        <div class="step rv"><span class="step__dot"></span><h3>Замір і кошторис</h3>
+          <p>Виїзд замірника, лазерні обміри, кошторис по позиціях з цінами.</p>
+          <p class="step__sla">Кошторис ≤ 24 год</p></div>
+        <div class="step rv"><span class="step__dot"></span><h3>Роботи</h3>
+          <p>Графік по етапах, фотозвіт щотижня, приховані роботи — з фото до закриття.</p>
+          <p class="step__sla">Звіт щочетверга</p></div>
+        <div class="step rv"><span class="step__dot"></span><h3>Здача і гарантія</h3>
+          <p>Приймання за чек-листом, усунення зауважень, гарантійний талон.</p>
+          <p class="step__sla">Гарантія 3 роки</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="control">
+    <div class="wrap ctrl">
+      <div>
+        <p class="mono">03 / Контроль</p>
+        <h2>Що ви бачите під час ремонту</h2>
+        <p class="sub">Панель об'єкта в Telegram: кошторис, графік, фото, документи. Без «приїдьте
+          подивіться самі».</p>
+        <ul class="ticks">
+          <li>Фотозвіт по кожному етапу — з датою й підписом, що саме зроблено</li>
+          <li>Кошторис у таблиці: план / факт по кожній позиції</li>
+          <li>Графік робіт і дата здачі — з першого дня, а не «орієнтовно»</li>
+          <li>Договір, додаткові угоди й чеки на матеріали — в одному місці</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel rv">
+          <div class="panel__head"><p>Об'єкт · 62 м² · капітальний</p><b>онлайн</b></div>
+          <div class="prow"><div><h3>Фотозвіт</h3><p>електрика, 3-й тиждень</p></div><b>+18 фото</b></div>
+          <div class="prow"><div><h3>Кошторис</h3><p>план / факт</p></div><b>1 500 400 ₴</b></div>
+          <div class="prow"><div><h3>Графік</h3><p>здача 12.02</p></div><b>у строк</b></div>
+          <div class="prow"><div><h3>Документи</h3><p>договір, чеки</p></div><b>4 файли</b></div>
+        </div>
+        <figure class="shot rv" style="margin-top:16px">
+          <picture>
+            <source type="image/webp" srcset="static/p/img/dimpk/room-600.webp 600w, static/p/img/dimpk/room-900.webp 900w" sizes="(max-width:640px) 100vw, 40vw">
+            <img src="static/p/img/dimpk/room-900.webp" alt="Вітальня після ремонту" width="900" height="600" loading="lazy" decoding="async">
+          </picture>
+          <span class="shot__tag">Об'єкт · здано</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="estimate">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="mono">04 / Кошторис</p>
+        <h2>Як виглядає кошторис</h2>
+        <p class="sub">Приклад для 62 м², капітальний ремонт. У реальному кошторисі — така сама
+          таблиця, але з вашими обсягами і матеріалами.</p>
+      </div>
+      <div class="inv">
+        <table>
+          <thead><tr><th>Позиція</th><th>Обсяг</th><th>Ціна</th><th>Сума</th></tr></thead>
+          <tbody>
+            <tr><td>Роботи під ключ</td><td>62 м²</td><td>15 000 ₴/м²</td><td>930 000 ₴</td></tr>
+            <tr><td>Демонтаж і вивіз</td><td>62 м²</td><td>1 200 ₴/м²</td><td>74 400 ₴</td></tr>
+            <tr><td>Електрика під ключ</td><td>62 м²</td><td>2 500 ₴/м²</td><td>155 000 ₴</td></tr>
+            <tr><td>Сантехніка та розводка</td><td>62 м²</td><td>2 200 ₴/м²</td><td>136 400 ₴</td></tr>
+            <tr><td>Стелі та освітлення</td><td>62 м²</td><td>1 500 ₴/м²</td><td>93 000 ₴</td></tr>
+            <tr><td>Плитка та санвузол</td><td>62 м²</td><td>1 800 ₴/м²</td><td>111 600 ₴</td></tr>
+          </tbody>
+        </table>
+        <div class="inv__sum"><span>Разом · орієнтир</span><b>1 500 400 ₴</b></div>
+      </div>
+      <p class="term__note" style="margin-top:14px">Суми без меблів і техніки. Фінальна ціна фіксується
+        в договорі після заміру; зміни — тільки з вашої письмової згоди.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec__head"><p class="mono">05 / Питання</p><h2>Коротко про головне</h2></div>
+      <div class="faq">
+        <details class="rv"><summary>Скільки триває ремонт 60–80 м²?</summary><p>Капітальний під ключ — 8–12 тижнів, косметичний — 4–6. Графік з датами прописуємо в договорі до початку робіт; про зсув попереджаємо заздалегідь, а не в день здачі.</p></details>
+        <details class="rv"><summary>Чи можна замовити лише частину робіт?</summary><p>Так. Часто беруть окремий модуль: санвузол, електрику або фінішне оздоблення після іншої бригади. Ціну рахуємо за фактичний обсяг, без мінімальної суми.</p></details>
+        <details class="rv"><summary>Хто закуповує матеріали?</summary><p>Два варіанти: ми закуповуємо за вашим бюджетом і надсилаємо чеки, або ви купуєте самі — тоді даємо список з кількістю й посиланнями.</p></details>
+        <details class="rv"><summary>Як відбувається оплата?</summary><p>По етапах, після приймання кожного. Аванс — тільки на матеріали першої черги. Ніяких «70% наперед».</p></details>
+        <details class="rv"><summary>Що входить у гарантію?</summary><p>3 роки на роботи, 1 рік на інженерні системи. Якщо щось потребує переробки — робимо за свій рахунок, без «це не ми». Гарантія в договорі.</p></details>
+        <details class="rv"><summary>Працюєте, якщо замовник за кордоном?</summary><p>Так, близько третини клієнтів — за кордоном. Фотозвіт і відеодзвінки з об'єкта щотижня, документи в електронному вигляді, оплата за етапами онлайн.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lead">
+    <div class="wrap lead">
+      <div>
+        <p class="mono">06 / Заявка</p>
+        <h2 style="margin:10px 0 12px">Безкоштовний виїзд замірника</h2>
+        <p class="sub">Залиште номер — зателефонуємо протягом 15 хвилин у робочий час, уточнимо
+          деталі й узгодимо зручний час заміру.</p>
+        <div class="lead__contacts">
+          <a href="tel:+380738640064">+380 73 864 00 64</a>
+          <p>вул. Закревського Миколи, 29А, оф. 2 · Київ, 02217</p>
+          <p>Пн–Сб, 9:00–19:00</p>
+        </div>
+      </div>
+      <div>
+        <form class="form" id="leadForm" novalidate>
+          <div class="row">
+            <label>Як до вас звертатися *<input type="text" name="name" placeholder="Олена" autocomplete="name" required maxlength="60"></label>
+            <label>Телефон *<input type="tel" name="phone" placeholder="+380 __ ___ __ __" autocomplete="tel" inputmode="tel" required></label>
+          </div>
+          <label>Що плануєте<textarea name="comment" rows="3" maxlength="1000" placeholder="Наприклад: капітальний ремонт двокімнатної, 62 м², новобудова"></textarea></label>
+          <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="chk"><input type="checkbox" name="consent" required>
+            <span>Погоджуюсь на обробку персональних даних для зв'язку щодо ремонту</span></label>
+          <p class="form__err" id="formErr" hidden></p>
+          <button class="btn btn--wide" type="submit" id="leadBtn">Надіслати заявку</button>
+          <p class="term__note" style="text-align:center">Тільки дзвінок за заявкою. Без розсилок.</p>
+        </form>
+        <div class="done" id="leadDone" hidden>
+          <i>✓</i><h3>Заявку прийнято</h3>
+          <p id="doneText">Дякуємо! Зателефонуємо протягом 15 хвилин у робочий час.</p>
+          <a class="btn btn--ghost btn--sm" href="tel:+380738640064">Або зателефонуйте: +380 73 864 00 64</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div>
+      <a class="logo" href="#top"><span class="logo__mark">ДП</span>
+        <span class="logo__txt">Дім Під Ключ<em>ремонт квартир · Київ</em></span></a>
+      <p style="margin-top:14px;max-width:38ch">вул. Закревського Миколи, 29А, оф. 2 · Пн–Сб 9:00–19:00<br>
+        <a href="tel:+380738640064" style="color:var(--lime)">+380 73 864 00 64</a></p>
+    </div>
+    <nav><a href="#modules">Послуги</a><a href="#process">Процес</a><a href="#estimate">Кошторис</a><a href="#lead">Заявка</a></nav>
+    <p class="mono" style="max-width:34ch;line-height:1.7">Демо-версія сайту для компанії.<br>Калькулятор і форма працюють по-справжньому.</p>
+  </div>
+</footer>
+
+<div class="mbar"><a href="tel:+380738640064">Подзвонити</a><a href="#lead">Залишити заявку</a></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const money = new Intl.NumberFormat('uk-UA');
+  const area = $('#area'), areaOut = $('#areaOut');
+
+  const state = () => ({
+    area: Number(area.value),
+    work_type: ($('input[name=work_type]:checked') || {}).value || 'capital',
+    options: $$('input[name=options]:checked').map(i => i.value),
+  });
+
+  async function recalc() {
+    const st = state();
+    areaOut.textContent = st.area + ' м²';
+    const S = window.STATIC;
+    if (S && S.calc) {
+      const c = S.calc;
+      const t = c.types[st.work_type] || c.types.capital;
+      const extra = st.options.reduce((a, o) => a + ((c.options[o] || {}).rate || 0), 0);
+      const mid = st.area * (t.rate + extra);
+      paint({ size: st.area, work_label: t.label, base_rate: t.rate, opts_rate: extra,
+              mid: Math.floor(mid / 100) * 100,
+              low: Math.floor(mid * 0.9 / 100) * 100,
+              high: Math.floor(mid * 1.15 / 100) * 100 }, st);
+      return;
+    }
+    try {
+      const r = await fetch('/api/dimpk/estimate', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(st),
+      });
+      const d = await r.json();
+      paint(d, st);
+    } catch {
+      $('#calcNote').textContent = 'Не вдалось порахувати — зателефонуйте, порахуємо вручну';
+    }
+  }
+
+  function paint(d, st) {
+    $('#low').textContent = money.format(d.low);
+    $('#high').textContent = money.format(d.high);
+    const sq = d.size != null ? d.size : (d.area || st.area);
+    $('#rowBase').textContent = money.format(sq * d.base_rate) + ' ₴';
+    $('#rowOpts').textContent = '+' + money.format(sq * d.opts_rate) + ' ₴';
+    $('#rowMid').textContent = money.format(d.mid) + ' ₴';
+    $('#calcNote').textContent = d.work_label + ' · ' + sq + ' м² · рахуємо за цінами 2026';
+    window.__calc = d;
+  }
+
+  area?.addEventListener('input', recalc);
+  $$('input', $('#calc')).forEach(i => i.addEventListener('change', recalc));
+  recalc();
+
+  $('#calcToLead')?.addEventListener('click', () => {
+    const d = window.__calc;
+    if (!d) return;
+    const box = $('#formErr');
+    setTimeout(() => $('#leadForm input[name=name]').focus({ preventScroll: true }), 400);
+    const note = document.createElement('p');
+    note.className = 'term__note';
+    note.id = 'calcAttached';
+    note.textContent = 'До заявки додамо кошторис: ' + d.work_label + ', ' + d.area + ' м² — ' +
+      money.format(d.low) + '–' + money.format(d.high) + ' ₴';
+    const old = $('#calcAttached'); if (old) old.remove();
+    $('#leadForm').insertBefore(note, $('#leadForm button'));
+  });
+
+  const phone = $('#leadForm input[name=phone]');
+  const fmt = (v) => {
+    let d = v.replace(/\D/g, '');
+    if (d.startsWith('380')) d = d.slice(2); else if (d.startsWith('80')) d = d.slice(1); else if (d.startsWith('0')) d = d.slice(1);
+    d = d.slice(0, 9);
+    let o = '+380';
+    if (d.length) o += ' ' + d.slice(0, 2);
+    if (d.length > 2) o += ' ' + d.slice(2, 5);
+    if (d.length > 5) o += ' ' + d.slice(5, 7);
+    if (d.length > 7) o += ' ' + d.slice(7, 9);
+    return o;
+  };
+  phone?.addEventListener('focus', () => { if (!phone.value) phone.value = '+380 '; });
+  phone?.addEventListener('input', () => { phone.value = fmt(phone.value); });
+
+  const form = $('#leadForm'), err = $('#formErr');
+  form?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    err.hidden = true;
+    const fd = new FormData(form);
+    const payload = {
+      name: (fd.get('name') || '').toString().trim(),
+      phone: (fd.get('phone') || '').toString().trim(),
+      comment: (fd.get('comment') || '').toString().trim(),
+      company: (fd.get('company') || '').toString(),
+      consent: fd.get('consent') === 'on',
+      ...state(), source: 'dimpk',
+    };
+    if (payload.name.length < 2) { err.hidden = false; err.textContent = 'Вкажіть ім\'я'; return; }
+    const digits = payload.phone.replace(/\D/g, '');
+    if (digits.length !== 12) { err.hidden = false; err.textContent = 'Телефон у форматі +380 XX XXX XX XX'; return; }
+    if (!payload.consent) { err.hidden = false; err.textContent = 'Потрібна згода на обробку даних'; return; }
+    const btn = $('#leadBtn'); btn.disabled = true; const prev = btn.textContent; btn.textContent = 'Надсилаємо…';
+    try {
+      if (window.STATIC) {
+        try {
+          const store = JSON.parse(localStorage.getItem('demo_leads') || '[]');
+          store.push({ ...payload, slug: 'dimpk', at: new Date().toISOString() });
+          localStorage.setItem('demo_leads', JSON.stringify(store));
+        } catch {}
+        form.hidden = true; $('#leadDone').hidden = false;
+        $('#leadDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const r = await fetch('/api/dimpk/leads', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || 'Не вдалось надіслати');
+      form.hidden = true; $('#leadDone').hidden = false;
+      $('#leadDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (ex) {
+      err.hidden = false; err.textContent = ex.message || 'Помилка мережі';
+      btn.disabled = false; btn.textContent = prev;
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: .08 });
+    $$('.rv').forEach(el => io.observe(el));
+  } else $$('.rv').forEach(el => el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
