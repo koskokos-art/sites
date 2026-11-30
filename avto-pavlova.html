@@ -4,120 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шиномонтаж на Академіка Павлова — Шиномонтаж у Харків. Ціни та запис</title>
-<meta name="description" content="Шиномонтаж у Харків: від 350 ₴ за колесо. Онлайн-запис, гарантія на роботи, 4.8 на Google (509 відгуків).">
+<meta name="description" content="Шиномонтаж у Харків: від 350 ₴ за колесо. Онлайн-запис, гарантія, 4.8 на Google (509 відгуків).">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#14171A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14171A;--paper:#FBFBF9;--muted:#6B7176;--line:#DEE1DF;--steel:#22404C;--rust:#A8461F}
+:root{
+  --ink:#14171A; --paper:#FBFBF9; --muted:#6B7176; --line:#DEE1DF;
+  --accent:#A8461F; --card:#FFFFFF; --lead:#414749;
+  --disp:Archivo, system-ui, sans-serif; --body:Inter, system-ui, sans-serif;
+  --head-track:-.028em;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 picture{display:block;height:100%}
 a{color:inherit;text-decoration:none}
 p{margin:0}
-h1,h2,h3{margin:0;font-family:Archivo,system-ui,sans-serif;font-weight:600;letter-spacing:-.028em;line-height:1.06}
-h1{font-size:clamp(30px,3.6vw,48px)}
-h2{font-size:clamp(25px,3vw,38px)}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:600;letter-spacing:var(--head-track);line-height:1.06}
+h1{font-size:clamp(29px,3.5vw,46px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,37px)}
 h3{font-size:17.5px;letter-spacing:-.01em}
 .wrap{max-width:1160px;margin:0 auto;padding:0 26px}
-.label{font-family:Archivo,system-ui,sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.label{font-family:var(--disp);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 section[id]{scroll-margin-top:70px}
 [hidden]{display:none!important}
+button,input,select,textarea{border-radius:0}
 
-.hdr{position:sticky;top:0;z-index:30;background:rgba(251,251,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+/* ── header ── */
+.hdr{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:var(--paper)}
+body.hdr-dark .hdr{background:var(--ink);border-bottom-color:var(--ink);color:#F4F1EA}
+body.hdr-dark .hdr .brand i,body.hdr-dark .hdr .nav{color:#B4B0A6}
+body.hdr-dark .hdr .nav a:hover{color:#fff}
+body.hdr-paper .hdr{background:var(--card)}
+body.hdr-accent .hdr{border-bottom:2px solid var(--ink)}
 .hdr__in{display:flex;align-items:center;gap:22px;height:62px}
-.brand{font-family:Archivo,sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.15}
+.brand{font-family:var(--disp);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.15}
 .brand i{display:block;font-style:normal;font-weight:400;font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-top:3px}
 .nav{margin-left:auto;display:flex;gap:22px;font-size:13.5px;color:#454B4F}
-.nav a:hover{color:var(--rust)}
-.tel{font-family:Archivo,sans-serif;font-size:14.5px;font-weight:600;white-space:nowrap}
-.tel:hover{color:var(--rust)}
+.nav a:hover{color:var(--accent)}
+.tel{font-family:var(--disp);font-size:14.5px;font-weight:600;white-space:nowrap}
+.tel:hover{color:var(--accent)}
 
-.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,3.4vw,52px);align-items:center;padding:clamp(26px,3.6vw,48px) 0 clamp(20px,2.6vw,34px)}
+/* ── hero ── */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,3.4vw,52px);align-items:center;
+  padding:clamp(26px,3.6vw,48px) 0 clamp(20px,2.6vw,34px)}
+body.hero-left .hero{grid-template-columns:.98fr 1.02fr}
+body.hero-left .hero__txt{order:2}
+body.hero-left .hero__fig{order:1}
+body.hero-band .hero{grid-template-columns:1fr;padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(24px,3vw,40px);row-gap:clamp(20px,2.6vw,34px)}
+body.hero-band .hero__fig{aspect-ratio:21/8;margin:0}
+body.hero-band .hero__txt{max-width:820px}
 .hero__txt h1{margin:12px 0 16px}
-.hero__txt h1 em{font-style:normal;color:var(--rust)}
-.hero__lead{color:#414749;font-size:16.5px;max-width:46ch}
-.facts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);padding:7px 12px;font-size:13px;color:#3C4245;background:#fff}
-.facts b{font-family:Archivo,sans-serif;font-weight:600}
-.hero__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#DDE0DE;border:1px solid var(--line)}
-.hero__img img{width:100%;height:100%;object-fit:cover}
-.hero__tag{position:absolute;left:0;bottom:0;background:var(--ink);color:#F7F6F2;padding:8px 13px;font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.hero__txt h1 em{font-style:normal;color:var(--accent)}
+.hero__lead{color:var(--lead);font-size:16.5px;max-width:46ch}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);padding:7px 12px;font-size:13px;color:var(--lead);background:var(--card)}
+.facts b{font-family:var(--disp);font-weight:600}
+.hero__fig{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--line);border:1px solid var(--line)}
+.hero__fig img{width:100%;height:100%;object-fit:cover}
+.hero__tag{position:absolute;left:0;bottom:0;background:var(--ink);color:#F7F6F2;padding:8px 13px;
+  font-family:var(--disp);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
 
-/* booking card */
-.book{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);padding:22px clamp(18px,2.4vw,28px);display:grid;gap:12px;max-width:800px;margin:0 auto}
-.book h3{font-size:15px;text-transform:uppercase;letter-spacing:.12em}
+/* ── booking ── */
+.book{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);
+  padding:22px clamp(18px,2.4vw,28px);display:grid;gap:12px;max-width:800px;margin:0 auto}
+.book h3{font-size:14.5px;text-transform:uppercase;letter-spacing:.12em;font-family:var(--disp)}
 .slots{display:flex;gap:6px;flex-wrap:wrap}
 .slot{position:relative;cursor:pointer}
 .slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.slot span{display:block;padding:8px 11px;border:1px solid var(--line);font-size:13px;font-family:Archivo,sans-serif}
+.slot span{display:block;padding:8px 11px;border:1px solid var(--line);font-size:13px;font-family:var(--disp);background:var(--paper)}
 .slot input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
-.fld{display:grid;gap:6px;font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.fld input,.fld select{width:100%;border:1px solid var(--line);background:#fff;padding:11px 12px;font:15px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.fld{display:grid;gap:6px;font-family:var(--disp);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select{width:100%;border:1px solid var(--line);background:#fff;padding:11px 12px;
+  font:15px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
 .fld input:focus,.fld select:focus{outline:none;border-color:var(--ink)}
-button,input,select,textarea{border-radius:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#F8F6F1;border:1px solid var(--ink);border-radius:0;
-  padding:14px 22px;font-family:Archivo,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
-.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#F8F6F1;
+  border:1px solid var(--ink);padding:14px 22px;font-family:var(--disp);font-size:14px;font-weight:600;cursor:pointer;transition:.18s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
 .btn--wide{width:100%}
-.btn--ghost{background:transparent;color:var(--ink);border-color:#C9CDCA}
-.btn--ghost:hover{background:var(--ink);color:#F8F6F1;border-color:var(--ink)}
-.chk{display:flex!important;flex-direction:row;gap:9px;align-items:flex-start;font-family:Inter,sans-serif;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.45;cursor:pointer}
-.chk input{appearance:none;width:15px;height:15px;border:1px solid #C4C8C5;flex:0 0 auto;margin-top:2px;position:relative}
+body.btn-round .btn{border-radius:999px}
+body.btn-round .book{border-radius:6px}
+body.btn-round .facts li{border-radius:999px}
+body.btn-round .slot span{border-radius:4px}
+body.btn-round .fld input,body.btn-round .fld select{border-radius:4px}
+body.btn-round .hero__fig{border-radius:4px}
+body.btn-round .price{border-radius:4px}
+.chk{display:flex!important;flex-direction:row;gap:9px;align-items:flex-start;font-family:var(--body);font-size:11.5px;
+  letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.45;cursor:pointer}
+.chk input{appearance:none;width:15px;height:15px;border:1px solid var(--line);flex:0 0 auto;margin-top:2px;position:relative;background:#fff}
 .chk input:checked{background:var(--ink);border-color:var(--ink)}
-.chk input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(40deg)}
+.chk input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
+  border-right:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(40deg)}
 .err{font-size:12.5px;color:#8E2A1F;background:#F8EDEA;padding:9px 11px}
-.done{border:1px solid var(--line);background:#fff;padding:30px 22px;text-align:center;display:grid;gap:8px;justify-items:center}
-.done b{font-family:Archivo,sans-serif;font-size:18px}
+.done{border:1px solid var(--line);background:var(--card);padding:30px 22px;text-align:center;display:grid;gap:8px;justify-items:center}
+.done b{font-family:var(--disp);font-size:18px}
 
-/* price table */
-.sec{padding:clamp(42px,5vw,76px) 0;border-top:1px solid var(--line)}
-.sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;margin-bottom:clamp(20px,2.6vw,34px)}
+/* ── sections ── */
+.sec{padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line)}
+.sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;margin-bottom:clamp(18px,2.4vw,32px)}
 .sec__head h2{margin-top:9px}
-.sec__sub{color:#4A5053;font-size:15px;max-width:36ch;text-align:right}
-.price{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
-.price th{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-  text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:500}
-.price td{padding:13px 16px;border-bottom:1px solid #EDEFEE;font-size:15px;vertical-align:top}
-.price tr:last-child td{border-bottom:0}
-.price td:last-child{text-align:right;font-family:Archivo,sans-serif;font-weight:600;white-space:nowrap}
-.price small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.sec__sub{color:var(--lead);font-size:15px;max-width:36ch;text-align:right}
 
-/* why */
+/* ── prices: три стилі ── */
+.price{border:1px solid var(--line);background:var(--card)}
+.price__head{display:none;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);
+  font-family:var(--disp);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.price__row{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:13px 16px;border-bottom:1px solid var(--line)}
+.price__row:last-child{border-bottom:0}
+.price__name{font-size:15px}
+.price__name small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.4}
+.price__val{font-family:var(--disp);font-weight:600;white-space:nowrap;font-size:15px}
+body.price-table .price__head{display:flex}
+body.price-table .price__val{min-width:120px;text-align:right}
+body.price-rows .price{border:0;background:transparent;border-top:1px solid var(--ink)}
+body.price-rows .price__row{border-bottom:1px dotted var(--line);padding:14px 0;background:transparent}
+body.price-rows .price__val{font-size:16.5px}
+body.price-cards .price{border:0;background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.price-cards .price__row{border:1px solid var(--line);background:var(--card);display:grid;gap:6px;padding:16px 18px}
+body.price-cards .price__val{font-size:19px;color:var(--accent)}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* ── why ── */
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,30px)}
 .why div{border-top:1px solid var(--ink);padding-top:13px}
-.why b{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.16em;color:var(--rust)}
+body.btn-round .why div{border-top:2px solid var(--accent)}
+.why b{font-family:var(--disp);font-size:11px;letter-spacing:.16em;color:var(--accent)}
 .why h3{margin:8px 0 6px}
-.why p{font-size:14.5px;color:#4A5053}
+.why p{font-size:14.5px;color:var(--lead)}
 
-/* gallery */
+/* ── gallery ── */
 .gal{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(12px,1.8vw,22px)}
-.gal figure{margin:0;position:relative;overflow:hidden;background:#DDE0DE;border:1px solid var(--line)}
+.gal figure{margin:0;position:relative;overflow:hidden;background:var(--line);border:1px solid var(--line)}
 .gal figure:first-child{grid-row:span 2}
 .gal img{width:100%;height:100%;object-fit:cover}
 .gal figcaption{position:absolute;left:0;bottom:0;background:rgba(20,23,26,.86);color:#F2F0EB;padding:6px 10px;font-size:11.5px}
 
-/* faq */
+/* ── faq ── */
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:17px 0;font-family:Archivo,sans-serif;font-size:16px;font-weight:500;
+.faq summary{list-style:none;cursor:pointer;padding:17px 0;font-family:var(--disp);font-size:16px;font-weight:500;
   display:flex;justify-content:space-between;gap:14px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--rust);font-size:18px;transition:transform .25s}
+.faq summary::after{content:"+";color:var(--accent);font-size:18px;transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{color:#4A5053;font-size:14.5px;padding:0 34px 18px 0;max-width:68ch}
+.faq p{color:var(--lead);font-size:14.5px;padding:0 34px 18px 0;max-width:68ch}
 
-/* contacts */
+/* ── contacts ── */
 .cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.6vw,56px);align-items:start}
 .cont dl{margin:18px 0 0;display:grid;gap:12px}
-.cont dt{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cont dt{font-family:var(--disp);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .cont dd{margin:2px 0 0;font-size:15.5px}
-.cont dd a{font-family:Archivo,sans-serif;font-size:19px;font-weight:600}
-.cont dd a:hover{color:var(--rust)}
+.cont dd a{font-family:var(--disp);font-size:19px;font-weight:600}
+.cont dd a:hover{color:var(--accent)}
 
 .ftr{background:var(--ink);color:#B4B9B7;padding:34px 0 54px;font-size:13.5px}
 .ftr__in{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
@@ -127,22 +168,25 @@ button,input,select,textarea{border-radius:0}
 
 @media(max-width:960px){
   .nav{display:none}
-  .hero{grid-template-columns:1fr;gap:22px}
+  .hero,body.hero-left .hero{grid-template-columns:1fr;gap:22px}
+  body.hero-left .hero__txt{order:0}
+  body.hero-band .hero__fig{display:none}
   .sec__head{flex-direction:column;align-items:flex-start}
   .sec__sub{text-align:left}
   .why{grid-template-columns:1fr}
   .gal,.cont{grid-template-columns:1fr}
+  body.price-cards .price{grid-template-columns:1fr}
   .gal figure:first-child{grid-row:auto}
 }
 @media(max-width:600px){
   .wrap{padding:0 17px}
-  .hero__img{aspect-ratio:16/10}
-  .price td,.price th{padding:11px 12px}
+  .hero__fig{aspect-ratio:16/10}
+  .price__row{padding:12px 13px}
   .tel{font-size:13.5px}
 }
 </style>
 </head>
-<body><script>window.STATIC = {};</script>
+<body class="hdr-light hero-right price-table btn-sharp"><script>window.STATIC = {};</script>
 
 
 <header class="hdr">
@@ -163,15 +207,13 @@ button,input,select,textarea{border-radius:0}
         <li><b>4 колеса</b> ≈40 хвилин</li><li><b>Гарантія</b> 14 днів</li><li><b>Оплата</b> картка / готівка</li>
       </ul>
     </div>
-    <div>
-      <figure class="hero__img">
-        <picture>
-          <source type="image/webp" srcset="static/p/img/motor/hero-900.webp 900w" sizes="(max-width:960px) 100vw, 48vw">
-          <img src="static/p/img/motor/hero-900.webp" alt="Шиномонтаж у Харків" width="900" height="675" fetchpriority="high">
-        </picture>
-        <span class="hero__tag">Сезон 2026</span>
-      </figure>
-    </div>
+    <figure class="hero__fig">
+      <picture>
+        <source type="image/webp" srcset="static/p/img/auto/a4-900.webp 900w" sizes="(max-width:960px) 100vw, 48vw">
+        <img src="static/p/img/auto/a4-900.webp" alt="Шиномонтаж у Харків" width="900" height="675" fetchpriority="high">
+      </picture>
+      <span class="hero__tag">Сезон 2026</span>
+    </figure>
   </section>
 
   <section class="wrap" style="padding-bottom:clamp(26px,3vw,40px)">
@@ -206,29 +248,48 @@ button,input,select,textarea{border-radius:0}
     <div class="wrap">
       <div class="sec__head">
         <div><p class="label">01 — Ціни</p><h2>Скільки коштує</h2></div>
-        <p class="sec__sub">Ціни за роботу, без «сюрпризів» на касі. Матеріали називаємо до початку.</p>
+        <p class="sec__sub">Ціни за роботу. Матеріали називаємо до початку.</p>
       </div>
-      <table class="price">
-        <thead><tr><th>Послуга</th><th style="text-align:right">Ціна</th></tr></thead>
-        <tbody>
+      <div class="price">
+        <div class="price__head"><span>Послуга</span><span>Ціна</span></div>
         
-          <tr><td>Шиномонтаж R13–R15 (за колесо)<small>Демонтаж, монтаж, герметизація борту</small></td><td>350 ₴</td></tr>
+        <div class="price__row">
+          <div class="price__name">Шиномонтаж R13–R15 (за колесо)<small>Демонтаж, монтаж, герметизація борту</small></div>
+          <div class="price__val">350 ₴</div>
+        </div>
         
-          <tr><td>Шиномонтаж R16–R17 (за колесо)</td><td>400 ₴</td></tr>
+        <div class="price__row">
+          <div class="price__name">Шиномонтаж R16–R17 (за колесо)</div>
+          <div class="price__val">400 ₴</div>
+        </div>
         
-          <tr><td>Шиномонтаж R18–R20 (за колесо)<small>Низькопрофіль — за домовленістю</small></td><td>450 ₴</td></tr>
+        <div class="price__row">
+          <div class="price__name">Шиномонтаж R18–R20 (за колесо)<small>Низькопрофіль — за домовленістю</small></div>
+          <div class="price__val">450 ₴</div>
+        </div>
         
-          <tr><td>Балансування (за колесо)<small>На стенді, з роздруком</small></td><td>80 ₴</td></tr>
+        <div class="price__row">
+          <div class="price__name">Балансування (за колесо)<small>На стенді, з роздруком</small></div>
+          <div class="price__val">80 ₴</div>
+        </div>
         
-          <tr><td>Ремонт проколу<small>Джгут або латка — залежно від пошкодження</small></td><td>150 ₴</td></tr>
+        <div class="price__row">
+          <div class="price__name">Ремонт проколу<small>Джгут або латка — залежно від пошкодження</small></div>
+          <div class="price__val">150 ₴</div>
+        </div>
         
-          <tr><td>Правка литого диска<small>Після огляду на стенді</small></td><td>від 300 ₴</td></tr>
+        <div class="price__row">
+          <div class="price__name">Правка литого диска<small>Після огляду на стенді</small></div>
+          <div class="price__val">від 300 ₴</div>
+        </div>
         
-          <tr><td>Сезонне зберігання шин<small>Комплект, з маркуванням</small></td><td>1 200 ₴ / сезон</td></tr>
+        <div class="price__row">
+          <div class="price__name">Сезонне зберігання шин<small>Комплект, з маркуванням</small></div>
+          <div class="price__val">1 200 ₴ / сезон</div>
+        </div>
         
-        </tbody>
-      </table>
-      <p class="note">Ціни за роботу з одним колесом, якщо не вказано інше. Матеріали (грузики, вентилі, латки) називаємо до початку робіт.</p>
+      </div>
+      <p class="note">Ціни за роботу. Матеріали та запчастини узгоджуємо до початку — без доплат «по факту».</p>
     </div>
   </section>
 
@@ -236,7 +297,7 @@ button,input,select,textarea{border-radius:0}
     <div class="wrap">
       <div class="sec__head"><div><p class="label">02 — Чому ми</p><h2>Як ми працюємо</h2></div></div>
       <div class="why">
-        <div><b>01</b><h3>Запис на час</h3><p>Ви приїжджаєте до призначеного часу — машину беремо одразу, без «почекайте, ми зараз зайняті».</p></div><div><b>02</b><h3>Ціна до робіт</h3><p>Називаємо суму до початку. Якщо знайшлось щось ще — показуємо і питаємо, а не ставимо перед фактом.</p></div><div><b>03</b><h3>Гарантія 14 днів</h3><p>Якщо колесо почало підтравлювати — приїжджаєте, перевіряємо і виправляємо без оплати.</p></div>
+        <div><b>01</b><h3>Запис на час</h3><p>Ви приїжджаєте до призначеного часу — машину беремо одразу, без «почекайте, ми зараз зайняті».</p></div><div><b>02</b><h3>Ціна до робіт</h3><p>Називаємо суму до початку. Якщо знайшлось щось ще — показуємо і питаємо.</p></div><div><b>03</b><h3>Гарантія 14 днів</h3><p>Якщо колесо почало підтравлювати — приїжджаєте, перевіряємо і виправляємо без оплати.</p></div>
       </div>
     </div>
   </section>
@@ -245,8 +306,8 @@ button,input,select,textarea{border-radius:0}
     <div class="wrap">
       <div class="sec__head"><div><p class="label">03 — Робота</p><h2>Як це виглядає</h2></div></div>
       <div class="gal">
-        <figure><picture><source type="image/webp" srcset="static/p/img/motor/g1-900.webp 900w" sizes="(max-width:960px) 100vw, 56vw"><img src="static/p/img/motor/g1-600.webp" alt="Робота в сервісі" width="600" height="450" loading="lazy"></picture><figcaption>Сезонна черга</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="static/p/img/motor/g2-900.webp 900w" sizes="(max-width:960px) 100vw, 40vw"><img src="static/p/img/motor/g2-600.webp" alt="Обладнання" width="600" height="450" loading="lazy"></picture><figcaption>Балансувальний стенд</figcaption></figure>
+        <figure><picture><source type="image/webp" srcset="static/p/img/auto/a1-900.webp 900w" sizes="(max-width:960px) 100vw, 56vw"><img src="static/p/img/auto/a1-900.webp" alt="Монтаж" width="600" height="450" loading="lazy"></picture><figcaption>Монтаж</figcaption></figure>
+        <figure><picture><source type="image/webp" srcset="static/p/img/auto/a6-600.webp 900w" sizes="(max-width:960px) 100vw, 40vw"><img src="static/p/img/auto/a6-600.webp" alt="Балансувальний стенд" width="600" height="450" loading="lazy"></picture><figcaption>Балансувальний стенд</figcaption></figure>
       </div>
     </div>
   </section>
@@ -255,7 +316,7 @@ button,input,select,textarea{border-radius:0}
     <div class="wrap">
       <div class="sec__head"><div><p class="label">04 — Питання</p><h2>Коротко</h2></div></div>
       <div class="faq">
-        <details><summary>Скільки триває перевзуття комплекту?</summary><p>Комплект легкової машини — 30–50 хвилин разом із балансуванням. Позачергово — 2–3 години.</p></details><details><summary>Чи можна приїхати без запису?</summary><p>Можна, але в сезон (жовтень–листопад, березень–квітень) краще записатись: без запису черга 1–2 години.</p></details><details><summary>Робите правку литих дисків?</summary><p>Так, на стенді. Ціну називаємо після огляду — залежить від ступеня деформації.</p></details><details><summary>Зберігаєте шини на сезон?</summary><p>Так, комплект — 1 200 ₴ за сезон, маркуємо і зберігаємо в сухому приміщенні.</p></details>
+        <details><summary>Скільки триває перевзуття комплекту?</summary><p>Комплект легкової машини — 30–50 хвилин разом із балансуванням.</p></details><details><summary>Чи можна приїхати без запису?</summary><p>Можна, але в сезон краще записатись: без запису черга 1–2 години.</p></details><details><summary>Робите правку литих дисків?</summary><p>Так, на стенді. Ціну називаємо після огляду.</p></details><details><summary>Зберігаєте шини на сезон?</summary><p>Так, комплект — 1 200 ₴ за сезон, маркуємо і зберігаємо в сухому.</p></details>
       </div>
     </div>
   </section>
@@ -266,14 +327,14 @@ button,input,select,textarea{border-radius:0}
         <p class="label">05 — Контакти</p>
         <h2 style="margin:9px 0 6px">Де ми</h2>
         <dl>
-          <div><dt>Адреса</dt><dd>Харків, вул. Академіка Павлова (Салтівка)</dd></div>
+          <div><dt>Адреса</dt><dd>вул. Академіка Павлова, 30</dd></div>
           <div><dt>Телефон</dt><dd><a href="tel:+380960534554">+380 96 053 45 54</a></dd></div>
           <div><dt>Графік</dt><dd>Пн–Сб 8:00–20:00, Нд 9:00–17:00</dd></div>
         </dl>
         <p class="demo">Демо для Шиномонтаж на Академіка Павлова. Ціни прикладові, фото ілюстративні — замінимо на ваші після запуску.</p>
       </div>
       <div>
-        <a class="btn btn--wide" href="#book">Записатись онлайн</a>
+        <a class="btn btn--wide" href="#">Записатись онлайн</a>
       </div>
     </div>
   </section>
@@ -282,7 +343,7 @@ button,input,select,textarea{border-radius:0}
 <footer class="ftr">
   <div class="wrap ftr__in">
     <div><div class="brand">Шиномонтаж на Академіка Павлова<i>Шиномонтаж · Харків</i></div></div>
-    <div>Харків, вул. Академіка Павлова (Салтівка) · <a href="tel:+380960534554">+380 96 053 45 54</a></div>
+    <div>вул. Академіка Павлова, 30 · <a href="tel:+380960534554">+380 96 053 45 54</a></div>
     <div><a href="#prices">Ціни</a> · <a href="#book">Запис</a> · <a href="privacy.html">Політика конфіденційності</a></div>
   </div>
 </footer>
@@ -304,7 +365,8 @@ button,input,select,textarea{border-radius:0}
     const fd = new FormData(form);
     const payload = { name:(fd.get('name')||'').trim(), phone:(fd.get('phone')||'').trim(),
       comment: ((fd.get('service')||'') + ' · ' + (fd.get('time')||'')).trim(),
-      company: fd.get('company')||'', consent: fd.get('consent')==='on', source: slug };
+      company: fd.get('company')||'', consent: fd.get('consent')==='on',
+      source: slug + ':' + (document.body.dataset.key || '') };
     if (payload.name.length < 2) { err.hidden=false; err.textContent='Вкажіть імʼя'; return; }
     if (payload.phone.replace(/\D/g,'').length !== 12) { err.hidden=false; err.textContent='Телефон у форматі +380 XX XXX XX XX'; return; }
     if (!payload.consent) { err.hidden=false; err.textContent='Потрібна згода на обробку даних'; return; }
