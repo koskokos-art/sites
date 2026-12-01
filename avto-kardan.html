@@ -33,6 +33,46 @@ section[id]{scroll-margin-top:70px}
 [hidden]{display:none!important}
 button,input,select,textarea{border-radius:0}
 
+/* ── стиль modern ── */
+body.style-modern .hdr{backdrop-filter:blur(10px);background:rgba(255,255,255,.88);border-bottom:1px solid var(--line)}
+body.style-modern .hdr__in{height:68px}
+body.style-modern .hero{padding-top:clamp(30px,4vw,56px);gap:clamp(26px,4vw,64px)}
+body.style-modern .hero__txt h1 em{display:block}
+body.style-modern .hero__fig{border-radius:18px;border:0;box-shadow:0 30px 70px -40px rgba(15,18,20,.55)}
+body.style-modern .hero__tag{left:14px;bottom:14px;border-radius:999px;padding:7px 14px;background:rgba(15,18,20,.72);backdrop-filter:blur(6px);letter-spacing:.1em}
+body.style-modern .facts li{border-radius:999px;background:transparent;border-color:var(--line);color:var(--ink);font-weight:500}
+body.style-modern .book{border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -46px rgba(15,18,20,.5);padding:26px clamp(18px,2.6vw,32px);gap:14px}
+body.style-modern .book h3{letter-spacing:.02em;text-transform:none;font-size:17px;font-weight:700}
+body.style-modern .fld input,body.style-modern .fld select{border-radius:10px;padding:13px 14px;border-color:#DCDFE3;transition:border-color .15s,box-shadow .15s}
+body.style-modern .fld input:focus,body.style-modern .fld select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+body.style-modern .slot span{border-radius:10px;padding:9px 13px;font-weight:500}
+body.style-modern .btn{border-radius:12px;padding:15px 24px;font-weight:600;letter-spacing:0}
+body.style-modern .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -14px rgba(15,18,20,.6)}
+body.style-modern .price{border-radius:18px;border-color:var(--line);overflow:hidden}
+body.style-modern .price__head{background:var(--card);border-bottom:1px solid var(--line);letter-spacing:.12em}
+body.style-modern .price__row{transition:background .15s}
+body.style-modern .price__row:hover{background:var(--card)}
+body.style-modern .price__val{font-size:16px;font-weight:700}
+body.style-modern .sec{border-top:0;padding:clamp(44px,5.4vw,84px) 0}
+body.style-modern .sec + .sec{position:relative}
+body.style-modern .sec + .sec::before{content:"";position:absolute;top:0;left:26px;right:26px;height:1px;background:var(--line)}
+body.style-modern .why div{border-top:0;border-left:2px solid var(--line);padding:2px 0 2px 16px}
+body.style-modern .why b{letter-spacing:.14em}
+body.style-modern .gal figure{border-radius:16px;border:0;box-shadow:0 24px 50px -40px rgba(15,18,20,.5)}
+body.style-modern .gal figcaption{left:12px;bottom:12px;border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
+body.style-modern .faq details{background:transparent}
+body.style-modern .faq summary{padding:19px 0;font-size:16.5px}
+body.style-modern .cont dd a{letter-spacing:-.01em}
+body.style-modern .ftr{border-top:1px solid var(--line)}
+/* плавающая кнопка на мобиле */
+.mcta{display:none}
+@media(max-width:760px){
+  body.style-modern .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px}
+  body.style-modern .mcta .btn{flex:1;border-radius:14px;padding:15px 12px;font-size:14px;box-shadow:0 14px 30px -12px rgba(15,18,20,.5)}
+  body.style-modern .mcta .btn--ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 14px 30px -18px rgba(15,18,20,.35)}
+  body.style-modern main{padding-bottom:76px}
+}
+
 /* ── header ── */
 .hdr{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:var(--paper)}
 body.hdr-dark .hdr{background:var(--ink);border-bottom-color:var(--ink);color:#F4F1EA}
@@ -186,7 +226,7 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
 }
 </style>
 </head>
-<body class="hdr-dark hero-left price-rows btn-round"><script>window.STATIC = {};</script>
+<body class="hdr-dark hero-left price-rows btn-round "><script>window.STATIC = {};</script>
 
 
 <header class="hdr">
@@ -342,6 +382,11 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
     <div><a href="#prices">Ціни</a> · <a href="#book">Запис</a> · <a href="privacy.html">Політика конфіденційності</a></div>
   </div>
 </footer>
+
+<div class="mcta">
+  <a class="btn" href="#book">Записатись</a>
+  <a class="btn btn--ghost" href="tel:+380689110211">Подзвонити</a>
+</div>
 
 <script>
 (() => {
