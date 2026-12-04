@@ -225,7 +225,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
     setBig(b.dataset.season);
   });
 
-  fetch(DATA_URL, { cache: 'no-store' })
+  fetch(DATA_URL + (DATA_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(j => { data = j; render(); })
     .catch(err => {
