@@ -55,7 +55,8 @@ font-family:var(--disp);font-weight:600;font-size:15px;cursor:pointer;border:1px
 
 .sec{padding:clamp(38px,4.6vw,74px) 0;border-top:1px solid var(--line)}
 .sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
-.sec__h p{color:var(--muted);font-size:15px;max-width:34ch;text-align:right}
+.sec__h > p{color:var(--muted);font-size:15px;max-width:34ch;text-align:right}
+.sec__h p.lbl{max-width:none;text-align:left}
 
 /* radius table */
 .rt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
