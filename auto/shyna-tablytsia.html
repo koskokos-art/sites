@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шиномонтаж — ціни з таблиці власника</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#242018;--paper:#F3EFE6;--card:#FBF8F1;--line:#DED6C6;--muted:#7A7264;--accent:#8A4B2A;--green:#3E5B41;--disp:"Bitter",Georgia,serif;--body:"Inter",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--body)}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:600;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(32px,4.4vw,56px)}
+h2{font-size:clamp(23px,2.8vw,36px)}
+h3{font-size:19px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+.lbl{font-family:var(--disp);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(243,239,230,.94);backdrop-filter:blur(8px);z-index:20}
+.top__in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em}
+.badge{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);
+border-radius:999px;padding:6px 13px;font-size:12px;color:#5A5347}
+.badge i{width:7px;height:7px;border-radius:50%;background:#2E7D4F;display:block}
+
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(22px,3vw,36px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,52px);align-items:center}
+.hero h1{margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:#4A4438;max-width:44ch}
+.season{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card);margin-top:20px}
+.season button{border:0;background:transparent;font-family:var(--disp);font-weight:600;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;color:#5A5347}
+.season button.on{background:var(--ink);color:#F7F4EC}
+.big{margin-top:22px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big b{font-family:var(--disp);font-size:clamp(38px,5vw,56px);letter-spacing:-.02em;transition:opacity .2s}
+.big span{color:var(--muted);font-size:13.5px}
+.hero__fig{border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -46px rgba(36,32,24,.7);position:relative}
+.hero__fig img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero__fig .stamp{position:absolute;left:16px;bottom:16px;background:rgba(36,32,24,.72);color:#F7F4EC;border-radius:999px;
+padding:7px 14px;font-size:12px;backdrop-filter:blur(6px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 24px;
+font-family:var(--disp);font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#F8F5EE}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--wide{width:100%}
+
+.sec{padding:clamp(36px,4.4vw,70px) 0;border-top:1px solid var(--line)}
+.sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:20px}
+.sec__h > p{color:var(--muted);font-size:14.5px;max-width:32ch;text-align:right}
+
+.rt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rt th{font-family:var(--disp);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+padding:12px 18px;text-align:left;border-bottom:1px solid var(--line);background:#F7F3EA}
+.rt td{padding:15px 18px;border-bottom:1px solid #EEE7D9;font-size:15.5px;vertical-align:top}
+.rt tr:last-child td{border-bottom:0}
+.rt td:last-child{text-align:right;font-family:var(--disp);font-weight:700;white-space:nowrap;font-size:16.5px}
+.rt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.skeleton td{color:#B9B1A2}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b{font-family:var(--disp);font-size:12px;letter-spacing:.12em;color:var(--accent)}
+.step h3{margin:9px 0 6px;font-size:17px}
+.step p{color:#4A4438;font-size:14.5px}
+
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px);display:grid;gap:12px;max-width:640px}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slot{position:relative;cursor:pointer;font-size:0}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slot span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13.5px;font-family:var(--disp);background:var(--paper)}
+.slot input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fld{display:grid;gap:6px;font-family:var(--disp);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fld input{border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:15.5px var(--body);color:var(--ink);background:#fff}
+.fld input:focus{outline:none;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.45}
+.chk input{appearance:none;width:15px;height:15px;border:1px solid #CFC6B4;border-radius:4px;margin-top:2px;flex:0 0 auto;position:relative}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(40deg)}
+.err{font-size:12.5px;color:#8E2A1F;background:#F8EDE8;border-radius:8px;padding:9px 11px}
+.done{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+
+footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .sec__h{flex-direction:column;align-items:flex-start}
+  .sec__h > p{text-align:left}
+}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top__in">
+    <span class="brand">ШИНОМОНТАЖ · демо</span>
+    <span class="badge"><i></i>ціни з таблиці · оновлено <span id="upd">—</span></span>
+  </div>
+</div>
+
+<section class="wrap hero">
+  <div>
+    <p class="lbl">Сезонний прайс · дані зовнішні</p>
+    <h1>Ціни, які власник <em>змінює сам</em></h1>
+    <p class="lead">Цей прайс не в коді сайту — він тягнеться з таблиці. Власник міняє цифру в таблиці, через хвилину вона на сайті. Без розробника, без паролів, без WordPress.</p>
+
+    <div class="season" id="season">
+      <button class="on" data-season="winter">Зима</button>
+      <button data-season="summer">Літо</button>
+    </div>
+
+    <div class="big"><b id="bigPrice">—</b><span id="bigNote"></span></div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <a class="btn" href="#book">Записатися</a>
+      <a class="btn btn--ghost" href="#how">Як це працює</a>
+    </div>
+  </div>
+  <figure class="hero__fig">
+    <img src="../static/p/img/auto/a6-900.webp" alt="Шиномонтаж">
+    <span class="stamp">Дані з таблиці, не з коду</span>
+  </figure>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sec__h">
+      <div><p class="lbl">01 — Прайс</p><h2 style="margin-top:10px">Ціна за колесо</h2></div>
+      <p id="srcNote">Завантажуємо дані…</p>
+    </div>
+    <table class="rt">
+      <thead><tr><th>Радіус</th><th>Що входить</th><th>Ціна</th></tr></thead>
+      <tbody id="rows" class="skeleton">
+        <tr><td>—</td><td>данi завантажуються</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl" id="notes" style="margin-top:12px;text-transform:none;letter-spacing:0"></p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec__h"><div><p class="lbl">02 — Механіка</p><h2 style="margin-top:10px">Як власник міняє ціни</h2></div>
+    <p>Три кроки, жодного разу не заходячи на сайт.</p></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Відкриває таблицю</h3><p>Google-таблиця з колонками: назва, опис, ціна. Можна з телефона.</p></div>
+      <div class="step"><b>02</b><h3>Міняє цифру</h3><p>Наприклад, 420 → 450. Нічого не зберігає окремо — таблиця зберігається сама.</p></div>
+      <div class="step"><b>03</b><h3>Оновлює сайт</h3><p>Через 1–5 хвилин (кеш) на сайті нова ціна. Сторінку досить перезавантажити.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap">
+    <div class="sec__h"><div><p class="lbl">03 — Запис</p><h2 style="margin-top:10px">Записатися на час</h2></div></div>
+    <form class="form" id="leadForm" novalidate>
+      <div class="slots">
+        <label class="slot"><input type="radio" name="time" value="09:00"><span>09:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="11:00" checked><span>11:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="13:00"><span>13:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="15:00"><span>15:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="17:00"><span>17:00</span></label>
+      </div>
+      <div class="row2">
+        <label class="fld">Ім'я<input type="text" name="name" placeholder="Андрій" autocomplete="name" required maxlength="60"></label>
+        <label class="fld">Телефон<input type="tel" name="phone" placeholder="+380 __ ___ __ __" autocomplete="tel" required></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="consent" required><span>Погоджуюсь на обробку даних для запису</span></label>
+      <p class="err" id="formErr" hidden></p>
+      <button class="btn btn--wide" type="submit" id="leadBtn">Записатися</button>
+    </form>
+    <div class="done" id="leadDone" hidden><h3>Запис прийнято</h3><p style="margin-top:6px;color:var(--muted)">Передзвонимо протягом 15 хвилин.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>Демонстрація: прайс тягнеться з таблиці (JSON). Джерело: <span id="src2">—</span></span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const DATA_URL = 'data/prices.json';   // сюда ставится ссылка на таблицу (Apps Script)
+  let data = null;
+
+  const el = id => document.getElementById(id);
+  const money = v => v;
+
+  function render() {
+    if (!data) return;
+    el('upd').textContent = data.updated || '—';
+    el('src2').textContent = data.source || DATA_URL;
+    el('notes').textContent = data.notes || '';
+
+    const rows = el('rows');
+    rows.classList.remove('skeleton');
+    rows.innerHTML = data.rows.map(r =>
+      `<tr><td>${r.radius}</td><td><small style="font-size:13.5px;color:#4A4438">${r.desc || ''}</small></td><td>${money(r.price)}</td></tr>`
+    ).join('');
+
+    const s = el('season').querySelector('button.on').dataset.season;
+    setBig(s);
+  }
+
+  function setBig(season) {
+    const d = data && data.season && data.season[season];
+    el('bigPrice').textContent = d ? d.price : '—';
+    el('bigNote').textContent = d ? d.note : '';
+  }
+
+  el('season').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !data) return;
+    el('season').querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    setBig(b.dataset.season);
+  });
+
+  fetch(DATA_URL, { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(j => { data = j; render(); })
+    .catch(err => {
+      el('srcNote').textContent = 'Не вдалося завантажити таблицю — показано останні ціни';
+      el('rows').innerHTML = '<tr><td>R16–R17</td><td><small>монтаж + балансування</small></td><td>420 ₴</td></tr>';
+      el('bigPrice').textContent = '420 ₴';
+    });
+
+  // форма
+  const form = el('leadForm'), err = el('formErr');
+  const phone = form.querySelector('[name=phone]');
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g,'');
+    if (d.startsWith('380')) d = d.slice(2); else if (d.startsWith('80')) d = d.slice(1); else if (d.startsWith('0')) d = d.slice(1);
+    d = d.slice(0,9); let o='+380';
+    if (d.length) o+=' '+d.slice(0,2); if (d.length>2) o+=' '+d.slice(2,5);
+    if (d.length>5) o+=' '+d.slice(5,7); if (d.length>7) o+=' '+d.slice(7,9);
+    phone.value = o;
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault(); err.hidden = true;
+    const fd = new FormData(form);
+    if ((fd.get('name')||'').trim().length < 2) { err.hidden=false; err.textContent='Вкажіть імʼя'; return; }
+    if ((fd.get('phone')||'').replace(/\D/g,'').length !== 12) { err.hidden=false; err.textContent='Телефон у форматі +380 XX XXX XX XX'; return; }
+    if (fd.get('consent') !== 'on') { err.hidden=false; err.textContent='Потрібна згода'; return; }
+    form.hidden = true; el('leadDone').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
