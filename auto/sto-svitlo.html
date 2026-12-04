@@ -54,7 +54,8 @@ font-family:var(--disp);font-weight:700;font-size:15px;cursor:pointer;border:1px
 .sec{padding:clamp(44px,5.4vw,86px) 0}
 .sec--soft{background:var(--soft)}
 .sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;margin-bottom:clamp(20px,2.6vw,36px)}
-.sec__h p{color:var(--muted);font-size:15.5px;max-width:36ch;text-align:right}
+.sec__h > p{color:var(--muted);font-size:15.5px;max-width:36ch;text-align:right}
+.sec__h p.eyebrow{max-width:none;text-align:left}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:24px;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-2px);box-shadow:0 24px 44px -34px rgba(15,19,21,.45)}
