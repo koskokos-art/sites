@@ -229,7 +229,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
       const c = String(r[2] || '').trim();
       if (!a) return;
       const head = a.toLowerCase();
-      if (head === 'розділ' || head === 'radius' || (idx === 0 && /розділ|назва/i.test(a))) return; // заголовок
+      if (['розділ','radius','ключ','key','назва','послуга'].includes(head) || (idx === 0 && /розділ|назва|ключ|послуга/i.test(a))) return; // заголовок
       const SETTINGS = ['бренд','підпис','телефон','адреса','години','заголовок','підзаголовок'];
       if (SETTINGS.includes(head)) { m.settings = m.settings || {}; m.settings[a] = b; return; }
       if (head === 'зима' || head === 'winter') { m.winter = { price: c, note: 'за колесо R16–R17 · сезон зими' }; return; }
