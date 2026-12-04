@@ -227,7 +227,7 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
 }
 </style>
 </head>
-<body class="modern hdr-accent hero-left price-cards btn-sharp "><script>window.STATIC = {};</script>
+<body data-key="te24" class="modern hdr-accent hero-left price-cards btn-sharp "><script>window.STATIC = {};</script>
 
 
 <header class="hdr">
@@ -429,6 +429,25 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
       document.getElementById('leadDone').scrollIntoView({behavior:'smooth', block:'center'});
     } catch (ex) { err.hidden=false; err.textContent = ex.message || 'Помилка мережі'; btn.disabled=false; btn.textContent=prev; }
   });
+})();
+</script>
+<script>
+/* ціни з CSV: auto-data/prices-<key>.csv — правиш файл, ціни на сайті змінюються */
+(() => {
+  const key = document.body.dataset.key;
+  if (!key) return;
+  fetch('auto-data/prices-' + key + '.csv?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(txt => {
+      const lines = txt.replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1);
+      const prices = lines.map(l => {
+        const parts = l.split(';');
+        return (parts[parts.length - 1] || '').trim();
+      }).filter(v => v);
+      const cells = [...document.querySelectorAll('.price__val')];
+      cells.forEach((c, i) => { if (prices[i]) c.textContent = prices[i]; });
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

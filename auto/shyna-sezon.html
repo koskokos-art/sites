@@ -153,7 +153,7 @@ footer{padding:30px 0 46px;color:var(--muted);font-size:13px;border-top:1px soli
     <p>Робота без урахування вартості вентилів і грузиків — вони вже в ціні.</p></div>
     <table class="rt">
       <thead><tr><th>Радіус</th><th>Що входить</th><th>Ціна</th></tr></thead>
-      <tbody>
+      <tbody id="rows">
         <tr><td>R13–R15</td><td>Демонтаж, монтаж, герметизація борту</td><td>350 ₴</td></tr>
         <tr><td>R16–R17<small>Найчастіший розмір</small></td><td>Демонтаж, монтаж, балансування, грузики</td><td>420 ₴</td></tr>
         <tr><td>R18–R20</td><td>Низький профіль, обережний монтаж</td><td>480 ₴</td></tr>
@@ -262,6 +262,65 @@ footer{padding:30px 0 46px;color:var(--muted);font-size:13px;border-top:1px soli
     if (fd.get('consent') !== 'on') { err.hidden=false; err.textContent='Потрібна згода на обробку даних'; return; }
     form.hidden = true; document.getElementById('leadDone').hidden = false;
   });
+})();
+</script>
+<script>
+/* ціни з CSV: auto-data/prices-sezon.csv */
+(() => {
+  const CSV_URL = 'auto-data/prices-sezon.csv';
+  const parse = text => {
+    text = text.replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/)[0] || '';
+    const d = (first.split(';').length >= first.split(',').length) ? ';' : ',';
+    const out = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"' && text[i+1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === d) { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); out.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); out.push(row); }
+    return out.filter(r => r.some(c => String(c).trim()));
+  };
+
+  fetch(CSV_URL + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(txt => {
+      const rows = parse(txt);
+      const seasons = {}, list = []; let note = '';
+      rows.forEach((r, i) => {
+        const a = (r[0]||'').trim(), b = (r[1]||'').trim(), c = (r[2]||'').trim();
+        if (!a) return;
+        const low = a.toLowerCase();
+        if (i === 0 && /розділ|назва|послуга/.test(low)) return;
+        if (low === 'зима') { seasons.winter = c; return; }
+        if (low === 'літо' || low === 'лито') { seasons.summer = c; return; }
+        if (low.startsWith('примітк')) { note = (b && b !== '-') ? b : c; return; }
+        list.push({ name: a, desc: b === '-' ? '' : b, price: c });
+      });
+
+      const tbody = document.getElementById('rows');
+      if (list.length) {
+        tbody.innerHTML = list.map(r =>
+          `<tr><td>${r.name}</td><td>${r.desc || ''}</td><td>${r.price}</td></tr>`).join('');
+      }
+      if (note) {
+        const n = document.querySelector('#price .lbl[style]');
+        if (n) n.textContent = note;
+      }
+      const btn = document.querySelector('#season button.on');
+      const season = btn ? btn.dataset.season : 'winter';
+      const p = document.getElementById('wheelPrice'), nt = document.getElementById('wheelNote');
+      if (p && seasons[season]) p.textContent = seasons[season];
+      if (nt) nt.textContent = 'за колесо R16–R17, сезон ' + (season === 'winter' ? 'зими' : 'літа');
+      window.__seasons = seasons;
+    })
+    .catch(() => {});
 })();
 </script>
 </body>
