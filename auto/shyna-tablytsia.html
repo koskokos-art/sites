@@ -200,6 +200,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
     if (!data) return;
     el('upd').textContent = data.updated || '—';
     el('src2').textContent = data.source || DATA_URL;
+    el('srcNote').textContent = 'Джерело: ' + (data.source || 'таблиця');
     el('notes').textContent = data.notes || '';
 
     const rows = el('rows');
