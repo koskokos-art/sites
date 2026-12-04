@@ -1,0 +1,46 @@
+/* ============================================================
+   modern-case.css — аккуратный слой только для case-страниц.
+   Не трогает фон/навигацию/цвета текста — только форма и ритм.
+   ============================================================ */
+body.modern-case{
+  --r-lg:20px; --r-md:14px;
+  --sh-soft:0 1px 2px rgba(16,20,24,.04), 0 18px 44px -34px rgba(16,20,24,.5);
+}
+
+/* типографика: чуть плотнее и крупнее, без смены шрифтов */
+body.modern-case h1{letter-spacing:-.035em;line-height:1.03}
+body.modern-case h2{letter-spacing:-.032em;line-height:1.07}
+body.modern-case h3{letter-spacing:-.02em}
+
+/* карточки услуг и фичи */
+body.modern-case .svc{border-radius:var(--r-lg);transition:transform .18s ease,box-shadow .18s ease}
+body.modern-case .svc:hover{transform:translateY(-2px);box-shadow:var(--sh-soft)}
+body.modern-case .feat{border-radius:var(--r-md)}
+body.modern-case .svc-cards{gap:clamp(12px,1.8vw,20px)}
+
+/* кнопки: скругление и мягкий ховер, цвет не меняем */
+body.modern-case .btn{border-radius:12px;transition:transform .16s ease,box-shadow .16s ease,filter .16s}
+body.modern-case .btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -20px rgba(0,0,0,.5)}
+body.modern-case .btn--ghost{border-radius:12px}
+
+/* поля формы */
+body.modern-case .fld input,
+body.modern-case .fld select,
+body.modern-case .fld textarea{border-radius:10px;transition:border-color .15s,box-shadow .15s}
+body.modern-case .fld input:focus,
+body.modern-case .fld select:focus,
+body.modern-case .fld textarea:focus{box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+
+/* секции и отступы */
+body.modern-case .sec{padding:clamp(44px,5vw,82px) 0}
+body.modern-case .sec__head{gap:26px;margin-bottom:clamp(20px,2.6vw,34px)}
+
+/* цифры в статистике — ровные */
+body.modern-case .stats{font-variant-numeric:tabular-nums}
+
+/* FAQ — мягче */
+body.modern-case .faq summary{transition:opacity .15s}
+body.modern-case .faq summary:hover{opacity:.75}
+
+/* галерея/фото, если есть */
+body.modern-case figure img{border-radius:var(--r-md)}
