@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Адмінка демо-сайту</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0C0D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0C0D;--paper:#FFFFFF;--soft:#F4F5F6;--line:#E3E6E8;--muted:#6F777D;--accent:#D93A16;--ok:#1B7A46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Inter,sans-serif;padding-bottom:96px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 0}
+h1{font-family:"Inter Tight";font-weight:800;font-size:26px;letter-spacing:-.03em;margin:0 0 4px}
+.muted{color:var(--muted);font-size:13.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.card h2{font-family:"Inter Tight";font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:#3B4247}
+.row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.row label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:15px Inter,sans-serif;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.priceRow{display:grid;grid-template-columns:1fr 1.2fr 96px 34px;gap:6px;margin-bottom:6px}
+.priceRow input{padding:9px 10px;font-size:14px}
+.del{border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--accent);font-size:17px;cursor:pointer;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;
+border-radius:11px;padding:13px 18px;font-family:"Inter Tight";font-weight:700;font-size:15px;cursor:pointer}
+.btn--ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn--full{width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:20}
+.bar .btn{flex:1}
+.status{margin-top:10px;font-size:13.5px;border-radius:10px;padding:10px 12px;display:none}
+.status.ok{display:block;background:#EAF6EF;color:var(--ok)}
+.status.err{display:block;background:#FBEDEA;color:#9B2E17}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+a{color:var(--accent)}
+.tokRow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.small{font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Адмінка демо-сайту</h1>
+  <p class="muted">Міняєш будь-що → «Зберегти» → через хвилину на сайті.</p>
+
+  <div class="card" id="tokenCard">
+    <h2>1. Доступ до GitHub (один раз)</h2>
+    <div class="tokRow">
+      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
+      <button class="btn btn--ghost" id="saveToken">OK</button>
+    </div>
+    <p class="hint">Створити: github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+      Repository access: тільки <b>sites</b> → Permissions: <b>Contents = Read and write</b> → Generate.
+      Токен зберігається лише в цьому браузері.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Тексти й контакти</h2>
+    <div id="settingsBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Прайс</h2>
+    <div class="priceRow small" style="color:var(--muted);text-transform:uppercase;letter-spacing:.06em">
+      <span>Назва</span><span>Опис</span><span>Ціна</span><span></span>
+    </div>
+    <div id="rowsBox"></div>
+    <button class="btn btn--ghost" id="addRow" style="margin-top:8px">+ додати рядок</button>
+  </div>
+
+  <div class="status" id="status"></div>
+  <p class="hint">Сайт: <a href="demo.html" target="_blank">demo.html</a> · файл даних: auto/data/demo.csv</p>
+</div>
+
+<div class="bar">
+  <button class="btn btn--ghost" id="reload">Завантажити</button>
+  <button class="btn" id="save">Зберегти</button>
+</div>
+
+<script>
+(() => {
+  const OWNER = 'koskokos-art';
+  const REPO = 'sites';
+  const PATH = 'auto/data/demo.csv';
+  const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
+  const RAW = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/' + PATH;
+
+  const SETTINGS = [
+    ['brand', 'Бренд'],
+    ['subtitle_small', 'Підпис'],
+    ['phone', 'Телефон'],
+    ['address', 'Адреса'],
+    ['hours', 'Години'],
+    ['h1', 'Заголовок'],
+    ['lead', 'Підзаголовок'],
+    ['winter', 'Ціна зима'],
+    ['summer', 'Ціна літо'],
+    ['note', 'Примітка']
+  ];
+  const KEYS = {brand:'БРЕНД', subtitle_small:'ПІДПИС', phone:'ТЕЛЕФОН', address:'АДРЕСА', hours:'ГОДИНИ',
+                h1:'ЗАГОЛОВОК', lead:'ПІДЗАГОЛОВОК', winter:'ЗИМА', summer:'ЛІТО', note:'Примітка'};
+
+  let model = { settings: {}, rows: [] };
+  let sha = null;
+
+  const $ = s => document.querySelector(s);
+  const status = (msg, ok) => {
+    const el = $('#status');
+    el.className = 'status ' + (ok ? 'ok' : 'err');
+    el.textContent = msg;
+  };
+
+  // ── CSV
+  function parseCSV(text) {
+    text = text.replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/)[0] || '';
+    const d = (first.split(';').length >= first.split(',').length) ? ';' : ',';
+    const out = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"' && text[i+1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === d) { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); out.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); out.push(row); }
+    return out.filter(r => r.some(c => String(c).trim()));
+  }
+
+  function toModel(rows) {
+    const m = { settings: {}, rows: [] };
+    rows.forEach((r, i) => {
+      const a = (r[0]||'').trim(), b = (r[1]||'').trim(), c = (r[2]||'').trim();
+      if (!a) return;
+      const low = a.toLowerCase();
+      if (i === 0 && /ключ|розділ|назва|послуга/.test(low)) return;
+      if (low === 'зима') { m.settings.winter = c; return; }
+      if (low === 'літо' || low === 'лито') { m.settings.summer = c; return; }
+      if (/^примітк/.test(low)) { m.settings.note = b !== '-' ? b : c; return; }
+      const found = Object.keys(KEYS).find(k => KEYS[k].toLowerCase() === low);
+      if (found) { m.settings[found] = b || c; return; }
+      m.rows.push({ name: a, desc: b === '-' ? '' : b, price: c });
+    });
+    return m;
+  }
+
+  function toCSV(m) {
+    const esc = v => {
+      v = String(v == null ? '' : v);
+      return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    };
+    const lines = ['Ключ;Значення;Ціна'];
+    SETTINGS.forEach(([key, label]) => {
+      const v = m.settings[key] || '';
+      if (key === 'winter' || key === 'summer') lines.push(KEYS[key] + ';-;' + esc(v));
+      else lines.push(KEYS[key] + ';' + esc(v) + ';');
+    });
+    m.rows.forEach(r => lines.push(esc(r.name) + ';' + esc(r.desc || '-') + ';' + esc(r.price)));
+    return lines.join('\n') + '\n';
+  }
+
+  // ── рендер
+  function render() {
+    const box = $('#settingsBox');
+    box.innerHTML = SETTINGS.map(([key, label]) => `
+      <div class="row">
+        <label for="f_${key}">${label}</label>
+        <input id="f_${key}" data-key="${key}" value="${(model.settings[key] || '').replace(/"/g,'&quot;')}">
+      </div>`).join('');
+
+    const rows = $('#rowsBox');
+    rows.innerHTML = model.rows.map((r, i) => `
+      <div class="priceRow" data-i="${i}">
+        <input data-f="name" value="${(r.name||'').replace(/"/g,'&quot;')}" placeholder="R16–R17">
+        <input data-f="desc" value="${(r.desc||'').replace(/"/g,'&quot;')}" placeholder="монтаж + балансування">
+        <input data-f="price" value="${(r.price||'').replace(/"/g,'&quot;')}" placeholder="470 ₴">
+        <button class="del" data-del="${i}" title="видалити">×</button>
+      </div>`).join('');
+
+    $('#tokenCard').style.display = localStorage.getItem('gh_token') ? 'none' : 'block';
+  }
+
+  function collect() {
+    document.querySelectorAll('#settingsBox input[data-key]').forEach(inp => {
+      model.settings[inp.dataset.key] = inp.value.trim();
+    });
+    document.querySelectorAll('#rowsBox .priceRow').forEach(row => {
+      const i = +row.dataset.i;
+      model.rows[i] = {
+        name: row.querySelector('[data-f=name]').value.trim(),
+        desc: row.querySelector('[data-f=desc]').value.trim(),
+        price: row.querySelector('[data-f=price]').value.trim()
+      };
+    });
+    model.rows = model.rows.filter(r => r && r.name);
+  }
+
+  // ── завантаження
+  async function load() {
+    try {
+      const r = await fetch(RAW + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const text = await r.text();
+      model = toModel(parseCSV(text));
+      render();
+      status('Завантажено з репозиторію', true);
+    } catch (e) {
+      status('Не вдалось завантажити: ' + e.message, false);
+    }
+  }
+
+  // ── збереження
+  async function save() {
+    const token = localStorage.getItem('gh_token');
+    if (!token) { status('Спочатку введи GitHub-токен', false); $('#tokenCard').style.display='block'; return; }
+    collect();
+    const csv = toCSV(model);
+    const b64 = btoa(unescape(encodeURIComponent(csv)));
+
+    try {
+      status('Зберігаю…', true);
+      const head = await fetch(API + '?ref=main', { headers: { Authorization: 'Bearer ' + token } });
+      let currentSha = null;
+      if (head.ok) { const j = await head.json(); currentSha = j.sha; }
+      else if (head.status !== 404) { throw new Error('немає доступу (' + head.status + ')'); }
+
+      const put = await fetch(API, {
+        method: 'PUT',
+        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: 'Admin: update demo.csv',
+          content: b64,
+          branch: 'main',
+          ...(currentSha ? { sha: currentSha } : {})
+        })
+      });
+      if (!put.ok) { const t = await put.text(); throw new Error('commit failed ' + put.status + ' ' + t.slice(0,120)); }
+      status('Збережено. Через 1–2 хв оновиться сайт (Ctrl+F5).', true);
+    } catch (e) {
+      status('Помилка: ' + e.message, false);
+    }
+  }
+
+  // ── події
+  $('#saveToken').addEventListener('click', () => {
+    const t = $('#token').value.trim();
+    if (t.length < 20) { status('Токен виглядає закоротким', false); return; }
+    localStorage.setItem('gh_token', t);
+    $('#tokenCard').style.display = 'none';
+    status('Токен збережено в цьому браузері', true);
+  });
+
+  $('#addRow').addEventListener('click', () => {
+    collect();
+    model.rows.push({ name: '', desc: '', price: '' });
+    render();
+  });
+
+  document.addEventListener('click', e => {
+    const del = e.target.closest('[data-del]');
+    if (!del) return;
+    collect();
+    model.rows.splice(+del.dataset.del, 1);
+    render();
+  });
+
+  $('#reload').addEventListener('click', load);
+  $('#save').addEventListener('click', save);
+
+  load();
+})();
+</script>
+</body>
+</html>
