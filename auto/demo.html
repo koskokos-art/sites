@@ -102,8 +102,8 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
 
 <div class="top">
   <div class="wrap top__in">
-    <span class="brand"><span data-csv="БРЕНД">ШИНОМОНТАЖ</span> · <span data-csv="ПІДПИС">демо</span></span>
-    <a class="tel" data-csv="ТЕЛЕФОН" href="tel:">+380 __ ___ __ __</a>
+    <span class="brand"><span data-csv="brand">ШИНОМОНТАЖ</span> · <span data-csv="subtitle_small">демо</span></span>
+    <a class="tel" data-csv="phone" href="tel:">+380 __ ___ __ __</a>
     <span class="badge" style="margin-left:0"><i></i>CSV · <span id="upd">—</span></span>
   </div>
 </div>
@@ -111,8 +111,8 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
 <section class="wrap hero">
   <div>
     <p class="lbl">Сезонний прайс · дані зовнішні</p>
-    <h1 data-csv="ЗАГОЛОВОК">Ціни, які живуть у CSV-файлі</h1>
-    <p class="lead"><span data-csv="ПІДЗАГОЛОВОК">Правиш файл — сайт показує нові ціни.</span></p>
+    <h1 data-csv="h1">Ціни, які живуть у CSV-файлі</h1>
+    <p class="lead"><span data-csv="lead">Правиш файл — сайт показує нові ціни.</span></p>
 
     <div class="season" id="season">
       <button class="on" data-season="winter">Зима</button>
@@ -185,7 +185,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
 
 <footer>
   <div class="wrap foot">
-    <span><span data-csv="АДРЕСА">вул. Прикладна, 1</span> · <span data-csv="ГОДИНИ">Пн–Сб 8:00–20:00</span></span>
+    <span><span data-csv="address">вул. Прикладна, 1</span> · <span data-csv="hours">Пн–Сб 8:00–20:00</span></span>
     <span>© 2026</span>
   </div>
 </footer>
@@ -230,8 +230,9 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
       if (!a) return;
       const head = a.toLowerCase();
       if (['розділ','radius','ключ','key','назва','послуга'].includes(head) || (idx === 0 && /розділ|назва|ключ|послуга/i.test(a))) return; // заголовок
-      const SETTINGS = ['бренд','підпис','телефон','адреса','години','заголовок','підзаголовок'];
-      if (SETTINGS.includes(head)) { m.settings = m.settings || {}; m.settings[a] = b; return; }
+      const SETTINGS = {'бренд':'brand','підпис':'subtitle_small','телефон':'phone','адреса':'address',
+                        'години':'hours','заголовок':'h1','підзаголовок':'lead'};
+      if (SETTINGS[head]) { m.settings = m.settings || {}; m.settings[SETTINGS[head]] = b || c; return; }
       if (head === 'зима' || head === 'winter') { m.winter = { price: c, note: 'за колесо R16–R17 · сезон зими' }; return; }
       if (head === 'літо' || head === 'summer' || head === 'лито') { m.summer = { price: c, note: 'за колесо R16–R17 · сезон літа' }; return; }
       if (head.startsWith('примітка') || head.startsWith('note')) { m.note = b !== '-' ? b : c; return; }
@@ -246,8 +247,8 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
       const v = st[el.dataset.csv];
       if (v !== undefined && v !== '') el.textContent = v;
     });
-    const tel = document.querySelector('.tel[data-csv="ТЕЛЕФОН"]');
-    if (tel && st['ТЕЛЕФОН']) tel.href = 'tel:' + st['ТЕЛЕФОН'].replace(/[^+\d]/g, '');
+    const tel = document.querySelector('.tel[data-csv="phone"]');
+    if (tel && st['phone']) tel.href = 'tel:' + st['phone'].replace(/[^+\d]/g, '');
   }
 
   function render(updated) {
@@ -280,23 +281,44 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;border-top:1px so
     setBig(b.dataset.season);
   });
 
-  fetch(CSV_URL + '?t=' + Date.now(), { cache: 'no-store' })
+  const SOURCE = (window.PRICE_SOURCE || '').trim();
+  const DATA_URL = SOURCE || CSV_URL;
+
+  function modelFromJSON(j) {
+    return {
+      settings: j.settings || {},
+      season: j.season || {},
+      rows: (j.rows || []).map(r => ({ radius: r.radius || r.name || '', desc: r.desc || '', price: r.price || '' })),
+      notes: j.notes || '',
+      updated: j.updated || ''
+    };
+  }
+
+  fetch(DATA_URL + (DATA_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
     .then(r => {
       if (!r.ok) throw new Error('http ' + r.status);
       const lm = r.headers.get('last-modified');
-      const upd = lm ? new Date(lm).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
-      return r.text().then(t => ({ t, upd }));
+      const fileTime = lm ? new Date(lm).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+      return r.text().then(t => ({ t, fileTime }));
     })
-    .then(({ t, upd }) => {
-      model = buildModel(parseCSV(t));
+    .then(({ t, fileTime }) => {
+      const trimmed = t.trim();
+      if (trimmed.startsWith('{')) {
+        const j = JSON.parse(trimmed);
+        model = modelFromJSON(j);
+        model.updated = model.updated || fileTime;
+      } else {
+        model = buildModel(parseCSV(t));
+        model.updated = fileTime || '';
+      }
       if (!model.rows.length) throw new Error('empty');
-      render(upd);
+      render(model.updated);
     })
-    .catch(err => {
-      el('srcNote').textContent = 'Не вдалося прочитати CSV — показано останні ціни';
+    .catch(() => {
+      el('srcNote').textContent = 'Не вдалося прочитати джерело — показано останні ціни';
       el('rows').classList.remove('skeleton');
-      el('rows').innerHTML = '<tr><td>R16–R17</td><td><small>монтаж + балансування</small></td><td>460 ₴</td></tr>';
-      el('bigPrice').textContent = '460 ₴';
+      el('rows').innerHTML = '<tr><td>R16–R17</td><td><small>монтаж + балансування</small></td><td>470 ₴</td></tr>';
+      el('bigPrice').textContent = '470 ₴';
       el('bigNote').textContent = 'за колесо R16–R17';
     });
 
