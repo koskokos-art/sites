@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Love Story — студія квітів у Вінниці</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec; --ink:#14130f; --muted:#6d6a61; --line:rgba(20,19,15,.16);
+    --line-strong:rgba(20,19,15,.42); --green:#2d4034; --card:#fffdf7;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+       font-size:19px;line-height:1.55;overflow-x:hidden}
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1080px,100% - 40px);margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);
+         border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .brand b{font-size:23px;font-weight:600;letter-spacing:.01em}
+  .brand span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+        text-decoration:none;color:var(--muted);padding-bottom:3px;border-bottom:1px solid transparent}
+  nav a:hover{color:var(--ink);border-color:var(--line-strong)}
+  .tel{font-family:var(--mono);font-size:13px;text-decoration:none;white-space:nowrap}
+  @media (max-width:860px){nav{display:none}}
+
+  /* hero */
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
+  .hero h1{margin:18px 0 0;font-size:clamp(38px,5.6vw,68px);line-height:1.02;font-weight:500;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--green)}
+  .hero p.lead{margin:22px 0 0;max-width:34ch;color:var(--muted);font-size:20px}
+  .hero-facts{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+  .fact b{display:block;font-family:var(--mono);font-size:22px;font-weight:500}
+  .fact span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .bouquet{width:100%;height:auto;stroke:var(--green);fill:none;stroke-width:1.1;opacity:.9}
+  @media (max-width:860px){.hero{grid-template-columns:1fr;gap:26px;padding-top:38px}.bouquet{max-width:280px}}
+
+  .btn{display:inline-block;padding:14px 26px;border:1px solid var(--line-strong);border-radius:2px;
+       font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+       text-decoration:none;background:transparent;color:var(--ink);cursor:pointer;transition:.18s}
+  .btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn.solid:hover{background:var(--green);border-color:var(--green)}
+
+  /* sections */
+  section{padding:64px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:30px}
+  h2{margin:8px 0 0;font-size:clamp(26px,3.4vw,40px);font-weight:500;line-height:1.1}
+
+  .works{border-top:1px solid var(--line-strong)}
+  .work{display:grid;grid-template-columns:56px 1fr 1.2fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .work .num{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .work h3{margin:0;font-size:24px;font-weight:500}
+  .work p{margin:0;color:var(--muted);font-size:18px}
+  @media (max-width:760px){.work{grid-template-columns:38px 1fr}.work p{grid-column:2;margin-top:6px}}
+
+  /* price */
+  .price-sec{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .pline{display:flex;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .pline .name{font-size:20px}
+  .pline .dots{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px)}
+  .pline .val{font-family:var(--mono);font-size:15px;white-space:nowrap}
+  .pline .note{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+               text-transform:uppercase;color:var(--muted);margin-top:2px}
+  @media (max-width:760px){.price-cols{grid-template-columns:1fr;gap:0}}
+  .price-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;
+              font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+
+  /* delivery + contacts */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  @media (max-width:860px){.two{grid-template-columns:1fr;gap:38px}}
+  .kv{border-top:1px solid var(--line-strong)}
+  .kv div{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+  .kv span:first-child{color:var(--muted)}
+  .kv .mono{font-family:var(--mono);font-size:14px}
+
+  /* form */
+  form{display:grid;gap:14px;margin-top:18px;max-width:520px}
+  label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  input,select,textarea{width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line-strong);
+        background:transparent;font-family:var(--serif);font-size:19px;color:var(--ink);border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:600px){.row2{grid-template-columns:1fr}}
+
+  footer{padding:34px 0 46px;border-top:1px solid var(--line-strong)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+        font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .demo-note{background:#efece3;border:1px solid var(--line);padding:10px 14px;margin-top:22px;
+             font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><b>Love Story</b><span>студія квітів · Вінниця</span></a>
+    <nav>
+      <a href="#works">Що робимо</a>
+      <a href="#price">Ціни</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="tel" href="tel:+380979917999">+380 97 991 79 99</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Вінниця · вул. Олега Антонова, 40-А · 8:00–20:00</p>
+      <h1>Квіти, які<br>тримають <em>форму</em></h1>
+      <p class="lead">Збираємо букети під привід, а не за шаблоном. Свіжа поставка щоранку, збірка за 40 хвилин.</p>
+      <div class="hero-facts">
+        <div class="fact"><b>від 690 ₴</b><span>готовий букет</span></div>
+        <div class="fact"><b>40 хв</b><span>збірка на замовлення</span></div>
+        <div class="fact"><b>Вінниця</b><span>доставка того ж дня</span></div>
+      </div>
+      <p style="margin-top:32px"><a class="btn solid" href="#order">Замовити букет</a></p>
+    </div>
+    <div>
+      <svg class="bouquet" viewBox="0 0 320 400" role="img" aria-label="Лінійний малюнок букета">
+        <path d="M160 392V168"/>
+        <path d="M160 392c-26-4-46-18-58-38M160 392c26-4 46-18 58-38"/>
+        <path d="M160 300c-30-6-52-26-62-54 30 2 52 20 62 54zM160 300c30-6 52-26 62-54-30 2-52 20-62 54z"/>
+        <path d="M160 236c-28-8-48-30-54-58 30 6 50 26 54 58zM160 236c28-8 48-30 54-58-30 6-50 26-54 58z"/>
+        <circle cx="160" cy="112" r="34"/>
+        <circle cx="160" cy="112" r="18"/>
+        <path d="M160 78v-22M194 112h22M160 146v20M126 112h-22"/>
+        <path d="M184 88l16-16M184 136l16 16M136 136l-16 16M136 88l-16-16"/>
+        <circle cx="86" cy="70" r="19"/><path d="M86 51c0-14 6-22 14-28M67 70h-14"/>
+        <circle cx="240" cy="56" r="14"/><path d="M240 42c2-12 8-18 16-22"/>
+        <path d="M112 356c-5-16-2-30 6-40M208 356c5-16 2-30-6-40"/>
+      </svg>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">01 — напрямки</p><h2>Що збираємо</h2></div>
+        <p class="eyebrow" style="max-width:28ch;text-align:right">Працюємо з квіткою сезону: що є на складі сьогодні — те й у букеті</p>
+      </div>
+      <div class="works">
+        <div class="work"><span class="num">01</span><h3>Букети на привід</h3><p>День народження, побачення, «просто так». Підбираємо за палітрою, висотою і бюджетом.</p></div>
+        <div class="work"><span class="num">02</span><h3>Композиції в коробці</h3><p>Тримають форму кілька днів, не потребують вази — для офісу й подарунка кур'єром.</p></div>
+        <div class="work"><span class="num">03</span><h3>Весільна флористика</h3><p>Букет нареченої, бутоньєрки, оформлення залу. Обговорюємо за 2 тижні до дати.</p></div>
+        <div class="work"><span class="num">04</span><h3>Рослини й догляд</h3><p>Горщики, ґрунт, добрива. Підказуємо, що виживе у вашому освітленні.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="price-sec" id="price">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">02 — прайс</p><h2>Ціни</h2></div>
+        <p class="eyebrow" style="max-width:30ch;text-align:right">Ціна залежить від квітки тижня — актуальну суму казатиме флорист при замовленні</p>
+      </div>
+      <div class="price-cols">
+        <div>
+          <div class="pline"><span class="name">Букет «Малий»<span class="note">7–9 стебел</span></span><span class="dots"></span><span class="val">690 ₴</span></div>
+          <div class="pline"><span class="name">Букет «Середній»<span class="note">13–15 стебел</span></span><span class="dots"></span><span class="val">990 ₴</span></div>
+          <div class="pline"><span class="name">Букет «Великий»<span class="note">21–25 стебел</span></span><span class="dots"></span><span class="val">1 590 ₴</span></div>
+          <div class="pline"><span class="name">Авторський букет<span class="note">за палітрою</span></span><span class="dots"></span><span class="val">від 2 400 ₴</span></div>
+        </div>
+        <div>
+          <div class="pline"><span class="name">Композиція в коробці<span class="note">з кришкою</span></span><span class="dots"></span><span class="val">1 850 ₴</span></div>
+          <div class="pline"><span class="name">Букет нареченої<span class="note">під сукню</span></span><span class="dots"></span><span class="val">від 2 200 ₴</span></div>
+          <div class="pline"><span class="name">Бутоньєрка<span class="note">за штуку</span></span><span class="dots"></span><span class="val">350 ₴</span></div>
+          <div class="pline"><span class="name">Одна троянда<span class="note">60 см</span></span><span class="dots"></span><span class="val">120 ₴</span></div>
+        </div>
+      </div>
+      <div class="price-foot">
+        <span>Оплата: картка, готівка, переказ</span>
+        <span>Листівка — безкоштовно</span>
+        <span>Фото букета перед відправкою</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">03 — доставка</p>
+        <h2 style="margin-bottom:22px">Кур'єр по Вінниці</h2>
+        <div class="kv">
+          <div><span>По місту</span><span class="mono">100 ₴</span></div>
+          <div><span>Від 1 500 ₴</span><span class="mono">безкоштовно</span></div>
+          <div><span>Самовивіз</span><span class="mono">Антонова, 40-А</span></div>
+          <div><span>Терміново, 40 хв</span><span class="mono">+100 ₴</span></div>
+          <div><span>Передзвонюємо</span><span class="mono">перед врученням</span></div>
+        </div>
+      </div>
+      <div id="contacts">
+        <p class="eyebrow">04 — контакти</p>
+        <h2 style="margin-bottom:22px">Де нас знайти</h2>
+        <div class="kv">
+          <div><span>Адреса</span><span>вул. Олега Антонова, 40-А</span></div>
+          <div><span>Телефон</span><span class="mono"><a href="tel:+380979917999" style="text-decoration:none">+380 97 991 79 99</a></span></div>
+          <div><span>Другий номер</span><span class="mono"><a href="tel:+380503708442" style="text-decoration:none">+380 50 370 84 42</a></span></div>
+          <div><span>Графік</span><span>щодня 8:00–20:00</span></div>
+          <div><span>Місто</span><span>Вінниця</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" style="padding-top:0">
+    <div class="wrap">
+      <div class="two" style="align-items:start">
+        <div>
+          <p class="eyebrow">05 — замовлення</p>
+          <h2 style="margin-bottom:14px">Залиште номер — флорист уточнить деталі</h2>
+          <p style="color:var(--muted);max-width:36ch">Дзвонимо протягом 15 хвилин у робочий час. Нічого не розсилаємо.</p>
+        </div>
+        <form id="orderForm" novalidate>
+          <div class="row2">
+            <div><label for="n">Ім'я</label><input id="n" name="name" placeholder="Як до вас звертатися" required></div>
+            <div><label for="p">Телефон</label><input id="p" name="phone" placeholder="+380 __ ___ __ __" inputmode="tel" required></div>
+          </div>
+          <div class="row2">
+            <div><label for="d">Дата</label><input id="d" name="date" type="date"></div>
+            <div><label for="s">Привід</label>
+              <select id="s" name="type">
+                <option>Букет</option><option>Композиція</option><option>Весілля</option><option>Інше</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="c">Коментар</label><textarea id="c" name="comment" rows="2" placeholder="Кольори, бюджет, адреса"></textarea></div>
+          <div><button class="btn solid" type="submit" style="width:100%">Надіслати</button></div>
+          <p class="eyebrow" id="formMsg" style="display:none;color:var(--green)">Демо: заявку не надіслано</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>Love Story · студія квітів</span>
+      <span>Вінниця, вул. Олега Антонова, 40-А</span>
+      <span>+380 97 991 79 99</span>
+    </div>
+    <p class="demo-note">Демонстраційна сторінка. Не є офіційним сайтом закладу; ціни та наявність уточнюйте телефоном.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = document.getElementById('formMsg');
+    m.style.display = 'block';
+    m.textContent = 'Демо: заявку не надіслано — у робочій версії вона йде флористу у Telegram';
+  });
+</script>
+</body>
+</html>
