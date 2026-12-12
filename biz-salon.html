@@ -45,7 +45,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(244,241,234,.9);backdrop
 .hero h1{font-size:clamp(44px,7vw,88px);line-height:.94;margin-top:20px}
 .hero h1 em{font-style:italic;color:var(--clay)}
 .hero-l{max-width:24ch;color:var(--muted);margin:26px 0 0;font-size:18px}
-.hero-r{border-top:1px solid var(--line2);padding-top:16px}
+.hero-r{padding-top:0}
+.hero-shot{margin:0 0 22px;aspect-ratio:4/5;overflow:hidden;background:#e6e2d8;position:relative}
+.hero-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-shot figcaption{position:absolute;left:0;bottom:0;padding:8px 12px;background:rgba(244,241,234,.92);
+   font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.hero-r .pr{border-top:1px solid var(--line2);padding-top:14px}
 .hero-r .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);
              font-size:14.5px}
 .hero-r .row span:last-child{font-family:var(--mono);font-size:12.5px;color:var(--soft)}
@@ -163,12 +168,15 @@ footer{border-top:1px solid var(--line2);padding:30px 0 44px;margin-top:20px}
       <p class="hero-l">Стрижка, колір, нігті й брови в одному місці. Працюємо за записом — без черг і «зачекайте 20 хвилин».</p>
     </div>
     <div class="hero-r">
+      <figure class="hero-shot"><img src="img/salon/hero-salon.webp" alt="Зала салону" fetchpriority="high"><figcaption>Наша зала · вул. ________</figcaption></figure>
+      <div class="pr">
       <p class="mono" style="margin:0 0 12px">Прайс — коротко</p>
       <div class="row"><span>Стрижка жіноча</span><span>від 550 ₴</span></div>
       <div class="row"><span>Фарбування в один тон</span><span>від 1 400 ₴</span></div>
       <div class="row"><span>Манікюр з покриттям</span><span>600 ₴</span></div>
       <div class="row"><span>Брови: корекція + фарба</span><span>450 ₴</span></div>
       <div class="row"><span>Запис на сьогодні</span><span>вільно 3 слоти</span></div>
+      </div>
     </div>
   </div>
 
