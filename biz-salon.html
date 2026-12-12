@@ -45,6 +45,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(244,241,234,.9);backdrop
 .hero h1{font-size:clamp(44px,7vw,88px);line-height:.94;margin-top:20px}
 .hero h1 em{font-style:italic;color:var(--clay)}
 .hero-l{max-width:24ch;color:var(--muted);margin:26px 0 0;font-size:18px}
+.hero-cta{display:flex;gap:18px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.hero-cta .cta.solid{background:var(--ink);color:var(--paper)}
+.hero-cta .cta.solid:hover{background:var(--clay);border-color:var(--clay)}
+.hero-cta .ghost{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.hero-cta .ghost:hover{color:var(--ink);border-color:var(--ink)}
 .hero-r{padding-top:0}
 .hero-shot{margin:0 0 22px;aspect-ratio:4/5;overflow:hidden;background:#e6e2d8;position:relative}
 .hero-shot img{width:100%;height:100%;object-fit:cover;display:block}
@@ -166,6 +171,11 @@ footer{border-top:1px solid var(--line2);padding:30px 0 44px;margin-top:20px}
       <p class="mono">Вінниця · вул. ________ · 9:00–21:00</p>
       <h1>Догляд, який не треба <em>пояснювати</em></h1>
       <p class="hero-l">Стрижка, колір, нігті й брови в одному місці. Працюємо за записом — без черг і «зачекайте 20 хвилин».</p>
+      <div class="hero-cta">
+        <a class="cta solid" href="#book">Записатись</a>
+        <a class="ghost" href="#price">Повний прайс →</a>
+      </div>
+      <p class="mono" style="margin-top:20px">Сьогодні вільно 3 слоти · 9:00–21:00 · без вихідних</p>
     </div>
     <div class="hero-r">
       <figure class="hero-shot"><img src="img/salon/hero-salon.webp" alt="Зала салону" fetchpriority="high"><figcaption>Наша зала · вул. ________</figcaption></figure>
