@@ -189,18 +189,18 @@ NAV = """<header>
     </nav>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-  <div class="mnav" id="mnav">
-    <a href="index.html#services">Послуги</a>
-    <a href="kvartyry.html">Прибирання квартир</a>
-    <a href="pislya-remontu.html">Після ремонту</a>
-    <a href="ofisy.html">Офіси</a>
-    <a href="vikna.html">Миття вікон</a>
-    <a href="himchystka.html">Хімчистка</a>
-    <a href="tsiny.html">Ціни</a>
-    <a href="kontakty.html">Контакти</a>
-    <a href="index.html#order" style="color:var(--acc)">Замовити →</a>
-  </div>
-</header>"""
+</header>
+<div class="mnav" id="mnav">
+  <a href="index.html#services">Послуги</a>
+  <a href="kvartyry.html">Прибирання квартир</a>
+  <a href="pislya-remontu.html">Після ремонту</a>
+  <a href="ofisy.html">Офіси</a>
+  <a href="vikna.html">Миття вікон</a>
+  <a href="himchystka.html">Хімчистка</a>
+  <a href="tsiny.html">Ціни</a>
+  <a href="kontakty.html">Контакти</a>
+  <a href="index.html#order" style="color:var(--acc)">Замовити →</a>
+</div>"""
 
 FOOTER = """<footer>
   <div class="wrap">

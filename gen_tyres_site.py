@@ -181,16 +181,16 @@ NAV = """<header>
     </nav>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-  <div class="mnav" id="mnav">
-    <a href="catalog.html">Каталог</a>
-    <a href="litni.html">Літні</a>
-    <a href="zimovi.html">Зимові</a>
-    <a href="vsesezonni.html">Всесезонні</a>
-    <a href="dostavka.html">Доставка</a>
-    <a href="kontakty.html">Контакти</a>
-    <a href="index.html#order" style="color:var(--acc)">Підібрати шини →</a>
-  </div>
-</header>"""
+</header>
+<div class="mnav" id="mnav">
+  <a href="catalog.html">Каталог</a>
+  <a href="litni.html">Літні</a>
+  <a href="zimovi.html">Зимові</a>
+  <a href="vsesezonni.html">Всесезонні</a>
+  <a href="dostavka.html">Доставка</a>
+  <a href="kontakty.html">Контакти</a>
+  <a href="index.html#order" style="color:var(--acc)">Підібрати шини →</a>
+</div>"""
 
 FOOTER = """<footer>
   <div class="wrap">
