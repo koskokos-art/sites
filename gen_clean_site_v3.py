@@ -209,7 +209,7 @@ def page(title, desc, h1, crumbs, body, canonical, form=False, faq=None, active=
     <div>{FORM_HTML}</div>
   </div>
 </section>'''
-        body_with_form = body.replace("{{FORM}}", form_block)
+        body_with_form = body.replace("{{FORM}}", form_block).replace("{FORM}", form_block)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     html = f"""<!DOCTYPE html>
 <html lang="uk">
