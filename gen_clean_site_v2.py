@@ -163,14 +163,15 @@ def page(title, desc, h1, crumbs, body, canonical, form=False, faq=None, active=
             f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq) + "</div>"
     body_with_form = body
     if form:
-        body_with_form = body.replace("{{FORM}}", f'''<section id="order">
+        form_block = f'''<section id="order">
   <h2>Залишити заявку</h2>
   <div class="book">
     <div><p class="lead">Уточнимо площу та побажання, назвемо точну суму. Дзвонимо протягом 15 хвилин у робочий час.</p>
     <p class="mono" style="margin-top:16px">або телефоном: +380 __ ___ __ __</p></div>
     <div>{FORM_HTML}</div>
   </div>
-</section>''')
+</section>'''
+        body_with_form = body.replace("{{FORM}}", form_block).replace("{FORM}", form_block)
     html = f"""<!DOCTYPE html>
 <html lang="uk">
 <head>

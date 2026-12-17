@@ -152,7 +152,35 @@ footer{border-top:1px solid var(--line2);margin-top:50px;padding:26px 0 42px;fon
 </tbody></table>
 <p><a class="mono" href="tsiny.html">Усі 14 позицій прайсу →</a></p>
 
-{FORM}
+<section id="order">
+  <h2>Залишити заявку</h2>
+  <div class="book">
+    <div><p class="lead">Уточнимо площу та побажання, назвемо точну суму. Дзвонимо протягом 15 хвилин у робочий час.</p>
+    <p class="mono" style="margin-top:16px">або телефоном: +380 __ ___ __ __</p></div>
+    <div>
+<form id="leadForm" novalidate>
+  <div class="f2">
+    <div><label for="f-name">Ім'я *</label><input id="f-name" name="name" placeholder="Як до вас звертатись" required maxlength="60"></div>
+    <div><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" class="tel" placeholder="+380 __ ___ __ __" inputmode="tel" required></div>
+  </div>
+  <div class="f2">
+    <div><label for="f-svc">Послуга</label>
+      <select id="f-svc" name="service">
+        <option>Підтримуюче прибирання</option><option>Генеральне прибирання</option>
+        <option>Після ремонту</option><option>Офіс</option><option>Миття вікон</option><option>Хімчистка меблів</option>
+      </select>
+    </div>
+    <div><label for="f-date">Бажана дата</label><input id="f-date" name="date" type="date"></div>
+  </div>
+  <div><label for="f-com">Коментар</label><textarea id="f-com" name="comment" rows="2" placeholder="Площа, адреса, побажання"></textarea></div>
+  <p class="err" id="f-err"></p>
+  <button class="btn" type="submit" id="f-btn">Замовити прибирання</button>
+  <p class="mono" style="margin:0">Передзвонюємо протягом 15 хвилин у робочий час</p>
+</form>
+<div class="ok" id="f-ok"><b>Дякуємо, заявку прийнято!</b><br>Демо: у робочій версії заявка йде адміністратору в Telegram — він передзвонює протягом 15 хвилин.</div>
+</div>
+  </div>
+</section>
 
   <h2>Часті питання</h2><div class='faq'><details><summary>Чи потрібно бути вдома?</summary><p>Ні, перший раз краще показати, де що лежить.</p></details><details><summary>Скільки коштує прибирання?</summary><p>1-кімнатна — 1 900 ₴, 2-кімнатна — 2 500 ₴.</p></details><details><summary>Чи є виїзд за місто?</summary><p>Так, по Вінницькій області — за домовленістю.</p></details></div>
   <div class="cta">
