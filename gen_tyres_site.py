@@ -160,15 +160,26 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 44px;fon
 .burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger.on span:nth-child(2){opacity:0}
 .burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mback{position:fixed;inset:0;background:rgba(15,20,22,.45);z-index:39;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mback{position:fixed;inset:0;background:rgba(15,20,22,.45);z-index:39;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
 .mback.on{opacity:1;visibility:visible}
-.mnav{position:fixed;top:0;right:0;bottom:0;width:min(350px,86vw);background:var(--bg);z-index:40;transform:translateX(104%);visibility:hidden;transition:transform .3s cubic-bezier(.22,.75,.25,1),visibility .3s;padding:20px 26px 28px;display:flex;flex-direction:column;overflow-y:auto;box-shadow:-24px 0 60px rgba(15,20,22,.22)}
-.mnav.on{transform:translateX(0);visibility:visible}
-.mclose{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;font-size:30px;line-height:1;color:var(--ink);font-family:var(--sans)}
-.mnav .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:44px 0 10px}
-.mnav a{padding:13px 0;border-bottom:1px solid var(--line)}
-.mnav a:last-of-type{border-bottom:0}
-.mnav a.go{color:var(--acc);margin-top:14px}
+.mnav{position:fixed;top:0;left:0;bottom:0;width:min(370px,88vw);background:var(--bg);z-index:40;transform:translateX(-104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.25,1),visibility .34s;padding:18px 26px 26px;display:flex;flex-direction:column;overflow-y:auto;box-shadow:24px 0 70px rgba(15,20,22,.25)}
+.mnav.on{transform:none;visibility:visible}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line2);margin-bottom:8px}
+.mclose{width:42px;height:42px;border:1px solid var(--line2);border-radius:3px;background:transparent;cursor:pointer;position:relative;flex:none}
+.mclose span{position:absolute;left:11px;right:11px;top:50%;height:2px;background:var(--ink)}
+.mclose span:first-child{transform:rotate(45deg)}
+.mclose span:last-child{transform:rotate(-45deg)}
+.mclose:hover{background:var(--ink)}
+.mclose:hover span{background:#fff}
+.mlinks{display:flex;flex-direction:column}
+.mlinks a{display:flex;align-items:baseline;gap:14px;font-family:var(--dsp);font-size:33px;text-transform:uppercase;line-height:1;padding:15px 0;border-bottom:1px solid var(--line);transition:color .15s, padding-left .18s}
+.mlinks a b{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:.08em;transition:color .15s}
+.mlinks a:hover{color:var(--acc);padding-left:6px}
+.mlinks a:hover b{color:var(--acc)}
+.mfoot{margin-top:auto;padding-top:26px}
+.mfoot .mono{display:block;margin-bottom:4px}
+.mtel{font-family:var(--mono);font-size:19px;margin:0 0 14px}
+.mfoot .btn{display:block;text-align:center}
 @media (max-width:940px){body.navopen{overflow:hidden}nav{display:none}.burger{display:block}}
 """
 
@@ -188,15 +199,23 @@ NAV = """<header>
 </header>
 <div class="mback" id="mback"></div>
 <aside class="mnav" id="mnav" aria-label="Меню">
-  <button class="mclose" id="mclose" aria-label="Закрити">×</button>
-  <p class="lbl">Розділи</p>
-  <a href="catalog.html">Каталог</a>
-  <a href="litni.html">Літні</a>
-  <a href="zimovi.html">Зимові</a>
-  <a href="vsesezonni.html">Всесезонні</a>
-  <a href="dostavka.html">Доставка</a>
-  <a href="kontakty.html">Контакти</a>
-  <a class="go" href="index.html#order">Замовити →</a>
+  <div class="mhead">
+    <a class="logo" href="index.html">""" + LOGO + """Шинний двір</a>
+    <button class="mclose" id="mclose" aria-label="Закрити"><span></span><span></span></button>
+  </div>
+  <div class="mlinks">
+    <a href="catalog.html"><b>01</b>Каталог</a>
+    <a href="litni.html"><b>02</b>Літні</a>
+    <a href="zimovi.html"><b>03</b>Зимові</a>
+    <a href="vsesezonni.html"><b>04</b>Всесезонні</a>
+    <a href="dostavka.html"><b>05</b>Доставка</a>
+    <a href="kontakty.html"><b>06</b>Контакти</a>
+  </div>
+  <div class="mfoot">
+    <span class="mono">Пн–Сб 9:00–19:00</span>
+    <p class="mtel">+380 __ ___ __ __</p>
+    <a class="btn" href="index.html#order">Підібрати шини</a>
+  </div>
 </aside>"""
 
 FOOTER = """<footer>
