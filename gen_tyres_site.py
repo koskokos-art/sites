@@ -60,7 +60,7 @@ nav a:hover,nav a.on{color:var(--ink)}
 .cta-btn:hover{background:var(--acc)}
 @media (max-width:940px){nav a:not(.cta-btn){display:none}}
 h1,h2,h3{font-family:var(--dsp);font-weight:700;text-transform:uppercase;letter-spacing:.005em}
-h1{font-size:clamp(44px,6.4vw,82px);line-height:.95;margin:8px 0 0}
+h1{font-size:clamp(42px,5.8vw,74px);line-height:.95;margin:8px 0 0}
 h2{font-size:clamp(30px,4vw,48px);line-height:1;margin:54px 0 14px}
 h3{font-size:26px;line-height:1.05;margin:22px 0 6px}
 p{margin:0 0 14px}
@@ -374,7 +374,7 @@ home_html_body = f"""
 """
 page("Шинний двір — шини в наявності у Вінниці: літні, зимові, всесезонні",
      "Магазин шин у Вінниці: літні від 2 050 ₴, зимові від 2 800 ₴, всесезонні від 3 450 ₴. Підбір за розміром, наявність на складі, доставка по Вінниці та області.",
-     "Шини, які є в наявності сьогодні", [("Головна", None)],
+     "Шини в наявності сьогодні", [("Головна", None)],
      home_html_body, "index.html", form=True,
      faq=[("Як дізнатись свій розмір?", "На боковині шини: 205/55 R16. Або напишіть марку й рік авто."),
           ("Чи можна замовити шини, яких немає?", "Так, під замовлення — 1–2 дні. Ми повідомимо, коли приїдуть."),
