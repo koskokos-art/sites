@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koskokos-art.github.io/sites/clean/sitemap.xml
