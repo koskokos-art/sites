@@ -209,6 +209,33 @@ var TYRES=[["175/70 R13", "літні", "Rosava ITEGRO", 1650, "в наявно�
   <article class="rev"><p>«Беру вже другий сезон. Ті самі люди, ті самі ціни. Ніякого «іншого менеджера»».</p><span>Сергій · Kodiaq</span></article>
 </div>
 
+<section id="order">
+  <h2>Замовити або підібрати</h2>
+  <div class="book">
+    <div><p class="lead">Напишіть розмір і марку авто — підкажемо, що є в наявності й що краще під ваш пробіг. Дзвонимо протягом 15 хвилин.</p>
+    <p class="mono" style="margin-top:16px">або телефоном: +380 __ ___ __ __</p></div>
+    <div>
+<form id="leadForm" novalidate>
+  <div class="f2">
+    <div><label for="f-name">Ім'я *</label><input id="f-name" name="name" placeholder="Як до вас звертатись" required maxlength="60"></div>
+    <div><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" class="tel" placeholder="+380 __ ___ __ __" inputmode="tel" required></div>
+  </div>
+  <div class="f2">
+    <div><label for="f-size">Розмір</label><input id="f-size" name="size" placeholder="205/55 R16"></div>
+    <div><label for="f-seas">Сезон</label>
+      <select id="f-seas" name="season"><option>Літні</option><option>Зимові</option><option>Всесезонні</option><option>Ще не вибрав</option></select>
+    </div>
+  </div>
+  <div><label for="f-com">Коментар</label><textarea id="f-com" name="comment" rows="2" placeholder="Авто, рік, побажання"></textarea></div>
+  <p class="err" id="f-err"></p>
+  <button class="btn" type="submit" id="f-btn">Замовити шини</button>
+  <p class="mono" style="margin:0">Передзвонюємо протягом 15 хвилин і підтверджуємо наявність</p>
+</form>
+<div class="ok" id="f-ok"><b>Дякуємо, заявку прийнято!</b><br>Демо: у робочій версії заявка йде менеджеру в Telegram — він передзвонює протягом 15 хвилин.</div>
+</div>
+  </div>
+</section>
+
   <h2>Часті питання</h2><div class='faq'><details><summary>Як дізнатись свій розмір?</summary><p>На боковині шини: 205/55 R16. Або напишіть марку й рік авто.</p></details><details><summary>Чи можна замовити шини, яких немає?</summary><p>Так, під замовлення — 1–2 дні. Ми повідомимо, коли приїдуть.</p></details><details><summary>Чи є доставка?</summary><p>По Вінниці — у день замовлення, по області — Нова пошта.</p></details></div>
   <div class="cta">
     <div><h3>Не впевнені в розмірі?</h3><p>Напишіть марку й рік авто — підберемо за каталогом виробника.</p></div>
