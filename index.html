@@ -1,240 +1,347 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сайти для малого бізнесу — портфоліо, 5 демо-кейсів</title>
-<meta name="description" content="Демо-кейси: лендинги для стоматології, клінінгу, автосервісу, кав'ярні та меблів на замовлення. Калькулятор, форма заявки, адаптив.">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/p/css/hub.css?v=4">
+<title>Костянтин — сайти та SEO для малого бізнесу</title>
+<meta name="description" content="Роблю сайти для малого бізнесу: лендинги, багатосторінкові сайти, SEO-сторінки, які приводять клієнтів з Google. Вінниця та вся Україна. Від 4 500 ₴, 3–5 днів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2efe9; --ink:#131211; --ink2:#1d1a17; --muted:#6f6a62;
+  --line:rgba(19,18,17,.14); --line2:rgba(19,18,17,.4);
+  --acc:#b4552e; --card:#fbf9f5;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16.5px;line-height:1.58;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 44px);margin:0 auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.04}
+section[id],div[id]{scroll-margin-top:84px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(242,239,233,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:23px;font-weight:600}
+.brand i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:26px}
+.nav a{font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.cta:hover{background:var(--acc)}
+@media (max-width:900px){.nav{display:none}}
+@media (max-width:520px){.brand{font-size:19px}.brand i{display:none}.cta{padding:10px 14px;font-size:10.5px}}
+
+/* hero */
+.hero{padding:78px 0 54px;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+h1{font-size:clamp(42px,6.6vw,84px)}
+h1 em{font-style:italic;color:var(--acc)}
+.lead{margin:26px 0 0;max-width:40ch;color:var(--muted);font-size:19px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.btn--solid{background:var(--ink);color:var(--paper)}
+.btn--solid:hover{background:var(--acc);border-color:var(--acc)}
+.btn--ghost:hover{background:#fff}
+.facts{list-style:none;margin:40px 0 0;padding:0;display:flex;gap:34px;flex-wrap:wrap}
+.facts b{display:block;font-family:var(--mono);font-size:20px;font-weight:500}
+.facts span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-side{border-top:1px solid var(--line2);padding-top:14px}
+.hero-side .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.hero-side .row span:last-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding-top:46px}}
+
+/* section head */
+section{padding:66px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line2);padding-bottom:16px;margin-bottom:34px}
+.head p{margin:0;max-width:36ch;color:var(--muted);font-size:15px}
+h2{font-size:clamp(30px,4.2vw,48px);margin-top:8px}
+@media (max-width:720px){.head{flex-direction:column;align-items:flex-start;gap:10px}.head p{max-width:100%}}
+
+/* works */
+.works{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.work{display:block;position:relative}
+.work .shot{aspect-ratio:16/10;overflow:hidden;background:#e4e0d8;border:1px solid var(--line)}
+.work .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.work:hover .shot img{transform:scale(1.035)}
+.work .meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0 0}
+.work h3{font-size:23px}
+.work .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.work p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:46ch}
+.work.big .shot{aspect-ratio:16/9}
+.work.big h3{font-size:30px}
+@media (max-width:820px){.works{grid-template-columns:1fr}.work.big .shot{aspect-ratio:16/10}}
+
+/* services */
+.svc{border-top:1px solid var(--line2)}
+.svc-row{display:grid;grid-template-columns:56px 1.1fr 1.4fr 170px;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc-row .num{font-family:var(--mono);font-size:11px;color:var(--acc)}
+.svc-row h3{font-size:24px}
+.svc-row p{margin:0;color:var(--muted);font-size:15px}
+.svc-row .val{font-family:var(--mono);font-size:13.5px;text-align:right;white-space:nowrap}
+@media (max-width:820px){.svc-row{grid-template-columns:36px 1fr}.svc-row p{grid-column:2;margin-top:6px}.svc-row .val{grid-column:2;text-align:left;margin-top:4px}}
+
+/* seo */
+.seo{background:var(--ink);color:#f1ede4}
+.seo .head{border-color:rgba(241,237,228,.25)}
+.seo .head p{color:rgba(241,237,228,.6)}
+.seo h2,.seo h3{color:#f1ede4}
+.seo .mono{color:rgba(241,237,228,.5)}
+.seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.seo p{color:rgba(241,237,228,.72);font-size:16.5px}
+.seo ol{margin:0;padding-left:22px;color:rgba(241,237,228,.8)}
+.seo li{padding:6px 0}
+.seo-links{margin-top:26px;border-top:1px solid rgba(241,237,228,.25)}
+.seo-links a{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(241,237,228,.18);font-family:var(--serif);font-size:20px}
+.seo-links a:hover{color:var(--acc)}
+.seo-links span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;align-self:center;color:rgba(241,237,228,.5)}
+@media (max-width:860px){.seo-grid{grid-template-columns:1fr;gap:28px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.step b{display:block;font-family:var(--mono);font-size:11px;color:var(--acc);margin-bottom:12px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price{background:var(--card);border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column}
+.price.hot{background:#fff;border-color:var(--ink)}
+.price .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.price h3{font-size:27px;margin:12px 0 4px}
+.price .num{font-family:var(--mono);font-size:24px;margin:8px 0 18px}
+.price ul{list-style:none;margin:0 0 20px;padding:0;flex:1}
+.price li{font-size:14.5px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.prices{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+form{display:grid;gap:16px}
+input,select,textarea{width:100%;min-width:0;padding:13px 0;border:0;border-bottom:1px solid var(--line2);background:transparent;font-family:var(--sans);font-size:16.5px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+label{display:block;margin-bottom:4px}
+button{background:var(--ink);color:var(--paper);border:0;padding:16px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--acc)}
+@media (max-width:860px){.contact{grid-template-columns:1fr;gap:30px}}
+
+footer{border-top:1px solid var(--line2);padding:30px 0 44px}
+.frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+</style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html">PORTFOLIO<span>сайти для малого бізнесу</span></a>
-    <nav class="top__nav">
-      <a href="#cases">Кейси</a><a href="#what">Що входить</a><a href="#price">Ціна</a><a href="#contact">Замовити</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Костянтин <i>сайти · SEO</i></a>
+    <nav class="nav">
+      <a href="#works">Роботи</a>
+      <a href="#services">Послуги</a>
+      <a href="#seo">SEO</a>
+      <a href="#prices">Ціни</a>
     </nav>
-    <a class="btn btn--sm" href="#contact">Замовити сайт</a>
+    <a class="cta" href="#contact">Написати</a>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <p class="eyebrow"><i></i>Демо-кейси · 6 сайтів · 2026</p>
-    <h1>Сайти, які приносять<br><span class="serif">заявки, а не просто</span><br>«є сторінка»</h1>
-    <p class="lead">Кожен кейс — повноцінний лендинг: калькулятор вартості, форма, яка падає власнику
-      в базу й месенджер, і мобільна версія, яка відкривається за секунду. Бренди вигадані — щоб показати
-      підхід, а не чужий бізнес.</p>
-    <div class="hero__btns">
-      <a class="btn" href="#cases">Подивитись кейси</a>
-      <a class="btn btn--ghost" href="#price">Скільки коштує</a>
+<main id="top">
+  <section class="hero">
+    <div>
+      <p class="mono">Вінниця · вся Україна · 2026</p>
+      <h1 style="margin-top:16px">Сайт, який приводять <em>клієнтів</em></h1>
+      <p class="lead">Лендинги й сайти для малого бізнесу: швидкі, з нормальною структурою, з SEO-сторінками під пошук. Без шаблонів і «як у всіх».</p>
+      <div class="btns">
+        <a class="btn btn--solid" href="#works">Подивитись роботи</a>
+        <a class="btn btn--ghost" href="#prices">Скільки коштує</a>
+      </div>
+      <ul class="facts">
+        <li><b>3–5 днів</b><span>від брифу до запуску</span></li>
+        <li><b>від 4 500 ₴</b><span>сайт під ключ</span></li>
+        <li><b>100%</b><span>мобільна версія</span></li>
+      </ul>
     </div>
-    <ul class="facts">
-      <li><b>6</b><span>готових кейсів<br>у різних нішах</span></li>
-      <li><b>3–5 днів</b><span>від брифу<br>до запуску</span></li>
-      <li><b>100%</b><span>робочий бекенд:<br>заявки в базі</span></li>
-    </ul>
+    <div class="hero-side">
+      <p class="mono" style="margin:0 0 10px">Що роблю</p>
+      <div class="row"><span>Лендинг / сайт-візитка</span><span>від 4 500 ₴</span></div>
+      <div class="row"><span>Багатосторінковий сайт</span><span>від 7 000 ₴</span></div>
+      <div class="row"><span>SEO-сторінки під запити</span><span>4 шт / 1 500 ₴</span></div>
+      <div class="row"><span>Технічний SEO-аудит</span><span>1 500 ₴</span></div>
+      <div class="row"><span>Адмінка + заявки в Telegram</span><span>входить</span></div>
+    </div>
   </section>
 
-  <section class="sec" id="cases">
+  <section id="works">
     <div class="wrap">
-      <div class="sec__head">
-        <p class="eyebrow"><i></i>01 / Кейси</p>
-        <h2>Шість ніш, шість підходів</h2>
-        <p class="sub">Кожен кейс можна відкрити на телефоні: клікніть на картку. Усередині — живий калькулятор
-          і форма, яка реально зберігає заявку.</p>
+      <div class="head">
+        <div><p class="mono">01 — роботи</p><h2>Останні сайти</h2></div>
+        <p>Кожен — під конкретну нішу: своя структура, свої тексти, свій прайс. Клікайте, щоб відкрити.</p>
       </div>
-
-      <div class="cases">
-        
-        <article class="case">
-          <a class="case__shot" href="case-dentar.html" aria-label="ДЕНТАР — відкрити кейс">
-            <img src="static/p/shots/dentar.webp" alt="ДЕНТАР — приклад сайту" loading="lazy" width="390" height="844">
-          </a>
-          <div class="case__body">
-            <p class="case__niche">Стоматологія</p>
-            <h3>ДЕНТАР</h3>
-            <p class="case__desc">Лікування зубів…</p>
-            <ul class="case__tags">
-              <li>світлий стиль</li>
-              <li>калькулятор</li>
-              <li>форма заявки</li>
-              <li>адаптив</li>
-            </ul>
-            <a class="case__link" href="case-dentar.html">Відкрити кейс <span>→</span></a>
-          </div>
-        </article>
-        
-        <article class="case">
-          <a class="case__shot" href="case-chysto.html" aria-label="ЧИСТО — відкрити кейс">
-            <img src="static/p/shots/chysto.webp" alt="ЧИСТО — приклад сайту" loading="lazy" width="390" height="844">
-          </a>
-          <div class="case__body">
-            <p class="case__niche">Клінінг</p>
-            <h3>ЧИСТО</h3>
-            <p class="case__desc">Прибирання, після…</p>
-            <ul class="case__tags">
-              <li>світлий стиль</li>
-              <li>калькулятор</li>
-              <li>форма заявки</li>
-              <li>адаптив</li>
-            </ul>
-            <a class="case__link" href="case-chysto.html">Відкрити кейс <span>→</span></a>
-          </div>
-        </article>
-        
-        <article class="case">
-          <a class="case__shot" href="case-motor.html" aria-label="МОТОР — відкрити кейс">
-            <img src="static/p/shots/motor.webp" alt="МОТОР — приклад сайту" loading="lazy" width="390" height="844">
-          </a>
-          <div class="case__body">
-            <p class="case__niche">Автосервіс</p>
-            <h3>МОТОР</h3>
-            <p class="case__desc">Ремонт авто…</p>
-            <ul class="case__tags">
-              <li>темний стиль</li>
-              
-              <li>форма заявки</li>
-              <li>адаптив</li>
-            </ul>
-            <a class="case__link" href="case-motor.html">Відкрити кейс <span>→</span></a>
-          </div>
-        </article>
-        
-        <article class="case">
-          <a class="case__shot" href="case-cafe.html" aria-label="РАНОК — відкрити кейс">
-            <img src="static/p/shots/cafe.webp" alt="РАНОК — приклад сайту" loading="lazy" width="390" height="844">
-          </a>
-          <div class="case__body">
-            <p class="case__niche">Кав&#39;ярня</p>
-            <h3>РАНОК</h3>
-            <p class="case__desc">Кава, заради якої…</p>
-            <ul class="case__tags">
-              <li>editorial</li>
-              
-              <li>форма заявки</li>
-              <li>адаптив</li>
-            </ul>
-            <a class="case__link" href="case-cafe.html">Відкрити кейс <span>→</span></a>
-          </div>
-        </article>
-        
-        <article class="case">
-          <a class="case__shot" href="case-interior.html" aria-label="DEREVO — відкрити кейс">
-            <img src="static/p/shots/interior.webp" alt="DEREVO — приклад сайту" loading="lazy" width="390" height="844">
-          </a>
-          <div class="case__body">
-            <p class="case__niche">Меблі на замовлення</p>
-            <h3>DEREVO</h3>
-            <p class="case__desc">Меблі за…</p>
-            <ul class="case__tags">
-              <li>editorial</li>
-              <li>калькулятор</li>
-              <li>форма заявки</li>
-              <li>адаптив</li>
-            </ul>
-            <a class="case__link" href="case-interior.html">Відкрити кейс <span>→</span></a>
-          </div>
-        </article>
-        
-
-        <article class="case case--extra">
-          <a class="case__shot" href="case-budera.html" aria-label="BUDERA — відкрити кейс">
-            <img src="static/p/shots/budera.webp" alt="BUDERA — ремонт квартир" loading="lazy" width="390" height="844">
-          </a>
-          <div class="case__body">
-            <p class="case__niche">Ремонт квартир</p>
-            <h3>BUDERA</h3>
-            <p class="case__desc">Ремонт квартири, після якого…</p>
-            <ul class="case__tags"><li>світлий стиль</li><li>калькулятор</li><li>форма заявки</li><li>адаптив</li></ul>
-            <a class="case__link" href="case-budera.html">Відкрити кейс <span>→</span></a>
-          </div>
-        </article>
+      <div class="works">
+        <a class="work big" href="biz-clean.html">
+          <div class="shot"><img src="img/portfolio/clean.webp" alt="Сайт клінінгової компанії" loading="lazy"></div>
+          <div class="meta"><h3>Клінінг — Вінниця</h3><span class="tag">лендинг · калькулятор</span></div>
+          <p>Калькулятор вартості, 6 послуг, прайс із 11 позицій, форма заявки.</p>
+        </a>
+        <a class="work" href="norda.html">
+          <div class="shot"><img src="img/portfolio/norda.webp" alt="NORDA cleaning" loading="lazy"></div>
+          <div class="meta"><h3>NORDA — клінінг</h3><span class="tag">кейс · SEO-структура</span></div>
+          <p>Пакети, команда, відгуки, FAQ + 3 SEO-сторінки під пошук.</p>
+        </a>
+        <a class="work" href="biz-salon.html">
+          <div class="shot"><img src="img/portfolio/salon.webp" alt="Сайт салону краси" loading="lazy"></div>
+          <div class="meta"><h3>Салон краси</h3><span class="tag">лендинг · фото</span></div>
+          <p>16 позицій прайсу, майстри, форма запису, галерея робіт.</p>
+        </a>
+        <a class="work" href="biz-flowers.html">
+          <div class="shot"><img src="img/portfolio/flowers.webp" alt="Сайт квіткового магазину" loading="lazy"></div>
+          <div class="meta"><h3>Квіти — Love Story</h3><span class="tag">лендинг · прайс</span></div>
+          <p>Прайс, доставка, контакти двох точок, мінімалістична подача.</p>
+        </a>
+        <a class="work" href="https://shinoff.com.ua/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/portfolio/shinoff.webp" alt="Сайт шиномонтажу ШинOFF" loading="lazy"></div>
+          <div class="meta"><h3>ШинOFF — шиномонтаж</h3><span class="tag">реальний клієнт</span></div>
+          <p>Запис на час, дві точки, адмінка для цін, заявки в Telegram.</p>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="sec sec--dark" id="what">
+  <section id="services" style="padding-top:0">
     <div class="wrap">
-      <div class="sec__head">
-        <p class="eyebrow"><i></i>02 / Що входить</p>
-        <h2>Не «красива картинка»,<br>а робочий інструмент</h2>
+      <div class="head">
+        <div><p class="mono">02 — послуги</p><h2>Що можна замовити</h2></div>
+        <p>Обираєте один пункт або все разом. Ціна фіксується до старту роботи.</p>
       </div>
-      <div class="grid4">
-        <div class="feat"><h3>Калькулятор вартості</h3><p>Рахує на сервері: клієнт бачить бюджет до дзвінка, ви отримуєте заявку вже з сумою.</p></div>
-        <div class="feat"><h3>Заявки в базу</h3><p>SQLite + панель: ім'я, телефон, площа/обсяг, кошторис, статус обробки. Нічого не губиться.</p></div>
-        <div class="feat"><h3>Швидкість</h3><p>Перший екран 60–120 КБ: WebP у трьох розмірах, ліниве завантаження, без важких бібліотек.</p></div>
-        <div class="feat"><h3>Захист від спаму</h3><p>Валідація телефону, honeypot, ліміт заявок з IP, дублі не створюються.</p></div>
-        <div class="feat"><h3>Мобільна версія</h3><p>80% власників дивляться з телефона. Перевірено на 390px, є кнопка дзвінка/заявки внизу.</p></div>
-        <div class="feat"><h3>SEO-база</h3><p>Заголовки, опис, Open Graph, швидкі метрики. Далі — підключення домену й аналітики.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="price">
-    <div class="wrap price">
-      <div>
-        <p class="eyebrow"><i></i>03 / Ціна</p>
-        <h2>Один сайт —<br>фіксована сума</h2>
-        <p class="sub">Без «від і до». У ціну входить усе, що є в кейсах вище, плюс домен і налаштування.</p>
-        <ul class="ticks">
-          <li>Лендинг до 8 секцій + калькулятор</li>
-          <li>Форма заявок у базу і в Telegram</li>
-          <li>Домен .com/.site на рік + налаштування</li>
-          <li>Правки протягом першого місяця</li>
-          <li>Тексти й фото — заміню з ваших матеріалів</li>
-        </ul>
-      </div>
-      <div class="price__card">
-        <p class="price__lbl">Сайт під ключ</p>
-        <p class="price__val">5 000 ₴</p>
-        <p class="price__note">Термін — 3–5 днів після брифа. Оплата після того, як побачите готовий сайт на своєму домені.</p>
-        <a class="btn btn--wide" href="#contact">Залишити заявку</a>
-        <p class="price__sub">Другий сайт у тій самій ніші — −20%</p>
+      <div class="svc">
+        <div class="svc-row"><span class="num">01</span><h3>Лендинг / сайт-візитка</h3><p>Одна сторінка: послуги, ціни, контакти, форма заявки. Швидко й недорого.</p><span class="val">від 4 500 ₴ · 3–5 днів</span></div>
+        <div class="svc-row"><span class="num">02</span><h3>Багатосторінковий сайт</h3><p>Головна + окремі сторінки послуг, політики, контактів і статей. Під SEO.</p><span class="val">від 7 000 ₴ · 1–2 тижні</span></div>
+        <div class="svc-row"><span class="num">03</span><h3>SEO-сторінки під запити</h3><p>Тексти під конкретні пошукові запити: ціна, послуга, місто. 4 сторінки на місяць.</p><span class="val">1 500 ₴ / 4 шт</span></div>
+        <div class="svc-row"><span class="num">04</span><h3>Технічний SEO-аудит</h3><p>Перевірка: sitemap, canonical, дублі, швидкість, мета-теги, GSC і GA4.</p><span class="val">1 500 ₴ разово</span></div>
+        <div class="svc-row"><span class="num">05</span><h3>Адмінка й заявки</h3><p>Клієнт сам міняє ціни й тексти, заявки падають одразу в Telegram. Входить у 01–02.</p><span class="val">входить</span></div>
+        <div class="svc-row"><span class="num">06</span><h3>Підтримка</h3><p>Дрібні правки, нові блоки, консультації — по 800 ₴/год або пакетом.</p><span class="val">від 800 ₴</span></div>
       </div>
     </div>
   </section>
 
-  <section class="sec sec--soft" id="contact">
+  <section id="seo" class="seo">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="mono">03 — SEO</p><h2>Органічне просування</h2></div>
+        <p>Не обіцянки «виведемо в топ за тиждень». Це робота по структурі, контенту й індексації.</p>
+      </div>
+      <div class="seo-grid">
+        <div>
+          <p>SEO-сторінка — це окрема сторінка сайту під конкретний запит, який людина вводить у Google: «прибирання квартири львів ціна», «хімчистка дивана». Вона будується за формулою: заголовок із цифрою, перший абзац із проблемою, таблиця цін, FAQ і кнопка заявки.</p>
+          <p>Google сам починає показувати ці сторінки у пошуку — без оплати за кліки. Це довго, але це актив, який працює роками.</p>
+        </div>
+        <div>
+          <ol>
+            <li>Збираю запити: що люди шукають у вашій ніші й місті</li>
+            <li>Роблю структуру сайту: головна → послуги → статті</li>
+            <li>Пишу сторінки: текст, meta, таблиці, FAQ</li>
+            <li>Додаю розмітку Schema (Article, FAQPage) і sitemap</li>
+            <li>Підключаю Google Search Console і GA4 — видно, що індексується</li>
+            <li>Раз на місяць — нові сторінки й аналіз результатів</li>
+          </ol>
+        </div>
+      </div>
+      <div class="seo-links">
+        <a href="norda-prybyrannya-kvartyry.html">Прибирання квартир у Львові: ціна від 1 900 ₴ — приклад SEO-сторінки <span>дивитись</span></a>
+        <a href="norda-prybyrannya-pislya-remontu.html">Прибирання після ремонту: 4 помилки — приклад <span>дивитись</span></a>
+        <a href="norda-himchystka-dyvana.html">Хімчистка дивана: 900 ₴ і 4 години — приклад <span>дивитись</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="mono">04 — процес</p><h2>Як це відбувається</h2></div>
+        <p>Від брифу до запуску — зазвичай 3–5 днів для лендингу.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Бриф</h3><p>5 питань у чаті: назва, послуги, ціни, контакти, фото.</p></div>
+        <div class="step"><b>02</b><h3>Прототип</h3><p>Структура й тексти на погодження, правки до 2 разів.</p></div>
+        <div class="step"><b>03</b><h3>Сайт</h3><p>Верстка, мобільна версія, форма заявки, адмінка.</p></div>
+        <div class="step"><b>04</b><h3>Запуск</h3><p>Домен, хостинг, перевірка швидкості, передача доступів.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="mono">05 — ціни</p><h2>Пакети</h2></div>
+        <p>Оплата: половина на старті, половина після запуску. Домен і хостинг — на ваш акаунт.</p>
+      </div>
+      <div class="prices">
+        <div class="price">
+          <span class="tag">Старт</span>
+          <h3>Лендинг</h3>
+          <div class="num">4 500 ₴</div>
+          <ul><li>Одна сторінка</li><li>Дизайн під вашу нишу</li><li>Мобільна версія</li><li>Форма заявки в Telegram</li><li>3–5 днів</li></ul>
+          <a class="btn" href="#contact">Замовити</a>
+        </div>
+        <div class="price hot">
+          <span class="tag">Найпопулярніше</span>
+          <h3>Сайт + SEO</h3>
+          <div class="num">6 000 ₴<br><small style="font-family:var(--sans);font-size:14px;color:var(--muted)">+ 1 500 ₴/міс за 4 статті</small></div>
+          <ul><li>Лендинг або 4 сторінки</li><li>4 SEO-статті щомісяця</li><li>Schema, sitemap, GSC, GA4</li><li>Адмінка для цін</li><li>Звіт раз на місяць</li></ul>
+          <a class="btn btn--solid" href="#contact">Замовити</a>
+        </div>
+        <div class="price">
+          <span class="tag">Максимум</span>
+          <h3>Багатосторінковий</h3>
+          <div class="num">від 7 000 ₴</div>
+          <ul><li>Головна + сторінки послуг</li><li>Блог із SEO-сторінками</li><li>Адмінка й заявки</li><li>Технічний SEO-аудит у комплекті</li><li>1–2 тижні</li></ul>
+          <a class="btn" href="#contact">Замовити</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
     <div class="wrap contact">
       <div>
-        <p class="eyebrow"><i></i>04 / Заявка</p>
-        <h2>Хочу сайт</h2>
-        <p class="sub">Залишіть номер і нішу — зв'яжемось протягом робочого дня, покажемо кейс у вашій темі
-          і скажемо точну суму.</p>
+        <p class="mono">06 — контакт</p>
+        <h2 style="margin:10px 0 16px">Напишіть, що за бізнес — скажу ціну й терміни</h2>
+        <p style="color:var(--muted);max-width:38ch">Відповідаю протягом години в робочий час. Можна просто надіслати посилання на ваш Instagram або картку Google.</p>
       </div>
-      <form class="form" id="hubForm" novalidate>
-        <div class="row">
-          <label><span>Ім'я *</span><input type="text" name="name" placeholder="Олена" required maxlength="60"></label>
-          <label><span>Телефон *</span><input type="tel" name="phone" placeholder="+380 __ ___ __ __" required></label>
+      <form id="f" novalidate>
+        <div><label class="mono" for="n">Ім'я</label><input id="n" placeholder="Як до вас звертатись"></div>
+        <div><label class="mono" for="p">Телефон або Telegram</label><input id="p" placeholder="+380 __ ___ __ __ / @нік"></div>
+        <div><label class="mono" for="w">Що потрібно</label>
+          <select id="w"><option>Лендинг</option><option>Сайт + SEO</option><option>Багатосторінковий сайт</option><option>SEO-аудит</option><option>Ще не знаю</option></select>
         </div>
-        <label><span>Ніша / задача</span><input type="text" name="comment" placeholder="Наприклад: стоматологія у Львові, потрібен сайт з записом" maxlength="300"></label>
-        <input type="text" name="company" class="hp" tabindex="-1" aria-hidden="true">
-        <label class="chk"><input type="checkbox" name="consent" required><span>Погоджуюсь на обробку даних для зв'язку</span></label>
-        <button class="btn btn--wide" type="submit">Надіслати</button>
-        <p class="err" id="hubErr" hidden></p>
-        <p class="note">Заявка зберігається в базі — можете самі перевірити в адмінці.</p>
+        <div><label class="mono" for="c">Про бізнес</label><textarea id="c" rows="2" placeholder="Що за бізнес, місто, чи є зараз сайт"></textarea></div>
+        <div><button type="submit">Надіслати</button></div>
+        <p class="mono" id="msg" style="display:none;color:var(--acc)">Демо: заявку не надіслано</p>
       </form>
-      <div class="done" id="hubDone" hidden>
-        <i>✓</i><h3>Заявку прийнято</h3><p>Дякуємо! Зв'яжемось протягом робочого дня.</p>
-      </div>
     </div>
   </section>
 </main>
 
-<footer class="ftr">
-  <div class="wrap ftr__in">
-    <p>© 2026 Portfolio · демо-кейси. Бренди вигадані, дані реальних компаній не використовуються.</p>
-    <nav><a href="#cases">Кейси</a><a href="#price">Ціна</a><a href="#contact">Замовити</a></p></nav>
+<footer>
+  <div class="wrap frow">
+    <span>Костянтин · сайти та SEO</span>
+    <span>Вінниця / онлайн по Україні</span>
+    <span>2026</span>
   </div>
 </footer>
 
-<script>window.STATIC = {"hub": true};</script>
-<script src="static/p/js/hub.js?v=4" defer></script>
+<script>
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var m = document.getElementById('msg');
+  m.style.display='block';
+  m.textContent='Демо: заявку не надіслано';
+});
+</script>
 </body>
 </html>
