@@ -111,6 +111,17 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 44px;fon
 .article p,.article li{font-size:17.5px}
 .article h2{margin-top:40px}
 .article table{margin:16px 0}
+.burger{display:none;width:46px;height:40px;border:1px solid var(--line2);border-radius:10px;background:transparent;cursor:pointer;padding:0;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--ink);border-radius:2px;transition:.18s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:26px}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:28;padding:78px 20px 28px;overflow:auto}
+.mnav.on{display:flex;flex-direction:column}
+.mnav a{font-size:22px;font-weight:700;padding:15px 0;border-bottom:1px solid var(--line)}
+.mnav a:first-child{padding-top:6px}
+@media (max-width:900px){body.navopen{overflow:hidden}nav{display:none}.burger{display:block}}
 """
 
 FORM_HTML = """
@@ -157,6 +168,14 @@ JS = """
     f.style.display='none'; ok.style.display='block';
   });
 })();
+(function(){
+  var b=document.getElementById('burger'), m=document.getElementById('mnav');
+  if(!b||!m) return;
+  function set(on){ b.classList.toggle('on',on); m.classList.toggle('on',on); document.body.classList.toggle('navopen',on); b.setAttribute('aria-expanded', on?'true':'false'); }
+  b.addEventListener('click', function(){ set(!m.classList.contains('on')); });
+  m.addEventListener('click', function(e){ if(e.target.tagName==='A') set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
+})();
 """
 
 NAV = """<header>
@@ -168,6 +187,18 @@ NAV = """<header>
       <a href="kontakty.html" class="{kontakty}">Контакти</a>
       <a class="cta-btn" href="index.html#order">Замовити</a>
     </nav>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="index.html#services">Послуги</a>
+    <a href="kvartyry.html">Прибирання квартир</a>
+    <a href="pislya-remontu.html">Після ремонту</a>
+    <a href="ofisy.html">Офіси</a>
+    <a href="vikna.html">Миття вікон</a>
+    <a href="himchystka.html">Хімчистка</a>
+    <a href="tsiny.html">Ціни</a>
+    <a href="kontakty.html">Контакти</a>
+    <a href="index.html#order" style="color:var(--acc)">Замовити →</a>
   </div>
 </header>"""
 

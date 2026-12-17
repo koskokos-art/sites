@@ -154,6 +154,18 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 44px;fon
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
 .filters button{background:transparent;border:1px solid var(--line2);padding:9px 16px;border-radius:30px;font-family:var(--sans);font-size:13.5px;cursor:pointer;color:var(--ink)}
 .filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.burger{display:none;width:46px;height:40px;border:1px solid var(--line2);border-radius:3px;background:transparent;cursor:pointer;padding:0;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--ink);transition:.18s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:26px}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:28;padding:78px 20px 28px;overflow:auto}
+.mnav.on{display:flex;flex-direction:column}
+.mnav a{font-family:var(--dsp);font-size:30px;text-transform:uppercase;line-height:1;padding:16px 0;border-bottom:1px solid var(--line)}
+.mnav a:first-child{padding-top:6px}
+@media (max-width:940px){body.navopen{overflow:hidden}.mnav{display:none}.mnav.on{display:flex}}
+@media (max-width:940px){nav{display:none}.burger{display:block}}
 """
 
 LOGO = '<svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="currentColor" stroke-width="2.2"/><path d="M6.5 9.5h13M5.5 13h15M6.5 16.5h13" stroke="currentColor" stroke-width="2"/></svg>'
@@ -167,6 +179,16 @@ NAV = """<header>
       <a href="kontakty.html" class="{kontakty}">Контакти</a>
       <a class="cta-btn" href="index.html#order">Підібрати шини</a>
     </nav>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="catalog.html">Каталог</a>
+    <a href="litni.html">Літні</a>
+    <a href="zimovi.html">Зимові</a>
+    <a href="vsesezonni.html">Всесезонні</a>
+    <a href="dostavka.html">Доставка</a>
+    <a href="kontakty.html">Контакти</a>
+    <a href="index.html#order" style="color:var(--acc)">Підібрати шини →</a>
   </div>
 </header>"""
 
@@ -217,6 +239,14 @@ JS_FORM = """
     if(digits.length!==12){ err.textContent='Телефон у форматі +380 XX XXX XX XX'; err.style.display='block'; return; }
     f.style.display='none'; ok.style.display='block';
   });
+})();
+(function(){
+  var b=document.getElementById('burger'), m=document.getElementById('mnav');
+  if(!b||!m) return;
+  function set(on){ b.classList.toggle('on',on); m.classList.toggle('on',on); document.body.classList.toggle('navopen',on); b.setAttribute('aria-expanded', on?'true':'false'); }
+  b.addEventListener('click', function(){ set(!m.classList.contains('on')); });
+  m.addEventListener('click', function(e){ if(e.target.tagName==='A') set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
 })();
 """
 
