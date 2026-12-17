@@ -164,6 +164,8 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 44px;fon
 .mback.on{opacity:1;visibility:visible}
 .mnav{position:fixed;top:0;left:0;bottom:0;width:min(370px,88vw);background:var(--bg);z-index:40;transform:translateX(-104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.25,1),visibility .34s;padding:18px 26px 26px;display:flex;flex-direction:column;overflow-y:auto;box-shadow:24px 0 70px rgba(15,20,22,.25)}
 .mnav.on{transform:none;visibility:visible}
+.mnav .logo{font-size:21px;gap:9px;padding-right:10px}
+.mnav .logo svg{width:22px;height:22px}
 .mhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line2);margin-bottom:8px}
 .mclose{width:42px;height:42px;border:1px solid var(--line2);border-radius:3px;background:transparent;cursor:pointer;position:relative;flex:none}
 .mclose span{position:absolute;left:11px;right:11px;top:50%;height:2px;background:var(--ink)}
