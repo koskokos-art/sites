@@ -160,12 +160,16 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 44px;fon
 .burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger.on span:nth-child(2){opacity:0}
 .burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mnav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:28;padding:78px 20px 28px;overflow:auto}
-.mnav.on{display:flex;flex-direction:column}
-.mnav a{font-family:var(--dsp);font-size:30px;text-transform:uppercase;line-height:1;padding:16px 0;border-bottom:1px solid var(--line)}
-.mnav a:first-child{padding-top:6px}
-@media (max-width:940px){body.navopen{overflow:hidden}.mnav{display:none}.mnav.on{display:flex}}
-@media (max-width:940px){nav{display:none}.burger{display:block}}
+.mback{position:fixed;inset:0;background:rgba(15,20,22,.45);z-index:39;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mback.on{opacity:1;visibility:visible}
+.mnav{position:fixed;top:0;right:0;bottom:0;width:min(350px,86vw);background:var(--bg);z-index:40;transform:translateX(104%);visibility:hidden;transition:transform .3s cubic-bezier(.22,.75,.25,1),visibility .3s;padding:20px 26px 28px;display:flex;flex-direction:column;overflow-y:auto;box-shadow:-24px 0 60px rgba(15,20,22,.22)}
+.mnav.on{transform:translateX(0);visibility:visible}
+.mclose{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;font-size:30px;line-height:1;color:var(--ink);font-family:var(--sans)}
+.mnav .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:44px 0 10px}
+.mnav a{padding:13px 0;border-bottom:1px solid var(--line)}
+.mnav a:last-of-type{border-bottom:0}
+.mnav a.go{color:var(--acc);margin-top:14px}
+@media (max-width:940px){body.navopen{overflow:hidden}nav{display:none}.burger{display:block}}
 """
 
 LOGO = '<svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="currentColor" stroke-width="2.2"/><path d="M6.5 9.5h13M5.5 13h15M6.5 16.5h13" stroke="currentColor" stroke-width="2"/></svg>'
@@ -182,15 +186,18 @@ NAV = """<header>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div class="mnav" id="mnav">
+<div class="mback" id="mback"></div>
+<aside class="mnav" id="mnav" aria-label="Меню">
+  <button class="mclose" id="mclose" aria-label="Закрити">×</button>
+  <p class="lbl">Розділи</p>
   <a href="catalog.html">Каталог</a>
   <a href="litni.html">Літні</a>
   <a href="zimovi.html">Зимові</a>
   <a href="vsesezonni.html">Всесезонні</a>
   <a href="dostavka.html">Доставка</a>
   <a href="kontakty.html">Контакти</a>
-  <a href="index.html#order" style="color:var(--acc)">Підібрати шини →</a>
-</div>"""
+  <a class="go" href="index.html#order">Замовити →</a>
+</aside>"""
 
 FOOTER = """<footer>
   <div class="wrap">
@@ -241,10 +248,12 @@ JS_FORM = """
   });
 })();
 (function(){
-  var b=document.getElementById('burger'), m=document.getElementById('mnav');
+  var b=document.getElementById('burger'), m=document.getElementById('mnav'), k=document.getElementById('mback'), x=document.getElementById('mclose');
   if(!b||!m) return;
-  function set(on){ b.classList.toggle('on',on); m.classList.toggle('on',on); document.body.classList.toggle('navopen',on); b.setAttribute('aria-expanded', on?'true':'false'); }
+  function set(on){ b.classList.toggle('on',on); m.classList.toggle('on',on); if(k) k.classList.toggle('on',on); document.body.classList.toggle('navopen',on); b.setAttribute('aria-expanded', on?'true':'false'); }
   b.addEventListener('click', function(){ set(!m.classList.contains('on')); });
+  if(k) k.addEventListener('click', function(){ set(false); });
+  if(x) x.addEventListener('click', function(){ set(false); });
   m.addEventListener('click', function(e){ if(e.target.tagName==='A') set(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
 })();
