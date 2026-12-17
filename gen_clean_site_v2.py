@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Многостраничный демо-сайт клининга: главная, 5 услуг, цены, контакты, форма."""
+import json
+from pathlib import Path
+
+OUT = Path("/home/ubuntu/.hermes/profiles/site/workspace/public-sites/clean")
+BASE = "https://koskokos-art.github.io/sites/clean/"
+OUT.mkdir(parents=True, exist_ok=True)
+for f in OUT.glob("*.html"):
+    f.unlink()
+(OUT / "sitemap.xml").unlink(missing_ok=True)
+(OUT / "robots.txt").unlink(missing_ok=True)
+
+CSS = """
+:root{--bg:#eef1ef;--card:#f8faf9;--ink:#0f1f1c;--muted:#5f7169;--line:rgba(15,31,28,.13);--line2:rgba(15,31,28,.4);
+--acc:#1f5c4a;--acc2:#2d7a63;--sans:"Manrope",-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(238,241,239,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px}
+.logo i{width:20px;height:20px;border-radius:50%;background:var(--acc);position:relative}
+.logo i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:14px;color:var(--muted)}
+nav a:hover,nav a.on{color:var(--ink)}
+.cta-btn{background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+.cta-btn:hover{background:var(--acc)}
+@media (max-width:900px){nav a:not(.cta-btn){display:none}}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:14px 0 0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:44px 0 14px}
+h3{font-size:21px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs{padding-top:24px;font-size:13px;color:var(--muted)}
+.crumbs a:hover{color:var(--ink)}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:48ch}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:16px}
+td,th{padding:11px 0;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td:last-child,th:last-child{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
+ul{margin:0 0 16px;padding-left:22px}li{margin-bottom:7px}
+.cta{background:var(--ink);color:#f3efe6;padding:30px 28px;margin:40px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;border-radius:18px}
+.cta h3{margin:0;color:#f3efe6;font-size:26px}
+.cta p{margin:6px 0 0;color:rgba(243,239,230,.7);font-size:14.5px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:14px 24px;font-family:var(--sans);font-weight:700;font-size:14px;border-radius:12px;white-space:nowrap;border:0;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn--dark{background:var(--ink)}
+.faq{border-top:1px solid var(--line2);margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-size:19px;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin:8px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;min-height:150px}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.card .mono{display:block;margin-top:14px}
+.card .p{font-family:var(--mono);font-size:13px;margin-top:10px}
+@media (max-width:820px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.cards{grid-template-columns:1fr}}
+.hero{padding:46px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero img{border-radius:18px;width:100%;height:430px;object-fit:cover;display:block}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:30px}.hero img{height:280px}}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px}
+.facts b{display:block;font-family:var(--mono);font-size:20px}
+.facts span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b{display:block;font-family:var(--mono);font-size:11px;color:var(--acc);margin-bottom:10px}
+.step h3{font-size:18px;margin:0 0 6px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;margin:18px 0 0}
+@media (max-width:860px){.book{grid-template-columns:1fr;gap:24px}}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.f2{grid-template-columns:1fr}}
+label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;font-family:var(--sans);font-size:16px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.err{color:#b4402c;font-size:14px;display:none}
+.ok{display:none;background:#e3f1ea;border:1px solid var(--acc);border-radius:12px;padding:18px;font-size:16px}
+footer{border-top:1px solid var(--line2);margin-top:50px;padding:26px 0 42px;font-size:13.5px;color:var(--muted)}
+.frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{margin-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cc b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.cc span{font-size:18px;font-weight:600}
+@media (max-width:760px){.contacts{grid-template-columns:1fr}}
+"""
+
+FORM_HTML = """
+<form id="leadForm" novalidate>
+  <div class="f2">
+    <div><label for="f-name">Ім'я *</label><input id="f-name" name="name" placeholder="Як до вас звертатись" required maxlength="60"></div>
+    <div><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" class="tel" placeholder="+380 __ ___ __ __" inputmode="tel" required></div>
+  </div>
+  <div class="f2">
+    <div><label for="f-svc">Послуга</label>
+      <select id="f-svc" name="service">
+        <option>Підтримуюче прибирання</option><option>Генеральне прибирання</option>
+        <option>Після ремонту</option><option>Офіс</option><option>Миття вікон</option><option>Хімчистка меблів</option>
+      </select>
+    </div>
+    <div><label for="f-date">Бажана дата</label><input id="f-date" name="date" type="date"></div>
+  </div>
+  <div><label for="f-com">Коментар</label><textarea id="f-com" name="comment" rows="2" placeholder="Площа, адреса, побажання"></textarea></div>
+  <p class="err" id="f-err"></p>
+  <button class="btn" type="submit" id="f-btn">Замовити прибирання</button>
+  <p class="mono" style="margin:0">Передзвонюємо протягом 15 хвилин у робочий час</p>
+</form>
+<div class="ok" id="f-ok"><b>Дякуємо, заявку прийнято!</b><br>Демо: у робочій версії заявка йде адміністратору в Telegram — він передзвонює протягом 15 хвилин.</div>
+"""
+
+JS = """
+(function(){
+  var f=document.getElementById('leadForm'); if(!f) return;
+  var err=document.getElementById('f-err'), ok=document.getElementById('f-ok');
+  var ph=document.getElementById('f-phone');
+  ph.addEventListener('input', function(){
+    var d=ph.value.replace(/\\D/g,'');
+    if(d.indexOf('380')===0) d=d.slice(2);
+    if(d[0]!=='0') d='0'+d;
+    d=d.slice(0,10);
+    var out='+380 ('+d.slice(1,3)+') '+d.slice(3,6)+'-'+d.slice(6,8)+'-'+d.slice(8,10);
+    ph.value=d.length>1?out:'';
+  });
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); err.style.display='none';
+    var name=f.name.value.trim(), digits=ph.value.replace(/\\D/g,'');
+    if(name.length<2){ err.textContent='Вкажіть імʼя'; err.style.display='block'; return; }
+    if(digits.length!==12){ err.textContent='Телефон у форматі +380 XX XXX XX XX'; err.style.display='block'; return; }
+    f.style.display='none'; ok.style.display='block';
+  });
+})();
+"""
+
+
+def page(title, desc, h1, crumbs, body, canonical, form=False, faq=None, active=""):
+    faq = faq or []
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "LocalBusiness", "name": "Чисто", "image": BASE + "../img/clean/hero.webp",
+         "address": {"@type": "PostalAddress", "addressLocality": "Вінниця", "addressCountry": "UA"},
+         "telephone": "+380000000000", "priceRange": "від 500 ₴"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, **({"item": u} if u else {})}
+            for i, (n, u) in enumerate(crumbs)]}]}
+    if faq:
+        ld["@graph"].append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    crumbs_html = " / ".join(f'<a href="{u}">{n}</a>' if u else f"<span>{n}</span>" for n, u in crumbs)
+    faq_html = ""
+    if faq:
+        faq_html = "<h2>Часті питання</h2><div class='faq'>" + "".join(
+            f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq) + "</div>"
+    body_with_form = body
+    if form:
+        body_with_form = body.replace("{{FORM}}", f'''<section id="order">
+  <h2>Залишити заявку</h2>
+  <div class="book">
+    <div><p class="lead">Уточнимо площу та побажання, назвемо точну суму. Дзвонимо протягом 15 хвилин у робочий час.</p>
+    <p class="mono" style="margin-top:16px">або телефоном: +380 __ ___ __ __</p></div>
+    <div>{FORM_HTML}</div>
+  </div>
+</section>''')
+    html = f"""<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{BASE}{canonical}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><i></i>Чисто</a>
+    <nav>
+      <a href="index.html#services" class="{'on' if active=='services' else ''}">Послуги</a>
+      <a href="tsiny.html" class="{'on' if active=='tsiny' else ''}">Ціни</a>
+      <a href="kontakty.html" class="{'on' if active=='kontakty' else ''}">Контакти</a>
+      <a class="cta-btn" href="index.html#order">Замовити</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs">{crumbs_html}</p>
+  <h1>{h1}</h1>
+  {body_with_form}
+  {faq_html}
+  <div class="cta">
+    <div><h3>Порахуємо вашу квартиру за 2 хвилини</h3><p>Питаємо площу й день — називаємо суму. Без виїзду й передоплати.</p></div>
+    <a class="btn" href="{'#order' if form else 'index.html#order'}">Замовити прибирання</a>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="frow"><span>Чисто · клінінг · Вінниця</span><span>8:00–21:00 щодня</span><span>+380 __ ___ __ __</span></div>
+    <p class="note">Демонстраційний макет. Не є офіційним сайтом — назва, ціни, телефони підставляються під конкретну компанію.</p>
+  </div>
+</footer>
+<script>{JS}</script>
+</body>
+</html>"""
+    (OUT / canonical).write_text(html, encoding="utf-8")
+    return canonical
+
+
+SERVICES = [
+ ("kvartyry.html", "Прибирання квартир у Вінниці — від 1 900 ₴", "Прибирання квартир у Вінниці",
+  "Прибирання квартир у Вінниці: підтримуюче від 1 900 ₴, генеральне від 3 100 ₴. Фіксована ціна до виїзду, бригада з двох.",
+  [("1-кімнатна, до 45 м²", "1 900 ₴", "3 100 ₴"), ("2-кімнатна, до 65 м²", "2 500 ₴", "3 900 ₴"),
+   ("3-кімнатна, до 90 м²", "3 400 ₴", "4 900 ₴"), ("Будинок, до 150 м²", "від 4 200 ₴", "від 6 500 ₴")],
+  ["Пил з усіх відкритих поверхонь", "Пилосос: килими, дивани, щілини", "Миття підлоги у два проходи",
+   "Санвузол: сантехніка, кахель, дзеркала", "Кухня: фасади, стільниця, мийка", "Плінтуси, ручки, вимикачі", "Винос сміття"],
+  [("Чи потрібно бути вдома?", "Ні. Перший раз краще показати, де що лежить; далі залишаєте ключ або погоджуємо час."),
+   ("Що робите, якщо щось зіпсували?", "Компенсуємо вартість речі. Таких випадків було два за весь час."),
+   ("Можна замовити лише санвузол?", "Так: санвузол від 700 ₴, вікна 120 ₴/стулка.")]),
+
+ ("pislya-remontu.html", "Прибирання після ремонту у Вінниці — від 4 500 ₴", "Прибирання після ремонту",
+  "Прибирання після ремонту у Вінниці: будівельний пил, сліди фарби, шпаклівки, клею. Ціни від 4 500 ₴.",
+  [("1-кімнатна, до 45 м²", "від 4 500 ₴"), ("2-кімнатна, до 65 м²", "від 5 800 ₴"),
+   ("3-кімнатна, до 90 м²", "від 7 200 ₴"), ("Будинок, до 150 м²", "від 9 500 ₴")],
+  ["Сухе збирання пилу зі стель і стін", "Миття плитки та швів від цементу", "Видалення слідів фарби, клею, шпаклівки зі скла",
+   "Миття підвіконь і рам", "Два-три проходи підлоги", "Чистка техніки й фільтрів", "Винос будівельного сміття"],
+  [("Коли замовляти прибирання після ремонту?", "Через 1–2 дні після останнього «пильного» етапу."),
+   ("Чи ви прибираєте будівельне сміття?", "Виносимо, якщо воно спаковане; демонтаж і вивіз великого обсягу — окремо."),
+   ("Чи можна прибрати частину квартири?", "Так, рахуємо за площами. Мінімальний виїзд — 2 000 ₴.")]),
+
+ ("ofisy.html", "Прибирання офісів у Вінниці — 70 ₴/м²", "Прибирання офісів",
+  "Прибирання офісів у Вінниці: разове 70 ₴/м², щоденне 50 ₴/м², тричі на тиждень 58 ₴/м². Приходимо до або після робочого дня.",
+  [("Разове прибирання", "70 ₴/м²"), ("Щодня (абонемент)", "50 ₴/м²"),
+   ("Тричі на тиждень", "58 ₴/м²"), ("Після ремонту офісу", "від 6 000 ₴")],
+  ["Пил на столах, підвіконнях, техніці", "Миття підлоги, плінтусів", "Санвузли, кухня або зона кави",
+   "Миття скла перегородок", "Винос сміття"],
+  [("Чи можна прибирати після 18:00?", "Так, більшість офісів ми обслуговуємо ввечері або вранці до 9:00."),
+   ("Чи потрібно підписувати договір?", "Для абонемента — так, простий договір на 1 сторінку.")]),
+
+ ("vikna.html", "Миття вікон у Вінниці — 120 ₴/стулка", "Миття вікон",
+  "Миття вікон у Вінниці: склопакети, рами, підвіконня — 120 ₴ за стулку. Висотні роботи за домовленістю.",
+  [("Склопакет, 1 стулка", "120 ₴"), ("Балконний блок", "від 400 ₴"),
+   ("Рами й підвіконня", "+50 ₴"), ("Вітрина / комерційне скло", "від 80 ₴/м²")],
+  ["Знімаємо бруд з рам і підвіконь", "Миємо скло у два проходи, гумовим скребком", "Протираємо насухо, щоб не було розводів"],
+  [("Чи можна мити вікна взимку?", "Так, поки температура вище −5°C і без вітру."),
+   ("Ви миєте висотні вікна?", "Так, за домовленістю — обговорюємо безпеку й час.")]),
+
+ ("himchystka.html", "Хімчистка дивана у Вінниці — 900 ₴", "Хімчистка меблів",
+  "Хімчистка дивана, матраца, килима у Вінниці: екстрактор, висихає за 4 години. Ціни та що робити перед приїздом.",
+  [("Диван двомісний", "900 ₴"), ("Диван кутовий", "від 1 400 ₴"), ("Крісло", "400 ₴"),
+   ("Матрац 160×200", "1 400 ₴"), ("Килим, до 3 м²", "800 ₴")],
+  ["Тканина: велюр, рогожка, шкіра — для кожної свій засіб", "Плями від кави, вина, крові, сечі — кажіть одразу",
+   "Шкіру не миємо водою — чистимо спеціальним молочком", "Сохне 3–4 години"],
+  [("Чи можна хімчистити диван з дітьми вдома?", "Так, засоби сертифіковані, після роботи провітрюємо 20–30 хвилин."),
+   ("Чи виводить хімчистка запах сечі?", "У 9 випадках з 10 — так. Якщо ні, скажемо до початку роботи.")]),
+]
+
+for fn, title, h1, desc, prices, includes, faq in SERVICES:
+    if len(prices[0]) == 3:
+        table = "<table><thead><tr><th>Квартира</th><th>Підтримуюче</th><th>Генеральне</th></tr></thead><tbody>" + \
+                "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in prices) + "</tbody></table>"
+    else:
+        table = "<table><thead><tr><th>Послуга</th><th>Ціна</th></tr></thead><tbody>" + \
+                "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in prices) + "</tbody></table>"
+    body = f"""<p class="lead">{desc}</p>
+<h2>Ціни</h2>{table}
+<h2>Що входить</h2><ul>{''.join(f'<li>{x}</li>' for x in includes)}</ul>
+<p class="mono">Точна сума — після короткого уточнення по телефону. Виїзд по Вінниці безкоштовний.</p>"""
+    page(title + " | Чисто", desc, h1, [("Головна", "index.html"), ("Послуги", "index.html#services"), (h1, None)],
+         body, fn, faq=faq, active="services")
+    print("услуга:", fn)
+
+svc_cards = "".join(
+    f'<a class="card" href="{s[0]}"><h3>{s[2]}</h3><p>{s[3].split(".")[0]}.</p><span class="p">{pr}</span><span class="mono">Детальніше →</span></a>'
+    for s, pr in zip(SERVICES, ["від 1 900 ₴", "від 4 500 ₴", "70 ₴/м²", "120 ₴/стулка", "від 400 ₴"]))
+
+home_body = f"""
+<div class="hero">
+  <div>
+    <p class="lead" style="font-size:20px">Прибираємо квартири, будинки й офіси. Своя хімія, своє обладнання, фіксована ціна до виходу.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#order">Замовити прибирання</a>
+      <a class="btn btn--dark" href="#services">Подивитись послуги</a>
+    </div>
+    <div class="facts">
+      <div><b>від 1 900 ₴</b><span>квартира під ключ</span></div>
+      <div><b>2–4 год</b><span>звичайне прибирання</span></div>
+      <div><b>2 клінери</b><span>виїжджають разом</span></div>
+    </div>
+  </div>
+  <img src="../img/clean/hero.webp" alt="Клінер з пилососом">
+</div>
+
+<h2 id="services">Послуги</h2>
+<div class="cards">{svc_cards}</div>
+<p><a class="mono" href="tsiny.html">Повний прайс на всі послуги →</a></p>
+
+<h2>Як працюємо</h2>
+<div class="steps">
+  <div class="step"><b>01</b><h3>Заявка</h3><p>Пишете в Telegram або дзвоните — площа й що важливо прибрати.</p></div>
+  <div class="step"><b>02</b><h3>Ціна й час</h3><p>Називаємо суму, обираємо день, фіксуємо в переписці.</p></div>
+  <div class="step"><b>03</b><h3>Приїзд</h3><p>Клінери приходять зі своєю хімією та обладнанням.</p></div>
+  <div class="step"><b>04</b><h3>Приймання</h3><p>Проходите по квартирі; якщо щось не так — повертаємося.</p></div>
+</div>
+
+<h2>Ціни коротко</h2>
+<table><thead><tr><th>Послуга</th><th>Ціна</th></tr></thead><tbody>
+<tr><td>Прибирання 1-кімнатної</td><td>1 900 ₴</td></tr>
+<tr><td>Прибирання 2-кімнатної</td><td>2 500 ₴</td></tr>
+<tr><td>Генеральне прибирання (1-кімнатна)</td><td>3 100 ₴</td></tr>
+<tr><td>Після ремонту</td><td>від 4 500 ₴</td></tr>
+<tr><td>Хімчистка дивана</td><td>900 ₴</td></tr>
+</tbody></table>
+<p><a class="mono" href="tsiny.html">Усі 14 позицій прайсу →</a></p>
+
+{{FORM}}
+"""
+page("Чисто — клінінг у Вінниці: прибирання квартир від 1 900 ₴",
+     "Клінінг у Вінниці: прибирання квартир від 1 900 ₴, будинків, офісів. Хімчистка меблів, миття вікон. Фіксована ціна до виїзду.",
+     "Порядок, який видно з порога", [("Головна", None)], home_body, "index.html", form=True, active="home",
+     faq=[("Чи потрібно бути вдома?", "Ні, перший раз краще показати, де що лежить."),
+          ("Скільки коштує прибирання?", "1-кімнатна — 1 900 ₴, 2-кімнатна — 2 500 ₴."),
+          ("Чи є виїзд за місто?", "Так, по Вінницькій області — за домовленістю.")])
+print("index.html")
+
+price_rows = [
+ ("Прибирання 1-кімнатної, підтримуюче", "1 900 ₴"), ("Прибирання 2-кімнатної, підтримуюче", "2 500 ₴"),
+ ("Прибирання 3-кімнатної, підтримуюче", "3 400 ₴"), ("Будинок, підтримуюче", "від 4 200 ₴"),
+ ("Генеральне: 1-кімнатна", "3 100 ₴"), ("Генеральне: 2-кімнатна", "3 900 ₴"), ("Генеральне: 3-кімнатна", "4 900 ₴"),
+ ("Після ремонту", "від 4 500 ₴"), ("Офіс, разове", "70 ₴/м²"), ("Офіс, щодня за абонементом", "50 ₴/м²"),
+ ("Склопакет, 1 стулка", "120 ₴"), ("Хімчистка дивана", "900 ₴"), ("Хімчистка матраца", "1 400 ₴"),
+ ("Холодильник зсередини", "500 ₴")]
+price_body = "<p class='lead'>Усі ціни фіксуються до виїзду. Додаткові роботи — тільки після вашого «так».</p><table><thead><tr><th>Послуга</th><th>Ціна</th></tr></thead><tbody>" + \
+    "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in price_rows) + "</tbody></table>{{FORM}}"
+page("Ціни на клінінг у Вінниці — повний прайс | Чисто",
+     "Повний прайс на прибирання у Вінниці: квартири, генеральне, після ремонту, офіси, вікна, хімчистка меблів.",
+     "Ціни на всі послуги", [("Головна", "index.html"), ("Ціни", None)], price_body, "tsiny.html", form=True, active="tsiny")
+print("tsiny.html")
+
+contacts_body = """
+<p class="lead">Передзвонюємо протягом 15 хвилин у робочий час. Можна написати в Telegram або зателефонувати.</p>
+<div class="contacts" style="margin-top:24px">
+  <div class="cc"><b>Телефон</b><span>+380 __ ___ __ __</span></div>
+  <div class="cc"><b>Адреса</b><span>вул. ________, Вінниця</span></div>
+  <div class="cc"><b>Графік</b><span>8:00–21:00 щодня</span></div>
+</div>
+{{FORM}}
+"""
+page("Контакти клінінгової компанії у Вінниці | Чисто",
+     "Контакти клінінгу у Вінниці: телефон, адреса, графік роботи. Залишити заявку онлайн — передзвонюємо за 15 хвилин.",
+     "Контакти", [("Головна", "index.html"), ("Контакти", None)], contacts_body, "kontakty.html", form=True, active="kontakty")
+print("kontakty.html")
+
+urls = ["index.html", "tsiny.html", "kontakty.html"] + [s[0] for s in SERVICES]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    sm.append(f"  <url><loc>{BASE}{u}</loc><changefreq>monthly</changefreq></url>")
+sm.append("</urlset>")
+(OUT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+(OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n", encoding="utf-8")
+print("страниц:", len(urls))
