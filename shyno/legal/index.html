@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реквізити — ШИНОМОНТАЖ</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EFE6;--ink:#24201A;--muted:#7A7264;--line:#DED7C8;--accent:#D93A16;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:26px 18px 60px}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.logo{height:42px;width:auto}
+h1{font-family:Bitter;font-size:clamp(24px,3vw,34px);margin:24px 0 4px}
+.muted{color:var(--muted);font-size:13.5px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:14px}
+.nav a{text-decoration:none}
+.req{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:210px 1fr;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:none}
+.row b{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.back{display:inline-block;margin-top:26px;font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted" style="margin:0 0 8px">ДЕМО-сайт · контакти не заповнені</p>
+  <div class="top">
+    <a href="../"><img class="logo" src="../assets/logo.svg" alt="ШИНОМОНТАЖ"></a>
+    <a class="back" href="../">← на головну</a>
+  </div>
+
+  <h1>Реквізити</h1>
+  <p class="muted">Дані володільця бізнесу. Заповнюються власником через адмінку.</p>
+
+  <div class="nav">
+    <a href="../contacts/">Контакти</a>
+    <a href="../privacy/">Політика конфіденційності</a>
+  </div>
+
+  <div class="req">
+    <div class="row"><b>Назва</b><span id="name">—</span></div>
+    <div class="row"><b>ЄДРПОУ / ІПН</b><span id="code">—</span></div>
+    <div class="row"><b>Юридична адреса</b><span id="addr">—</span></div>
+    <div class="row"><b>Email</b><span id="mail">—</span></div>
+    <div class="row"><b>Телефони</b><span id="tel">—</span></div>
+  </div>
+
+  <p class="muted" style="margin-top:14px">Якщо якесь поле порожнє — власник ще не вніс дані. Це не впливає на роботу сайту.</p>
+
+  <a class="back" href="../">← Повернутися на сайт</a>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  fetch('../data/legal.csv?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.text())
+    .then(txt => {
+      const map = {};
+      txt.replace(/^\uFEFF/, '').trim().split(/\r?\n/).forEach((line, i) => {
+        const idx = line.indexOf(';');
+        if (idx < 0) return;
+        const k = line.slice(0, idx).trim().toUpperCase();
+        if (i === 0 && /КЛЮЧ|KEY/.test(k)) return;
+        map[k] = line.slice(idx + 1).trim();
+      });
+      const set = (id, v) => { if (v) $('#' + id).textContent = v; };
+      set('name', map['НАЗВА']);
+      set('code', map['ЄДРПОУ']);
+      set('addr', map['ЮРАДРЕСА']);
+      set('mail', map['EMAIL']);
+      const tels = [map['ТЕЛ1'], map['ТЕЛ2']].filter(Boolean).join(' · ');
+      set('tel', tels);
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>

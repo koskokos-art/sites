@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Політика конфіденційності — ШИНОМОНТАЖ</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EFE6;--ink:#24201A;--muted:#7A7264;--line:#DED7C8;--accent:#D93A16}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:26px 18px 60px}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.logo{height:42px;width:auto}
+h1{font-family:Bitter;font-size:clamp(24px,3vw,34px);margin:24px 0 4px}
+.muted{color:var(--muted);font-size:13.5px}
+h2{font-family:Bitter;font-size:17px;margin:26px 0 6px}
+p{margin:8px 0}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:14px}
+.nav a{text-decoration:none}
+.back{display:inline-block;margin-top:26px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted" style="margin:0 0 8px">ДЕМО-сайт · контакти не заповнені</p>
+  <div class="top">
+    <a href="../"><img class="logo" src="../assets/logo.svg" alt="ШИНОМОНТАЖ"></a>
+    <a class="back" href="../">← на головну</a>
+  </div>
+
+  <h1>Політика конфіденційності</h1>
+  <p class="muted" id="who">ШИНОМОНТАЖ · шиномонтаж, Вінниця</p>
+
+  <div class="nav">
+    <a href="../contacts/">Контакти</a>
+    <a href="../legal/">Реквізити</a>
+  </div>
+
+  <div id="body">
+    <p class="muted" style="margin-top:18px">Текст політики конфіденційності заповнюється власником бізнесу.</p>
+    <p style="margin-top:10px"><a href="../contacts/">Контакти для звернень щодо персональних даних</a></p>
+  </div>
+
+  <div id="custom" hidden></div>
+
+  <a class="back" href="../">← Повернутися на сайт</a>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  fetch('../data/legal.csv?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.text())
+    .then(txt => {
+      const map = {};
+      txt.replace(/^\uFEFF/, '').trim().split(/\r?\n/).forEach((line, i) => {
+        const idx = line.indexOf(';');
+        if (idx < 0) return;
+        const k = line.slice(0, idx).trim().toUpperCase();
+        if (i === 0 && /КЛЮЧ|KEY/.test(k)) return;
+        map[k] = line.slice(idx + 1).trim();
+      });
+
+      if (map['НАЗВА']) $('#who').textContent = map['НАЗВА'] + ' · шиномонтаж, Вінниця';
+
+      const custom = (map['ПОЛІТИКА'] || '').trim();
+      if (custom) {
+        $('#body').hidden = true;
+        const box = $('#custom');
+        box.hidden = false;
+        box.style.whiteSpace = 'pre-wrap';
+        box.textContent = custom;
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
