@@ -111,6 +111,35 @@ footer{border-top:1px solid var(--line2);margin-top:56px;padding:26px 0 44px;fon
 .article p,.article li{font-size:17.5px}
 .article h2{margin-top:40px}
 .article table{margin:16px 0}
+
+.lft{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo i{display:none}
+.burger{display:none;width:44px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;padding:0;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:2px;transition:.18s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:26px}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mback{position:fixed;inset:0;background:rgba(15,31,28,.4);z-index:39;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.mback.on{opacity:1;visibility:visible}
+.mnav{position:fixed;top:0;left:0;bottom:0;width:min(350px,88vw);background:var(--bg);z-index:40;transform:translateX(-104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.25,1),visibility .34s;border-radius:0 22px 22px 0;box-shadow:26px 0 70px rgba(15,31,28,.22);padding:18px 24px 24px;display:flex;flex-direction:column;overflow-y:auto}
+.mnav.on{transform:none;visibility:visible}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.mclose{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;position:relative;flex:none}
+.mclose span{position:absolute;left:10px;right:10px;top:50%;height:2px;border-radius:2px;background:var(--ink)}
+.mclose span:first-child{transform:rotate(45deg)}
+.mclose span:last-child{transform:rotate(-45deg)}
+.mgroup{display:flex;flex-direction:column;padding-top:6px}
+.mgroup .lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.mgroup a{font-size:17px;font-weight:600;padding:11px 0;border-bottom:1px solid var(--line);transition:color .15s,padding-left .18s}
+.mgroup a:last-child{border-bottom:0}
+.mgroup a:hover{color:var(--acc);padding-left:5px}
+.mfoot{margin-top:auto;padding-top:22px}
+.mfoot .mono{display:block;margin-bottom:4px}
+.mtel{font-family:var(--mono);font-size:17px;margin:0 0 12px}
+.mfoot .btn{display:block;text-align:center}
+@media (max-width:900px){body.navopen{overflow:hidden}nav{display:none}.burger{display:block}}
 """
 
 FORM_HTML = """
@@ -157,19 +186,60 @@ JS = """
     f.style.display='none'; ok.style.display='block';
   });
 })();
+(function(){
+  var b=document.getElementById('burger'), m=document.getElementById('mnav'), k=document.getElementById('mback'), x=document.getElementById('mclose');
+  if(!b||!m) return;
+  function set(on){ b.classList.toggle('on',on); m.classList.toggle('on',on); if(k) k.classList.toggle('on',on); document.body.classList.toggle('navopen',on); b.setAttribute('aria-expanded', on?'true':'false'); }
+  b.addEventListener('click', function(){ set(!m.classList.contains('on')); });
+  if(k) k.addEventListener('click', function(){ set(false); });
+  if(x) x.addEventListener('click', function(){ set(false); });
+  m.addEventListener('click', function(e){ if(e.target.tagName==='A') set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
+})();
 """
 
-NAV = """<header>
+def nav_html(active=""):
+    return f'''<header>
   <div class="wrap bar">
-    <a class="logo" href="index.html"><i></i>Чисто</a>
+    <div class="lft">
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="logo" href="index.html">Чисто</a>
+    </div>
     <nav>
-      <a href="index.html#services" class="{services}">Послуги</a>
-      <a href="tsiny.html" class="{tsiny}">Ціни</a>
-      <a href="kontakty.html" class="{kontakty}">Контакти</a>
+      <a href="pro-nas.html" class="{"on" if active=="pronas" else ""}">Хто ми</a>
+      <a href="index.html#services" class="{"on" if active=="services" else ""}">Послуги</a>
+      <a href="tsiny.html" class="{"on" if active=="tsiny" else ""}">Ціни</a>
+      <a href="kontakty.html" class="{"on" if active=="kontakty" else ""}">Контакти</a>
       <a class="cta-btn" href="index.html#order">Замовити</a>
     </nav>
   </div>
-</header>"""
+</header>
+<div class="mback" id="mback"></div>
+<aside class="mnav" id="mnav" aria-label="Меню">
+  <div class="mhead">
+    <a class="logo" href="index.html">Чисто</a>
+    <button class="mclose" id="mclose" aria-label="Закрити"><span></span><span></span></button>
+  </div>
+  <div class="mgroup">
+    <span class="lbl">Меню</span>
+    <a href="pro-nas.html">Хто ми</a>
+    <a href="tsiny.html">Ціни</a>
+    <a href="kontakty.html">Контакти</a>
+  </div>
+  <div class="mgroup">
+    <span class="lbl">Послуги</span>
+    <a href="kvartyry.html">Прибирання квартир</a>
+    <a href="pislya-remontu.html">Після ремонту</a>
+    <a href="ofisy.html">Офіси</a>
+    <a href="vikna.html">Миття вікон</a>
+    <a href="himchystka.html">Хімчистка меблів</a>
+  </div>
+  <div class="mfoot">
+    <p class="mono">8:00–21:00 щодня · Вінниця</p>
+    <p class="mtel">+380 __ ___ __ __</p>
+    <a class="btn" href="index.html#order">Замовити прибирання</a>
+  </div>
+</aside>'''
 
 FOOTER = """<footer>
   <div class="wrap">
@@ -229,7 +299,7 @@ def page(title, desc, h1, crumbs, body, canonical, form=False, faq=None, active=
 <style>{CSS}</style>
 </head>
 <body>
-{NAV.format(services='on' if active=='services' else '', tsiny='on' if active=='tsiny' else '', kontakty='on' if active=='kontakty' else '')}
+{nav_html(active)}
 <main class="wrap{' article' if article else ''}">
   <p class="crumbs">{crumbs_html}</p>
   <h1>{h1}</h1>
@@ -466,8 +536,48 @@ for fn, title, h1, desc, body, faq in ARTICLES:
          faq=faq, article=True, active="")
     print("стаття:", fn)
 
+
+
+# ---------- про нас ----------
+pronas_body = """
+<div class="book" style="margin-top:22px">
+  <div>
+    <p class="lead">«Чисто» — невелика клінінгова команда з Вінниці. Двоє клінерів, своя хімія, своє обладнання. Прибираємо квартири, будинки й офіси з 2021 року.</p>
+    <p>Нас можна попросити про одну й ту саму людину — ми не підміняємо клінерів на випадкових. Якщо клінер захворів, попереджаємо за день, а не за годину.</p>
+  </div>
+  <img src="../img/clean/team.webp" alt="Команда клінерів" style="width:100%;height:340px;object-fit:cover;border-radius:18px">
+</div>
+<h2>Що в нас є</h2>
+<div class="cards">
+  <div class="card"><h3>Своя хімія</h3><p>Тільки сертифіковані засоби: для санвузлів, кухні й дитячих — різні. Без хлорного «вбити все».</p></div>
+  <div class="card"><h3>Своє обладнання</h3><p>Пилосос з фільтром, екстрактор для меблів, пароочисник. Не просимо «чи є в вас пилосос».</p></div>
+  <div class="card"><h3>Фіксована ціна</h3><p>Суму називаємо до виїзду й пишемо в переписці. Доплати — тільки якщо ви попросили ще щось.</p></div>
+</div>
+<h2>Цифри</h2>
+<table><tbody>
+<tr><td>Працюємо у Вінниці</td><td>з 2021</td></tr>
+<tr><td>Прибирань за цей час</td><td>2 100+</td></tr>
+<tr><td>Клінерів у бригаді</td><td>2</td></tr>
+<tr><td>Постійних клієнтів</td><td>60+</td></tr>
+<tr><td>Повертаємося, якщо щось не так</td><td>24 год</td></tr>
+</tbody></table>
+<h2>Як починаємо</h2>
+<ul>
+<li>Приїжджаємо один раз разом, щоб показати, як працюємо.</li>
+<li>Після першого прибирання — ваші побажання письмово, щоб наступні клінери їх бачили.</li>
+<li>Далі — один і той самий графік, ті самі люди.</li>
+</ul>
+<p class="mono">Виїзд по Вінниці безкоштовний. За місто — за домовленістю.</p>
+"""
+page("Хто ми — клінінгова команда «Чисто» у Вінниці",
+     "«Чисто» — клінінгова команда з Вінниці: двоє клінерів, своя хімія й обладнання, фіксована ціна. Працюємо з 2021 року.",
+     "Хто ми", [("Головна", "index.html"), ("Хто ми", None)], pronas_body, "pro-nas.html", active="pronas",
+     faq=[("Хто приїде прибирати?", "Наші клінери, закріплені за вашою адресою."),
+          ("Чи можна познайомитись до замовлення?", "Так, перший раз можна бути вдома й подивитись, як ми працюємо.")])
+print("pro-nas.html")
+
 # ---------- sitemap ----------
-urls = ["index.html", "tsiny.html", "kontakty.html"] + [s[0] for s in SERVICES] + [a[0] for a in ARTICLES]
+urls = ["index.html", "tsiny.html", "kontakty.html", "pro-nas.html"] + [s[0] for s in SERVICES] + [a[0] for a in ARTICLES]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f"  <url><loc>{BASE}{u}</loc><changefreq>monthly</changefreq></url>")
