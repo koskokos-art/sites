@@ -317,7 +317,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 44px}
         </div>
         <div><label class="mono" for="c">Про бізнес</label><textarea id="c" rows="2" placeholder="Що за бізнес, місто, чи є зараз сайт"></textarea></div>
         <div><button type="submit">Надіслати</button></div>
-        <p class="mono" id="msg" style="display:none;color:var(--acc)">Демо: заявку не надіслано</p>
+        <p class="mono" id="msg" style="display:none;color:var(--acc)">Заявку не надіслано</p>
       </form>
     </div>
   </section>
@@ -336,7 +336,7 @@ document.getElementById('f').addEventListener('submit', function(e){
   e.preventDefault();
   var m = document.getElementById('msg');
   m.style.display='block';
-  m.textContent='Демо: заявку не надіслано';
+  m.textContent='Заявку не надіслано';
 });
 </script>
 </body>

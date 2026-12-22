@@ -325,7 +325,6 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
           <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3&amp;query_place_id=ChIJmd9bXS_720ARLEhGqH9PZJo" target="_blank" rel="noopener">Відкрити в Google Maps</a>
           <a class="btn btn--ghost" href="tel:+380672994487">Подзвонити</a>
         </div>
-        <p class="demo">Демо для Аргумент клининг. Ціни прикладові, фото ілюстративні — замінимо на ваші після запуску.</p>
       </div>
       <div>
         <a class="btn btn--wide" href="#book">Викликати бригаду</a>
@@ -366,7 +365,7 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
     btn.disabled = true; const prev = btn.textContent; btn.textContent = 'Надсилаємо…';
     try {
       if (window.STATIC) {
-        try { const s = JSON.parse(localStorage.getItem('demo_leads')||'[]'); s.push({...payload, at:new Date().toISOString()}); localStorage.setItem('demo_leads', JSON.stringify(s)); } catch (er) {}
+        try { const s = JSON.parse(localStorage.getItem('leads_local')||'[]'); s.push({...payload, at:new Date().toISOString()}); localStorage.setItem('leads_local', JSON.stringify(s)); } catch (er) {}
         form.hidden = true; document.getElementById('leadDone').hidden = false; return;
       }
       const r = await fetch('/api/bizlead', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
