@@ -367,6 +367,7 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
           <div><dt>Телефон</dt><dd><a href="tel:+380970119911">+380 97 011 99 11</a></dd></div>
           <div><dt>Графік</dt><dd>Пн–Сб 9:00–19:00</dd></div>
         </dl>
+        <p class="demo">Демо для СТО №2. Ціни прикладові, фото ілюстративні — замінимо на ваші після запуску.</p>
       </div>
       <div>
         <a class="btn btn--wide" href="#">Записатись онлайн</a>
@@ -413,7 +414,7 @@ body.btn-round .why div{border-top:2px solid var(--accent)}
     btn.disabled = true; const prev = btn.textContent; btn.textContent = 'Надсилаємо…';
     try {
       if (window.STATIC) {
-        try { const s = JSON.parse(localStorage.getItem('leads_local')||'[]'); s.push({...payload, at:new Date().toISOString()}); localStorage.setItem('leads_local', JSON.stringify(s)); } catch (er) {}
+        try { const s = JSON.parse(localStorage.getItem('demo_leads')||'[]'); s.push({...payload, at:new Date().toISOString()}); localStorage.setItem('demo_leads', JSON.stringify(s)); } catch (er) {}
         form.hidden = true; document.getElementById('leadDone').hidden = false; return;
       }
       const r = await fetch('/api/' + slug + '/leads', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });

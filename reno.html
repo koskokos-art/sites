@@ -266,7 +266,7 @@ label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--olive
           </div>
         </article>
       </div>
-      
+      <p class="demo">Приклади робіт і цифри — демонстраційні, замінимо на реальні об'єкти компанії.</p>
     </div>
   </section>
 
@@ -342,7 +342,7 @@ label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--olive
           <p>вул. Саксаганського, 119, Київ, 01032</p>
           <p>Пн–Сб, 9:00–19:00</p>
         </div>
-        
+        <p class="demo">Демо-версія сайту для компанії. Кошторис і форма працюють.</p>
       </div>
       <div>
         <form class="card" id="leadForm" novalidate>
@@ -430,7 +430,7 @@ label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--olive
     btn.disabled = true; const prev = btn.textContent; btn.textContent = 'Надсилаємо…';
     try {
       if (window.STATIC) {
-        try { const s = JSON.parse(localStorage.getItem('leads_local')||'[]'); s.push({...payload, slug, at:new Date().toISOString()}); localStorage.setItem('leads_local', JSON.stringify(s)); } catch {}
+        try { const s = JSON.parse(localStorage.getItem('demo_leads')||'[]'); s.push({...payload, slug, at:new Date().toISOString()}); localStorage.setItem('demo_leads', JSON.stringify(s)); } catch {}
         form.hidden = true; $('#leadDone').hidden = false; return;
       }
       const r = await fetch(`/api/${slug}/leads`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });

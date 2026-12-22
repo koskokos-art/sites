@@ -304,7 +304,7 @@ footer{border-top:1px solid var(--line2);padding:32px 0 46px}
         </div>
         <div><label class="mono" for="c">Коментар</label><textarea id="c" rows="2" placeholder="Площа, адреса, побажання"></textarea></div>
         <div><button type="submit">Замовити • відповідаємо за 15 хв</button></div>
-        <p class="mono" id="msg" style="display:none;color:var(--acc)">Заявку не надіслано</p>
+        <p class="mono" id="msg" style="display:none;color:var(--acc)">Демо: заявку не надіслано</p>
       </form>
     </div>
   </section>
@@ -318,6 +318,7 @@ footer{border-top:1px solid var(--line2);padding:32px 0 46px}
       <span>+380 __ ___ __ __</span>
       <span>8:00–21:00 без вихідних</span>
     </div>
+    <p class="note">Демонстраційний макет. Не є офіційним сайтом — назва, адреса, телефони та ціни підставляються під конкретну компанію.</p>
   </div>
 </footer>
 
@@ -326,7 +327,7 @@ footer{border-top:1px solid var(--line2);padding:32px 0 46px}
     e.preventDefault();
     const m = document.getElementById('msg');
     m.style.display = 'block';
-    m.textContent = 'Заявку не надіслано — у робочій версії вона йде адміністратору в Telegram';
+    m.textContent = 'Демо: заявку не надіслано — у робочій версії вона йде адміністратору в Telegram';
   });
 
   const base = document.getElementById('c-type');

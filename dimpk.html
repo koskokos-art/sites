@@ -271,7 +271,7 @@
         <a href="tel:+380738640064" style="color:var(--lime)">+380 73 864 00 64</a></p>
     </div>
     <nav><a href="#modules">Послуги</a><a href="#process">Процес</a><a href="#estimate">Кошторис</a><a href="#lead">Заявка</a></nav>
-    <p class="mono" style="max-width:34ch;line-height:1.7">Калькулятор і форма працюють по-справжньому.</p>
+    <p class="mono" style="max-width:34ch;line-height:1.7">Демо-версія сайту для компанії.<br>Калькулятор і форма працюють по-справжньому.</p>
   </div>
 </footer>
 
@@ -381,9 +381,9 @@
     try {
       if (window.STATIC) {
         try {
-          const store = JSON.parse(localStorage.getItem('leads_local') || '[]');
+          const store = JSON.parse(localStorage.getItem('demo_leads') || '[]');
           store.push({ ...payload, slug: 'dimpk', at: new Date().toISOString() });
-          localStorage.setItem('leads_local', JSON.stringify(store));
+          localStorage.setItem('demo_leads', JSON.stringify(store));
         } catch {}
         form.hidden = true; $('#leadDone').hidden = false;
         $('#leadDone').scrollIntoView({ behavior: 'smooth', block: 'center' });

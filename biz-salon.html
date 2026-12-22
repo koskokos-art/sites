@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 44px;margin-top:20px}
         </div>
         <div><label class="mono" for="c">Коментар</label><textarea id="c" rows="2" placeholder="Майстер, час, побажання"></textarea></div>
         <div><button type="submit">Записатись</button></div>
-        <p class="mono" id="msg" style="display:none;color:var(--clay)">Заявку не надіслано</p>
+        <p class="mono" id="msg" style="display:none;color:var(--clay)">Демо: заявку не надіслано</p>
       </form>
     </div>
   </section>
@@ -308,6 +308,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 44px;margin-top:20px}
       <span>+380 __ ___ __ __</span>
       <span>9:00–21:00, без вихідних</span>
     </div>
+    <p class="note">Демонстраційний макет. Не є офіційним сайтом закладу — назва, адреса, телефони та ціни підставляються під конкретний салон.</p>
   </div>
 </footer>
 
@@ -316,7 +317,7 @@ document.getElementById('f').addEventListener('submit', function(e){
   e.preventDefault();
   var m = document.getElementById('msg');
   m.style.display='block';
-  m.textContent='Заявку не надіслано — у робочій версії вона йде адміністратору в Telegram';
+  m.textContent='Демо: заявку не надіслано — у робочій версії вона йде адміністратору в Telegram';
 });
 </script>
 </body>
