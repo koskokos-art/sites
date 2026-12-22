@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Демо-сайт магазину шин «Шинний двір»: головна, каталог, 3 сезони, доставка, контакти."""
+"""Демо-сайт магазину шин «ДЕМО»: головна, каталог, 3 сезони, доставка, контакти."""
 import json
 from pathlib import Path
 
@@ -190,7 +190,7 @@ NAV = """<header>
   <div class="wrap bar">
     <div class="lft">
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
-      <a class="logo" href="index.html">Шинний двір</a>
+      <a class="logo" href="index.html">ДЕМО</a>
     </div>
     <nav>
       <a href="catalog.html" class="{catalog}">Каталог</a>
@@ -203,7 +203,7 @@ NAV = """<header>
 <div class="mback" id="mback"></div>
 <aside class="mnav" id="mnav" aria-label="Меню">
   <div class="mhead">
-    <a class="logo" href="index.html">Шинний двір</a>
+    <a class="logo" href="index.html">ДЕМО</a>
     <button class="mclose" id="mclose" aria-label="Закрити"><span></span><span></span></button>
   </div>
   <div class="mlinks">
@@ -223,7 +223,7 @@ NAV = """<header>
 
 FOOTER = """<footer>
   <div class="wrap">
-    <div class="frow"><span>Шинний двір · шини та диски · Вінниця</span><span>Пн–Сб 9:00–19:00</span><span>+380 __ ___ __ __</span></div>
+    <div class="frow"><span>ДЕМО · шини та диски · Вінниця</span><span>Пн–Сб 9:00–19:00</span><span>+380 __ ___ __ __</span></div>
     <p class="note">Демонстраційний макет. Не є офіційним сайтом — назва, ціни й телефони підставляються під конкретну компанію.</p>
   </div>
 </footer>"""
@@ -285,7 +285,7 @@ JS_FORM = """
 def page(title, desc, h1, crumbs, body, canonical, form=False, faq=None, active="", show_h1=True):
     faq = faq or []
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "AutoPartsStore", "name": "Шинний двір", "image": "https://koskokos-art.github.io/sites/img/tyres/hero.webp",
+        {"@type": "AutoPartsStore", "name": "ДЕМО", "image": "https://koskokos-art.github.io/sites/img/tyres/hero.webp",
          "address": {"@type": "PostalAddress", "addressLocality": "Вінниця", "addressCountry": "UA"},
          "telephone": "+380000000000", "priceRange": "від 1 650 ₴", "openingHours": "Mo-Sa 09:00-19:00"},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -433,7 +433,7 @@ home_html_body = f"""
 
 @@FORM@@
 """
-page("Шинний двір — шини в наявності у Вінниці: літні, зимові, всесезонні",
+page("ДЕМО — шини в наявності у Вінниці: літні, зимові, всесезонні",
      "Магазин шин у Вінниці: літні від 2 050 ₴, зимові від 2 800 ₴, всесезонні від 3 450 ₴. Підбір за розміром, наявність на складі, доставка по Вінниці та області.",
      "Шини в наявності сьогодні", [("Головна", None)],
      home_html_body, "index.html", form=True,
@@ -479,7 +479,7 @@ for fn, name, key, pr in SEASONS:
 <p class="mono">Під замовлення привозимо за 1–2 дні. Якщо потрібного розміру немає в списку — напишіть, знайдемо.</p>
 <h2>Що врахувати</h2>
 <ul>{tips_html}</ul>"""
-    page(f"{name} шини у Вінниці — ціни й наявність | Шинний двір",
+    page(f"{name} шини у Вінниці — ціни й наявність | ДЕМО",
          f"{name} шини у Вінниці: ціни від {pr}, наявність на складі, під замовлення 1–2 дні. Підбір за розміром і маркою авто.",
          f"{name} шини", [("Головна", "index.html"), ("Каталог", "catalog.html"), (name, None)],
          body, fn, active="catalog", faq=[
@@ -514,7 +514,7 @@ catalog_body = f"""<p class="lead">22 позиції в наявності й п
   }});
 }})();
 </script>"""
-page("Каталог шин у Вінниці — ціни, розміри, наявність | Шинний двір",
+page("Каталог шин у Вінниці — ціни, розміри, наявність | ДЕМО",
      "Каталог шин у Вінниці: 22 позиції літніх, зимових і всесезонних шин з цінами й наявністю на складі.",
      "Каталог шин", [("Головна", "index.html"), ("Каталог", None)], catalog_body, "catalog.html",
      active="catalog", faq=[("Як замовити?", "Залиште заявку або зателефонуйте — підтвердимо наявність і ціну.")])
@@ -529,7 +529,7 @@ dostavka_body = """<p class="lead">Самовивіз зі складу, дос�
 <h2>Нова пошта</h2>
 <ul><li>По Україні — 1–2 дні, оплата доставки за тарифами перевізника</li><li>Комплект 4 шини пакуємо в плівку, обов'язково з етикетками виробника</li><li>Номер накладної надсилаємо в Telegram або SMS</li></ul>
 <p class="mono">Шини без етикеток виробника не продаємо — це правило.</p>"""
-page("Доставка шин по Вінниці та Україні | Шинний двір",
+page("Доставка шин по Вінниці та Україні | ДЕМО",
      "Доставка шин: самовивіз у Вінниці, доставка по місту 150 ₴, Нова пошта по Україні. Комплект у плівці з етикетками виробника.",
      "Доставка і самовивіз", [("Головна", "index.html"), ("Доставка", None)], dostavka_body, "dostavka.html",
      active="dostavka", faq=[("Скільки чекати по Україні?", "1–2 дні Новою поштою."),
@@ -544,7 +544,7 @@ contacts_body = """<p class="lead">Передзвонюємо протягом 1
   <div class="cc"><b>Графік</b><span>Пн–Сб 9:00–19:00</span></div>
 </div>
 @@FORM@@"""
-page("Контакти магазину шин у Вінниці | Шинний двір",
+page("Контакти магазину шин у Вінниці | ДЕМО",
      "Контакти магазину шин у Вінниці: телефон, адреса складу, графік. Залишити заявку онлайн — передзвонюємо за 15 хвилин.",
      "Контакти", [("Головна", "index.html"), ("Контакти", None)], contacts_body, "kontakty.html", form=True, active="kontakty")
 print("kontakty.html")

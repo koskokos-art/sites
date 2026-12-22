@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Демо-сайт клінінгу «Чисто»: багатосторінковий сайт + 4 SEO-статті без посилань із меню."""
+"""Демо-сайт клінінгу «ДЕМО»: багатосторінковий сайт + 4 SEO-статті без посилань із меню."""
 import json, shutil
 from pathlib import Path
 
@@ -203,7 +203,7 @@ def nav_html(active=""):
   <div class="wrap bar">
     <div class="lft">
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
-      <a class="logo" href="index.html">Чисто</a>
+      <a class="logo" href="index.html">ДЕМО</a>
     </div>
     <nav>
       <a href="pro-nas.html" class="{"on" if active=="pronas" else ""}">Хто ми</a>
@@ -217,7 +217,7 @@ def nav_html(active=""):
 <div class="mback" id="mback"></div>
 <aside class="mnav" id="mnav" aria-label="Меню">
   <div class="mhead">
-    <a class="logo" href="index.html">Чисто</a>
+    <a class="logo" href="index.html">ДЕМО</a>
     <button class="mclose" id="mclose" aria-label="Закрити"><span></span><span></span></button>
   </div>
   <div class="mgroup">
@@ -243,7 +243,7 @@ def nav_html(active=""):
 
 FOOTER = """<footer>
   <div class="wrap">
-    <div class="frow"><span>Чисто · клінінг · Вінниця</span><span>8:00–21:00 щодня</span><span>+380 __ ___ __ __</span></div>
+    <div class="frow"><span>ДЕМО · клінінг · Вінниця</span><span>8:00–21:00 щодня</span><span>+380 __ ___ __ __</span></div>
     <p class="note">Демонстраційний макет. Не є офіційним сайтом — назва, ціни, телефони підставляються під конкретну компанію.</p>
   </div>
 </footer>"""
@@ -252,7 +252,7 @@ FOOTER = """<footer>
 def page(title, desc, h1, crumbs, body, canonical, form=False, faq=None, active="", article=False, noindex=False):
     faq = faq or []
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "LocalBusiness", "name": "Чисто", "image": "https://koskokos-art.github.io/sites/img/clean/hero.webp",
+        {"@type": "LocalBusiness", "name": "ДЕМО", "image": "https://koskokos-art.github.io/sites/img/clean/hero.webp",
          "address": {"@type": "PostalAddress", "addressLocality": "Вінниця", "addressCountry": "UA"},
          "telephone": "+380000000000", "priceRange": "від 500 ₴"},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -376,7 +376,7 @@ for fn, title, h1, desc, prices, includes, faq in SERVICES:
 <h2>Ціни</h2>{table}
 <h2>Що входить</h2><ul>{''.join(f'<li>{x}</li>' for x in includes)}</ul>
 <p class="mono">Точна сума — після короткого уточнення по телефону. Виїзд по Вінниці безкоштовний.</p>"""
-    page(title + " | Чисто", desc, h1, [("Головна", "index.html"), ("Послуги", "index.html#services"), (h1, None)],
+    page(title + " | ДЕМО", desc, h1, [("Головна", "index.html"), ("Послуги", "index.html#services"), (h1, None)],
          body, fn, faq=faq, active="services")
     print("услуга:", fn)
 
@@ -434,7 +434,7 @@ home_body = f"""
 
 {{FORM}}
 """
-page("Чисто — клінінг у Вінниці: прибирання квартир від 1 900 ₴",
+page("ДЕМО — клінінг у Вінниці: прибирання квартир від 1 900 ₴",
      "Клінінг у Вінниці: прибирання квартир від 1 900 ₴, будинків, офісів. Хімчистка меблів, миття вікон. Фіксована ціна до виїзду.",
      "Порядок, який видно з порога", [("Головна", None)], home_body, "index.html", form=True, active="home",
      faq=[("Чи потрібно бути вдома?", "Ні, перший раз краще показати, де що лежить."),
@@ -451,7 +451,7 @@ price_rows = [
  ("Холодильник зсередини", "500 ₴")]
 price_body = "<p class='lead'>Усі ціни фіксуються до виїзду. Додаткові роботи — тільки після вашого «так».</p><table><thead><tr><th>Послуга</th><th>Ціна</th></tr></thead><tbody>" + \
     "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in price_rows) + "</tbody></table>{{FORM}}"
-page("Ціни на клінінг у Вінниці — повний прайс | Чисто",
+page("Ціни на клінінг у Вінниці — повний прайс | ДЕМО",
      "Повний прайс на прибирання у Вінниці: квартири, генеральне, після ремонту, офіси, вікна, хімчистка меблів.",
      "Ціни на всі послуги", [("Головна", "index.html"), ("Ціни", None)], price_body, "tsiny.html", form=True, active="tsiny")
 print("tsiny.html")
@@ -465,7 +465,7 @@ contacts_body = """
 </div>
 {{FORM}}
 """
-page("Контакти клінінгової компанії у Вінниці | Чисто",
+page("Контакти клінінгової компанії у Вінниці | ДЕМО",
      "Контакти клінінгу у Вінниці: телефон, адреса, графік роботи. Залишити заявку онлайн — передзвонюємо за 15 хвилин.",
      "Контакти", [("Головна", "index.html"), ("Контакти", None)], contacts_body, "kontakty.html", form=True, active="kontakty")
 print("kontakty.html")
@@ -532,7 +532,7 @@ ARTICLES = [
 ]
 
 for fn, title, h1, desc, body, faq in ARTICLES:
-    page(title + " | Чисто", desc, h1, [("Головна", "index.html"), ("Стаття", None)], body, fn,
+    page(title + " | ДЕМО", desc, h1, [("Головна", "index.html"), ("Стаття", None)], body, fn,
          faq=faq, article=True, active="")
     print("стаття:", fn)
 
@@ -542,7 +542,7 @@ for fn, title, h1, desc, body, faq in ARTICLES:
 pronas_body = """
 <div class="book" style="margin-top:22px">
   <div>
-    <p class="lead">«Чисто» — невелика клінінгова команда з Вінниці. Двоє клінерів, своя хімія, своє обладнання. Прибираємо квартири, будинки й офіси з 2021 року.</p>
+    <p class="lead">«ДЕМО» — невелика клінінгова команда з Вінниці. Двоє клінерів, своя хімія, своє обладнання. Прибираємо квартири, будинки й офіси з 2021 року.</p>
     <p>Нас можна попросити про одну й ту саму людину — ми не підміняємо клінерів на випадкових. Якщо клінер захворів, попереджаємо за день, а не за годину.</p>
   </div>
   <img src="../img/clean/team.webp" alt="Команда клінерів" style="width:100%;height:340px;object-fit:cover;border-radius:18px">
@@ -569,8 +569,8 @@ pronas_body = """
 </ul>
 <p class="mono">Виїзд по Вінниці безкоштовний. За місто — за домовленістю.</p>
 """
-page("Хто ми — клінінгова команда «Чисто» у Вінниці",
-     "«Чисто» — клінінгова команда з Вінниці: двоє клінерів, своя хімія й обладнання, фіксована ціна. Працюємо з 2021 року.",
+page("Хто ми — клінінгова команда «ДЕМО» у Вінниці",
+     "«ДЕМО» — клінінгова команда з Вінниці: двоє клінерів, своя хімія й обладнання, фіксована ціна. Працюємо з 2021 року.",
      "Хто ми", [("Головна", "index.html"), ("Хто ми", None)], pronas_body, "pro-nas.html", active="pronas",
      faq=[("Хто приїде прибирати?", "Наші клінери, закріплені за вашою адресою."),
           ("Чи можна познайомитись до замовлення?", "Так, перший раз можна бути вдома й подивитись, як ми працюємо.")])
