@@ -258,37 +258,12 @@ body2 = f"""
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="rv">
-    <h2>Помилка 01</h2>
-    <p><strong>Економія на знімку.</strong> Без КТ лікар не бачить товщини кістки — і це лотерея на етапі встановлення.</p>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="rv">
-    <h2>Помилка 02</h2>
-    <p><strong>Імплант без плану.</strong> «Поставимо один — там розберемося» — це шлях до двох операцій замість однієї.</p>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="rv">
-    <h2>Помилка 03</h2>
-    <p><strong>Коронка з найдешевшої кераміки.</strong> Матеріал впливає не на вигляд, а на те, скільки вона витримає жування.</p>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="rv">
-    <h2>Помилка 04</h2>
-    <p><strong>Немає гарантії в договорі.</strong> Слово лікаря — добре, але запис із термінами — надійніше.</p>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="rv">
-    <h2>Помилка 05</h2>
-    <p><strong>Ігнорування гігієни перед імплантацією.</strong> Запалення ясен = ризик відторгнення.</p>
+  <div class="mistakes">
+    <article class="mist rv"><b>01</b><div><h3>Економія на знімку</h3><p>Без КТ лікар не бачить товщини кістки — і це лотерея на етапі встановлення.</p><span class="fix">Як правильно: КТ до плану, а не після.</span></div></article>
+    <article class="mist rv" style="--d:80ms"><b>02</b><div><h3>Імплант без плану</h3><p>«Поставимо один — там розберемося» — це шлях до двох операцій замість однієї.</p><span class="fix">Як правильно: письмовий план на всі етапи.</span></div></article>
+    <article class="mist rv"><b>03</b><div><h3>Коронка з найдешевшої кераміки</h3><p>Матеріал впливає не на вигляд, а на те, скільки вона витримає жування.</p><span class="fix">Як правильно: питати про виробника й термін служби.</span></div></article>
+    <article class="mist rv" style="--d:80ms"><b>04</b><div><h3>Немає гарантії в договорі</h3><p>Слово лікаря — добре, але запис із термінами — надійніше.</p><span class="fix">Як правильно: гарантія в договорі, а не на словах.</span></div></article>
+    <article class="mist rv"><b>05</b><div><h3>Ігнорування гігієни перед імплантацією</h3><p>Запалення ясен = ризик відторгнення.</p><span class="fix">Як правильно: гігієна за 1–2 тижні до операції.</span></div></article>
   </div>
 </div></section>
 
@@ -314,10 +289,20 @@ body2 = f"""
 </div></section>
 </article>
 """
+extra2 = """
+.mistakes{display:grid;gap:16px}
+.mist{display:grid;grid-template-columns:90px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 28px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.mist:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 18px 40px rgba(0,0,0,.06)}
+.mist b{font-family:var(--serif);font-weight:600;font-size:64px;line-height:.9;color:var(--acc)}
+.mist h3{font-size:26px;margin-bottom:6px}
+.mist p{margin:0 0 10px;color:var(--muted);font-size:16px}
+.mist .fix{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+@media (max-width:620px){.mist{grid-template-columns:52px 1fr;gap:14px;padding:20px}.mist b{font-size:44px}.mist h3{font-size:21px}}
+"""
 page("2-pomylky-implantatsiya.html",
      "Імплантація зубів: 5 помилок, які коштують подвійно",
      "П'ять типових помилок під час імплантації зубів і як їх уникнути.",
-     "#A2543A", "#BC6547", "#F8F4EF", "#FDFAF5", "#1F1A16", "#7A6A5D", body2)
+     "#A2543A", "#BC6547", "#F8F4EF", "#FDFAF5", "#1F1A16", "#7A6A5D", body2, extra_css=extra2)
 
 # ------------------------------------------------------------------ 3
 body3 = f"""
@@ -372,6 +357,8 @@ extra3 = """
 #chk label:hover{border-color:var(--acc);transform:translateX(3px)}
 #chk input{width:20px;height:20px;accent-color:var(--acc);margin:3px 0 0;flex:none}
 #chk input:checked+span{color:var(--muted);text-decoration:line-through}
+#chk label span{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:17px;color:var(--ink);margin:0}
+#chk input:checked+span{color:var(--muted)}
 """
 js3 = """
 (function(){
