@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосервіс — запис онлайн</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10141a;color:#f2f5fa;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .poster{background:url(../img/sto/poster.jpg) center/cover no-repeat;z-index:-2}
+.hero video{z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,12,17,.92) 0%,rgba(9,12,17,.72) 32%,rgba(9,12,17,.15) 62%,rgba(9,12,17,.05) 100%);z-index:0}
+.wrap{position:relative;z-index:1;width:min(1200px,100% - 40px);margin:0 auto;padding:80px 0}
+.eyebrow{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8fb0e0;margin:0 0 18px}
+h1{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(40px,6.2vw,86px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:0;max-width:14ch}
+h1 em{font-style:normal;color:#4690ff}
+p.lead{max-width:44ch;margin:22px 0 0;font-size:clamp(16px,1.5vw,19px);color:#b7c4d6;line-height:1.55}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 30px;border-radius:4px;font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:0;transition:transform .25s cubic-bezier(.2,.75,.25,1),box-shadow .25s}
+.btn--metal{color:#0b0e13;background:linear-gradient(180deg,#f4f6f9 0%,#c9d1dc 48%,#8f9bab 52%,#d9e0e8 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 #6f7b8c,0 16px 30px rgba(0,0,0,.45)}
+.btn--metal:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 #6f7b8c,0 20px 36px rgba(0,0,0,.5)}
+.btn--ghost{color:#f2f5fa;background:transparent;box-shadow:inset 0 0 0 1px rgba(242,245,250,.35)}
+.btn--ghost:hover{background:rgba(242,245,250,.08)}
+.hint{margin-top:22px;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7c8aa0}
+@media (max-width:760px){
+  .hero::after{background:linear-gradient(180deg,rgba(9,12,17,.92) 0%,rgba(9,12,17,.75) 55%,rgba(9,12,17,.35) 100%)}
+  .wrap{padding:64px 0 48px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="poster"></div>
+  <video autoplay muted loop playsinline preload="auto" poster="../img/sto/poster.jpg">
+    <source src="../img/sto/car-enter.webm" type="video/webm">
+    <source src="../img/sto/car-enter.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <p class="eyebrow">СТО · автосервіс</p>
+    <h1>Машина<br><em>заїжджає</em><br>у бокс</h1>
+    <p class="lead">Діагностика, ремонт і планове обслуговування. Запис на конкретний час — без черг.</p>
+    <div class="cta">
+      <a class="btn btn--metal" href="#book">Записатися</a>
+      <a class="btn btn--ghost" href="#services">Послуги</a>
+    </div>
+    <p class="hint">Відео-анімація · PNG без фону · webm / mp4 / gif</p>
+  </div>
+</section>
+</body>
+</html>
