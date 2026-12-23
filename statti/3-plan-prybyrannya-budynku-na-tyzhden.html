@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Як підготувати будинок до прибирання: 6 пунктів</title>
-<meta name="description" content="Чек-лист із 6 пунктів, які варто зробити перед приходом клінерів.">
+<title>Як прибирати будинок щотижня: план на 7 днів</title>
+<meta name="description" content="План прибирання будинку на тиждень: по 15 хвилин щодня, що робити в який день, чек-лист і що доручити клінерам.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +84,34 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:50px;font
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
+figure{margin:26px 0}
+figure img{width:100%;border-radius:18px;aspect-ratio:16/9;object-fit:cover;display:block}
+figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.faq{display:grid;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:18px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--acc);font-size:20px;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0;color:var(--muted)}
+.example{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;margin:24px 0}
+.example h3{margin-bottom:10px}
+.example table{margin:8px 0 0}
+.example tr:last-child td{border-bottom:0;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:transform .3s var(--ease),border-color .3s}
+.day:hover{transform:translateY(-4px);border-color:var(--acc)}
+.day b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:6px}
+.day h3{font-size:22px;margin-bottom:6px}
+.day p{margin:0;color:var(--muted);font-size:15.5px}
+@media (max-width:620px){.days{grid-template-columns:1fr}}
+ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;margin:20px 0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:30px;color:var(--acc);line-height:1}
+ol.steps li strong{display:block;margin-bottom:2px}
+ol.steps li span{color:var(--muted);font-size:16px}
+
+
 
 #chk{display:grid;gap:10px;margin:20px 0}
 #chk label{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 18px;cursor:pointer;transition:border-color .2s,transform .2s}
@@ -110,34 +138,101 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:50px;font
 
 <article>
 <section class="hero"><div class="wrap">
-  <p class="eyebrow rv"><i></i>03 · Гайд · чек-лист</p>
-  <h1 class="rv" style="--d:80ms">Як підготувати будинок<br>до прибирання: <em class="s">6 пунктів</em>,<br>які економлять час</h1>
-  <p class="lead rv" style="--d:160ms">Клінери приходять на 2–4 години. Ось що варто зробити за 10 хвилин до їх приходу, щоб цей час пішов на прибирання, а не на перекладання ваших речей.</p>
+  <p class="eyebrow rv"><i></i>03 · План на тиждень · 6 хв</p>
+  <h1 class="rv" style="--d:80ms">Як прибирати будинок<br>щотижня: <em class="s">план на 7 днів</em>,<br>який реально виконувати</h1>
+  <p class="lead rv" style="--d:160ms">Без «суботнього подвигу» на 4 години. Прибираємо по 15–20 хвилин щодня — і будинок залишається чистим, а вихідний вільний.</p>
+  <div class="meta rv" style="--d:240ms"><span><b></b>Перевірено на собі</span><span><b></b>Вінниця</span></div>
 </div></section>
+
+<section class="sec sec--plain"><div class="wrap"><figure class="rv">
+  <img src="../img/clean/vacuum.webp" alt="Пилосос на підлозі" loading="lazy">
+  <figcaption>15 хвилин щодня краще, ніж 4 години в суботу</figcaption>
+</figure></div></section>
 
 <section class="sec"><div class="wrap">
   <div class="rv">
-    <h2>Чек-лист</h2>
-    <p>Позначайте те, що вже зробили перед приходом бригади.</p>
+    <h2>Головний принцип</h2>
+    <p>Коли прибираєш раз на тиждень, це завжди більше ніж планував: бруд накопичується, і замість 20 хвилин виходить 3 години. Коли прибираєш щодня по 15 хвилин — бруд просто не встигає накопичитися. Тому цей план побудований не на силах, а на регулярності.</p>
+    <p>Правило: якщо не встигли зробити день — не переносите його на завтра. Пропускаєте — і йдете далі за планом. Інакше застрягнете на одній кімнаті й покинете ідею.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="rv">План на 7 днів</h2>
+  <div class="rv days">
+    <div class="day"><b>Понеділок · 15 хв</b><h3>Кухня</h3><p>Стільниця, мийка, плита зверху. Викинути те, що зіпсувалось. Протерти крани.</p></div>
+    <div class="day"><b>Вівторок · 15 хв</b><h3>Санвузол</h3><p>Дзеркало, раковина, унітаз, кахель. Засіб нанести й залишити на 5 хвилин, потім змити.</p></div>
+    <div class="day"><b>Середа · 20 хв</b><h3>Спальні</h3><p>Пил з поверхонь, застелити ліжка, поправити речі. Пройти пилососом підлогу.</p></div>
+    <div class="day"><b>Четвер · 15 хв</b><h3>Прихожа й взуття</h3><p>Помити підлогу, протерти дзеркало, розібрати взуття, яке лежить не парами.</p></div>
+    <div class="day"><b>П'ятниця · 20 хв</b><h3>Вітальня</h3><p>Пилосос на диван і підлогу, прибрати речі зі столів, протерти екран техніки.</p></div>
+    <div class="day"><b>Субота · 30 хв</b><h3>Пральня й дрібниці</h3><p>Запустити пральну машину, змінити рушники, протерти дверні ручки й вимикачі.</p></div>
+    <div class="day"><b>Неділя</b><h3>Вихідний</h3><p>Нічого не робимо. Якщо хочеться — просто пройтися пилососом 10 хвилин, і досить.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="rv">Як не кинути через два тижні</h2>
+  <div class="rv">
+    <ol class="steps">
+      <li><strong>Прибирати в один і той самий час</strong><span>Наприклад, одразу після вечері. Час, закріплений за дією, працює краще за нагадування.</span></li>
+      <li><strong>Таймер на 15 хвилин</strong><span>Коли чуєте сигнал — зупиняєтесь, навіть якщо не все зробили. Краще завтра, ніж ніколи.</span></li>
+      <li><strong>Не переставляти меблі й не розбирати шафи</strong><span>Це окремі задачі на генеральне прибирання, а не на щоденне.</span></li>
+      <li><strong>Робити найгірше першим</strong><span>Якщо не любите санвузол — робіть його вівторком, доки є сили. Решта піде легше.</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="rv">Чек-лист тижня</h2>
+  <div class="rv">
+    <p>Позначайте те, що вже зробили.</p>
     <div id="chk">
-      <label><input type="checkbox"><span>Прибрати особисті речі зі столів, диванів і підлоги</span></label>
-      <label><input type="checkbox"><span>Звільнити мийку: посуд у посудомийку або шафу</span></label>
-      <label><input type="checkbox"><span>Попередити про тварин і алергії</span></label>
-      <label><input type="checkbox"><span>Сказати, які кімнати прибирати, а які — ні</span></label>
-      <label><input type="checkbox"><span>Підготувати доступ до води й електрики</span></label>
-      <label><input type="checkbox"><span>Показати, де лежать засоби й пилосос (якщо свої)</span></label>
+      <label><input type="checkbox"><span>Кухня: стільниця, мийка, плита</span></label>
+      <label><input type="checkbox"><span>Санвузол: дзеркало, раковина, унітаз, кахель</span></label>
+      <label><input type="checkbox"><span>Спальні: пил і підлога</span></label>
+      <label><input type="checkbox"><span>Прихожа: підлога й дзеркало</span></label>
+      <label><input type="checkbox"><span>Вітальня: пилосос, речі зі столів</span></label>
+      <label><input type="checkbox"><span>Рушки й вимикачі протерті</span></label>
     </div>
     <p class="note" id="chkOut">Позначено 0 з 6</p>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <h2 class="rv">Що доручити клінерам</h2>
+  <div class="rv">
+    <p>План на тиждень не замінює генерального прибирання. Ось що ми робимо за вас — і чому на це варто виділяти окремий день раз на 3–6 місяців:</p>
+    <ul>
+      <li>Кухня: фасади, духовка, холодильник, витяжка</li>
+      <li>Санвузол: шви плитки, наліт на кранах і склі</li>
+      <li>Вікна: рами та скло зсередини</li>
+      <li>Підлога: миття у два проходи</li>
+      <li>Плінтуси, двері, радіатори</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
   <div class="rv hook">
     <div>
-      <h3>Дізнайтесь ціни до візиту</h3>
-      <p>На сайті — прайс, перелік робіт і відповіді на часті питання.</p>
+      <h3>Хочете, щоб раз на два тижні приходили ми?</h3>
+      <p>Порахуємо вартість підтримуючого прибирання для вашого будинку.</p>
     </div>
-    <a class="btn btn--ghost" href="https://koskokos-art.github.io/sites/clean/">Перейти на сайт →</a>
+    <a class="btn btn--ghost" href="https://koskokos-art.github.io/sites/clean/index.html#order">Залишити заявку →</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap"><figure class="rv">
+  <img src="../img/norda/kitchen.webp" alt="Чиста кухня після прибирання" loading="lazy">
+  <figcaption>Чиста кухня — це не про багато часу, а про регулярність</figcaption>
+</figure></div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="rv">Часті питання</h2>
+  <div class="faq rv">
+    <details><summary>Чи достатньо 15 хвилин щодня для будинку 120 м²?</summary><p>Для підтримуючого — так, якщо робити за планом. Але раз на кілька тижнів потрібне прибирання складніше: вікна, кухня, санвузол.</p></details>
+    <details><summary>Що робити, якщо пропустив день?</summary><p>Нічого. Пропускаєте й продовжуєте за планом. Переносити пропущене на завтра — головна причина, чому план помирає.</p></details>
+    <details><summary>Чи можна поєднувати план з клінером?</summary><p>Так, найзручніше: клінери раз на два тижні роблять підтримуюче, а план — це те, що ви робите між їхніми візитами.</p></details>
   </div>
 </div></section>
 
@@ -146,7 +241,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:50px;font
     <div class="rv">
       <p class="eyebrow"><i></i>Запис</p>
       <h2>Запишіться<br>на прибирання</h2>
-      <p class="lead" style="font-size:17px">Уточнимо площу будинку, побажання й найдемо зручний день.</p>
+      <p class="lead" style="font-size:17px">Уточнимо площу будинку, побажання й знайдемо зручний день.</p>
     </div>
     <div class="rv" style="--d:100ms">
   <form id="bookForm" novalidate>
