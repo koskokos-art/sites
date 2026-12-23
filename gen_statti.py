@@ -5,7 +5,7 @@ from pathlib import Path
 
 OUT = Path("/home/ubuntu/.hermes/profiles/site/workspace/public-sites/statti")
 OUT.mkdir(parents=True, exist_ok=True)
-SITE = "https://koskokos-art.github.io/sites/dent.html"
+SITE = "https://koskokos-art.github.io/sites/clean/"
 
 BASE_CSS = """
 *{box-sizing:border-box}
@@ -142,9 +142,9 @@ def page(fn, title, desc, accent, accent2, bg, panel, ink, muted, body, extra_cs
 <header class="hdr"><div class="wide hdr__in">
   <a class="logo" href="{SITE}">ДЕМО</a>
   <nav class="hdr__nav">
-    <a href="{SITE}">Про клініку</a>
-    <a href="{SITE}#services">Послуги</a>
-    <a href="{SITE}#calc">Ціни</a>
+    <a href="{SITE}pro-nas.html">Про нас</a>
+    <a href="{SITE}kvartyry.html">Послуги</a>
+    <a href="{SITE}tsiny.html">Ціни</a>
     <a class="hdr__cta" href="#book">Записатися</a>
   </nav>
 </div></header>
@@ -171,63 +171,63 @@ FORM = """
     </div>
     <div class="f2">
       <label><span>Послуга</span>
-        <select name="service"><option>Консультація</option><option>Лікування карієсу</option><option>Професійна гігієна</option><option>Імплантація</option><option>Вініри</option></select>
+        <select name="service"><option>Прибирання будинку</option><option>Генеральне прибирання</option><option>Підтримуюче прибирання</option><option>Після ремонту</option><option>Миття вікон</option><option>Хімчистка меблів</option></select>
       </label>
       <label><span>Зручний день</span><input name="date" type="date"></label>
     </div>
     <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Коротко, що турбує"></textarea></label>
     <p class="err" id="fErr"></p>
-    <button class="btn btn--wide" type="submit">Записатися на консультацію</button>
+    <button class="btn btn--wide" type="submit">Записатися на прибирання</button>
     <p class="note" style="margin:0">Передзвонюємо протягом 15 хвилин у робочий час</p>
   </form>
   <div class="ok" id="fOk"><b>Дякуємо!</b>Заявку прийнято. Адміністратор зателефонує протягом 15 хвилин у робочий час.</div>
 """
+
 
 # ------------------------------------------------------------------ 1
 body1 = f"""
 <article>
 <section class="hero"><div class="wrap">
   <p class="eyebrow rv"><i></i>01 · Ціни · 6 хв читання</p>
-  <h1 class="rv" style="--d:80ms">Скільки насправді<br>коштує <em class="s">лікування зубів</em><br>у Києві</h1>
-  <p class="lead rv" style="--d:160ms">Розібрали, з чого складається чек, чому «від 1 500 ₴» часто означає 6 000 ₴ і як попросити план, який не зміниться в кріслі.</p>
-  <div class="meta rv" style="--d:240ms"><span><b></b>Оновлено 2026</span><span><b></b>Перевірено лікарем</span></div>
+  <h1 class="rv" style="--d:80ms">Скільки насправді<br>коштує <em class="s">прибирання</em><br>будинку</h1>
+  <p class="lead rv" style="--d:160ms">Розібрали, з чого складається ціна прибирання будинку, чому «від 25 грн/м²» на сайті — це ще не сума в рахунку, і як попросити фіксовану ціну до виїзду.</p>
+  <div class="meta rv" style="--d:240ms"><span><b></b>Оновлено 2026</span><span><b></b>Вінниця</span></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="rv">
     <h2>Головне в трьох пунктах</h2>
     <ul>
-      <li><strong>Ціна лікування карієсу</strong> — від 1 800 до 3 200 ₴ за один зуб.</li>
-      <li><strong>Найчастіша причина «зростання» чека</strong> — не сказали до початку, що входить у ціну.</li>
-      <li><strong>Що просити завжди:</strong> письмовий план із цінами по кожному етапу.</li>
+      <li><strong>Ціна залежить від площі будинку</strong> — 80–120 м² підтримуюче коштує близько 2 500 ₴.</li>
+      <li><strong>Найчастіша причина «зростання» чека</strong> — не проговорили до виїзду, що входить у послугу.</li>
+      <li><strong>Що просити завжди:</strong> фіксовану суму в переписці до початку робіт.</li>
     </ul>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <h2 class="rv">З чого складається ціна</h2>
+  <h2 class="rv">Ціни за площею</h2>
   <div class="rv">
     <table>
-      <thead><tr><th>Послуга</th><th>Ціна</th></tr></thead>
+      <thead><tr><th>Будинок</th><th>Підтримуюче</th><th>Генеральне</th></tr></thead>
       <tbody>
-        <tr><td>Консультація та план лікування</td><td>0 ₴</td></tr>
-        <tr><td>Лікування карієсу (пломба)</td><td>від 1 800 ₴</td></tr>
-        <tr><td>Лікування каналів</td><td>від 4 800 ₴</td></tr>
-        <tr><td>Професійна гігієна</td><td>від 1 400 ₴</td></tr>
-        <tr><td>Імплантація (імплант + коронка)</td><td>від 22 000 ₴</td></tr>
+        <tr><td>до 80 м²</td><td>1 900 ₴</td><td>3 100 ₴</td></tr>
+        <tr><td>80–120 м²</td><td>2 500 ₴</td><td>3 900 ₴</td></tr>
+        <tr><td>120–180 м²</td><td>3 200 ₴</td><td>5 400 ₴</td></tr>
+        <tr><td>180–250 м²</td><td>від 4 200 ₴</td><td>від 6 900 ₴</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="rv">Це медиана ринку. Нижча ціна зазвичай означає коротший прийом або дешевші матеріали — варто питати, які саме.</p>
+  <p class="rv">Це базова вилка без додаткових робіт: вікна, хімчистка меблів, холодильник усередині рахуються окремо.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="rv hook">
     <div>
-      <h3>Порахувати ваш випадок</h3>
-      <p>На сайті є калькулятор: кілька питань — і видно вилку вартості. Без дзвінка.</p>
+      <h3>Порахувати ваш будинок</h3>
+      <p>На сайті є повний прайс і калькулятор: кілька питань — і видно суму. Без дзвінка.</p>
     </div>
-    <a class="btn btn--ghost" href="{SITE}#calc">Відкрити калькулятор →</a>
+    <a class="btn btn--ghost" href="{SITE}tsiny.html">Відкрити прайс →</a>
   </div>
 </div></section>
 
@@ -235,17 +235,17 @@ body1 = f"""
   <div class="book">
     <div class="rv">
       <p class="eyebrow"><i></i>Запис</p>
-      <h2>Покажемо кошторис<br>до лікування</h2>
-      <p class="lead" style="font-size:17px">Залиште номер — адміністратор передзвонить і підбере зручний час.</p>
+      <h2>Назвемо суму<br>до виїзду</h2>
+      <p class="lead" style="font-size:17px">Залиште номер — уточнимо площу та побажання й запропонуємо зручний час.</p>
     </div>
     <div class="rv" style="--d:100ms">{FORM}</div>
   </div>
 </div></section>
 </article>
 """
-page("1-skilky-koshtuye-likuvannya.html",
-     "Скільки коштує лікування зубів у Києві — розбір цін",
-     "Розібрали, з чого складається ціна лікування зубів і як попросити план лікування.",
+page("1-skilky-koshtuye-prybyrannya-budynku.html",
+     "Скільки коштує прибирання будинку — розбір цін",
+     "Розібрали, з чого складається ціна прибирання будинку і як попросити фіксовану суму.",
      "#1E5A4A", "#2E7A63", "#F7F4EE", "#FDFBF7", "#15211D", "#6C7A74", body1)
 
 # ------------------------------------------------------------------ 2
@@ -253,27 +253,27 @@ body2 = f"""
 <article>
 <section class="hero"><div class="wrap">
   <p class="eyebrow rv"><i></i>02 · Помилки · 5 хв</p>
-  <h1 class="rv" style="--d:80ms">Імплантація:<br>5 помилок, які<br>коштують <em class="s">подвійно</em></h1>
-  <p class="lead rv" style="--d:160ms">Дешевше зробити один раз добре, ніж двічі — тому що переробити імплант складніше, ніж поставити.</p>
+  <h1 class="rv" style="--d:80ms">Прибирання будинку:<br>5 помилок, які роблять<br>його <em class="s">дорожчим</em></h1>
+  <p class="lead rv" style="--d:160ms">Дешевше прибрати один раз правильно, ніж двічі — бо друге прибирання зазвичай генеральне.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="mistakes">
-    <article class="mist rv"><b>01</b><div><h3>Економія на знімку</h3><p>Без КТ лікар не бачить товщини кістки — і це лотерея на етапі встановлення.</p><span class="fix">Як правильно: КТ до плану, а не після.</span></div></article>
-    <article class="mist rv" style="--d:80ms"><b>02</b><div><h3>Імплант без плану</h3><p>«Поставимо один — там розберемося» — це шлях до двох операцій замість однієї.</p><span class="fix">Як правильно: письмовий план на всі етапи.</span></div></article>
-    <article class="mist rv"><b>03</b><div><h3>Коронка з найдешевшої кераміки</h3><p>Матеріал впливає не на вигляд, а на те, скільки вона витримає жування.</p><span class="fix">Як правильно: питати про виробника й термін служби.</span></div></article>
-    <article class="mist rv" style="--d:80ms"><b>04</b><div><h3>Немає гарантії в договорі</h3><p>Слово лікаря — добре, але запис із термінами — надійніше.</p><span class="fix">Як правильно: гарантія в договорі, а не на словах.</span></div></article>
-    <article class="mist rv"><b>05</b><div><h3>Ігнорування гігієни перед імплантацією</h3><p>Запалення ясен = ризик відторгнення.</p><span class="fix">Як правильно: гігієна за 1–2 тижні до операції.</span></div></article>
+    <article class="mist rv"><b>01</b><div><h3>Генеральне без підтримуючого</h3><p>Коли будинок занедбано кілька місяців, генеральне прибирання — це вже майже після ремонту: дорожче й довше.</p><span class="fix">Як правильно: підтримуюче щотижня або раз на два тижні.</span></div></article>
+    <article class="mist rv" style="--d:80ms"><b>02</b><div><h3>Ціна по метрах без огляду</h3><p>«Скільки квадратів — стільки й грошей» не враховує тварин, дітей і кількість поверхів.</p><span class="fix">Як правильно: уточнити деталі до виїзду й зафіксувати суму.</span></div></article>
+    <article class="mist rv"><b>03</b><div><h3>Не звільнити поверхні</h3><p>Коли посуд у мийці, а речі на підлозі, клінери витрачають час на прибирання чужих речей — це подовжує роботу.</p><span class="fix">Як правильно: прибрати особисті речі з поверхонь заздалегідь.</span></div></article>
+    <article class="mist rv" style="--d:80ms"><b>04</b><div><h3>Не сказати про тварин</h3><p>Шерсть і алергени — це інший час і інші засоби. Якщо промовчати, клінери не візьмуть потрібне обладнання.</p><span class="fix">Як правильно: попередити про котів, собак, алергії одразу.</span></div></article>
+    <article class="mist rv"><b>05</b><div><h3>Замовляти без списку послуг</h3><p>«Щоб усе блищало» — це не завдання. Різні люди розуміють його по-різному.</p><span class="fix">Як правильно: погодити список: підлога, санвузол, кухня, вікна.</span></div></article>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="rv hook">
     <div>
-      <h3>Подивіться, як працює клініка</h3>
-      <p>На сайті — етапи лікування, гарантія і приклад плану для імплантації.</p>
+      <h3>Подивіться, що входить у прибирання</h3>
+      <p>На сайті — детальний перелік робіт і приклад прайсу для будинку.</p>
     </div>
-    <a class="btn" href="{SITE}#services">Дивитись етапи →</a>
+    <a class="btn" href="{SITE}kvartyry.html">Що входить →</a>
   </div>
 </div></section>
 
@@ -281,8 +281,8 @@ body2 = f"""
   <div class="book">
     <div class="rv">
       <p class="eyebrow"><i></i>Запис</p>
-      <h2>Консультація<br>безкоштовна</h2>
-      <p class="lead" style="font-size:17px">Покажемо знімок, пояснимо варіанти й ціни — без тиску.</p>
+      <h2>Перше прибирання<br>будинку</h2>
+      <p class="lead" style="font-size:17px">Підкажемо формат, назвемо ціну й підберемо час — без виїзду для огляду.</p>
     </div>
     <div class="rv" style="--d:100ms">{FORM}</div>
   </div>
@@ -299,31 +299,31 @@ extra2 = """
 .mist .fix{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 @media (max-width:620px){.mist{grid-template-columns:52px 1fr;gap:14px;padding:20px}.mist b{font-size:44px}.mist h3{font-size:21px}}
 """
-page("2-pomylky-implantatsiya.html",
-     "Імплантація зубів: 5 помилок, які коштують подвійно",
-     "П'ять типових помилок під час імплантації зубів і як їх уникнути.",
-     "#A2543A", "#BC6547", "#F8F4EF", "#FDFAF5", "#1F1A16", "#7A6A5D", body2, extra_css=extra2)
+page("2-pomylky-prybyrannya-budynku.html",
+     "Прибирання будинку: 5 помилок, які роблять його дорожчим",
+     "П'ять типових помилок у прибиранні будинку і як їх уникнути.",
+     "#9C5A2E", "#B36A38", "#F8F4EF", "#FDFAF5", "#1F1A16", "#7A6A5D", body2, extra_css=extra2)
 
 # ------------------------------------------------------------------ 3
 body3 = f"""
 <article>
 <section class="hero"><div class="wrap">
   <p class="eyebrow rv"><i></i>03 · Гайд · чек-лист</p>
-  <h1 class="rv" style="--d:80ms">Як обрати стоматолога:<br><em class="s">10 питань</em>, які<br>варто поставити</h1>
-  <p class="lead rv" style="--d:160ms">Спитайте це на першій консультації — і одразу буде видно, чи вам хочуть допомогти, чи просто продати.</p>
+  <h1 class="rv" style="--d:80ms">Як підготувати будинок<br>до прибирання: <em class="s">6 пунктів</em>,<br>які економлять час</h1>
+  <p class="lead rv" style="--d:160ms">Клінери приходять на 2–4 години. Ось що варто зробити за 10 хвилин до їх приходу, щоб цей час пішов на прибирання, а не на перекладання ваших речей.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="rv">
     <h2>Чек-лист</h2>
-    <p>Позначайте те, що вам розповіли на прийомі.</p>
+    <p>Позначайте те, що вже зробили перед приходом бригади.</p>
     <div id="chk">
-      <label><input type="checkbox"><span>Чи є письмовий план із цінами по етапах?</span></label>
-      <label><input type="checkbox"><span>Скільки візитів потрібно і чому?</span></label>
-      <label><input type="checkbox"><span>Які матеріали використовують?</span></label>
-      <label><input type="checkbox"><span>Чи є гарантія і чи прописана вона в договорі?</span></label>
-      <label><input type="checkbox"><span>Хто лікуватиме — і скільки у нього досвіду?</span></label>
-      <label><input type="checkbox"><span>Чи можна подивитись приклад роботи?</span></label>
+      <label><input type="checkbox"><span>Прибрати особисті речі зі столів, диванів і підлоги</span></label>
+      <label><input type="checkbox"><span>Звільнити мийку: посуд у посудомийку або шафу</span></label>
+      <label><input type="checkbox"><span>Попередити про тварин і алергії</span></label>
+      <label><input type="checkbox"><span>Сказати, які кімнати прибирати, а які — ні</span></label>
+      <label><input type="checkbox"><span>Підготувати доступ до води й електрики</span></label>
+      <label><input type="checkbox"><span>Показати, де лежать засоби й пилосос (якщо свої)</span></label>
     </div>
     <p class="note" id="chkOut">Позначено 0 з 6</p>
   </div>
@@ -333,7 +333,7 @@ body3 = f"""
   <div class="rv hook">
     <div>
       <h3>Дізнайтесь ціни до візиту</h3>
-      <p>На сайті — прайс, лікарі й відповіді на часті питання.</p>
+      <p>На сайті — прайс, перелік робіт і відповіді на часті питання.</p>
     </div>
     <a class="btn btn--ghost" href="{SITE}">Перейти на сайт →</a>
   </div>
@@ -343,8 +343,8 @@ body3 = f"""
   <div class="book">
     <div class="rv">
       <p class="eyebrow"><i></i>Запис</p>
-      <h2>Запишіться<br>на консультацію</h2>
-      <p class="lead" style="font-size:17px">Оглянемо, відповімо на питання зі списку й надішлемо план.</p>
+      <h2>Запишіться<br>на прибирання</h2>
+      <p class="lead" style="font-size:17px">Уточнимо площу будинку, побажання й найдемо зручний день.</p>
     </div>
     <div class="rv" style="--d:100ms">{FORM}</div>
   </div>
@@ -370,10 +370,10 @@ js3 = """
   });
 })();
 """
-page("3-yak-obraty-stomatoloha.html",
-     "Як обрати стоматолога: 10 питань — гайд",
-     "Чек-лист із 10 питань, які варто поставити стоматологу на першій консультації.",
-     "#2A3F8F", "#3A52B0", "#F4F5F9", "#FBFBFE", "#141826", "#5F6579", body3,
+page("3-yak-pidhotuvaty-budynok-do-prybyrannya.html",
+     "Як підготувати будинок до прибирання: 6 пунктів",
+     "Чек-лист із 6 пунктів, які варто зробити перед приходом клінерів.",
+     "#2B5F7A", "#3A7694", "#F4F7FA", "#FBFDFE", "#101C26", "#5F6E7A", body3,
      extra_css=extra3, extra_js=js3)
 
 # ------------------------------------------------------------------ index
@@ -384,10 +384,10 @@ idx = """<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="
 a{display:block;padding:22px 0;border-top:1px solid rgba(21,33,29,.15);text-decoration:none;color:inherit;font-size:20px;font-weight:600}
 a span{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6C7A74;margin-top:6px}
 a:hover{color:#1E5A4A}</style></head><body><div class="w">
-<h1>Три статті · різні структури</h1>
-<a href="1-skilky-koshtuye-likuvannya.html">Скільки коштує лікування зубів<span>структура: цифри + таблиці + калькулятор-хук</span></a>
-<a href="2-pomylky-implantatsiya.html">Імплантація: 5 помилок<span>структура: нумеровані помилки</span></a>
-<a href="3-yak-obraty-stomatoloha.html">Як обрати стоматолога<span>структура: гайд + інтерактивний чек-лист</span></a>
+<h1>Три статті · прибирання будинку</h1>
+<a href="1-skilky-koshtuye-prybyrannya-budynku.html">Скільки коштує прибирання будинку<span>структура: цифри + таблиці + блок-хук на прайс</span></a>
+<a href="2-pomylky-prybyrannya-budynku.html">Прибирання будинку: 5 помилок<span>структура: нумеровані картки</span></a>
+<a href="3-yak-pidhotuvaty-budynok-do-prybyrannya.html">Як підготувати будинок<span>структура: гайд + інтерактивний чек-лист</span></a>
 </div></body></html>"""
 (OUT / "index.html").write_text(idx, encoding="utf-8")
 print("index.html")
