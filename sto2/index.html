@@ -3,1123 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Автосервіс — запис на ремонт і ТО · демо</title>
-<meta name="description" content="Демо-лендінг автосервісу: діагностика, ТО, ходова, гальма, шиномонтаж, кондиціонер. Запис на час онлайн.">
-<meta name="theme-color" content="#F2EEE4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316130E'/%3E%3Crect x='16' y='16' width='32' height='32' fill='%23DE551C'/%3E%3C/svg%3E">
+<title>Автосервіс — запис на ремонт онлайн</title>
+<meta name="description" content="Автосервіс: діагностика, ТО, ходова, гальма. Кошторис до початку робіт, гарантія 6 місяців. Запис онлайн.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F2EEE4;
-  --paper-2:#E9E4D7;
-  --field:#FBF9F3;
-  --ink:#16130E;
-  --ink-2:#3A342B;
-  --muted:#655E52;
-  --muted-d:#B3AB9C;
-  --line:#C9C2B2;
-  --line-d:rgba(242,238,228,.2);
-  --acc:#DE551C;
-  --acc-d:#BC4412;
-  --acc-2:#B23E10;
-  --danger:#9E2A1E;
-  --oswald:"Oswald","Arial Narrow",Impact,sans-serif;
-  --manrope:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --pad:20px;
+  --paper:#F4F2EC;--card:#FBFAF7;--ink:#11151A;--muted:#5B646E;--line:rgba(17,21,26,.12);--line-2:rgba(17,21,26,.3);
+  --dark:#0E1216;--dark-2:#161C22;--on-dark:#F2F5F8;--on-dark-muted:#9FA9B4;
+  --acc:#E0561F;--acc-2:#F26A31;--ok:#2D7A50;
+  --sans:"Manrope",system-ui,sans-serif;--num:"Oswald",Impact,sans-serif;
+  --ease:cubic-bezier(.22,.75,.24,1);--max:1200px;
 }
-@media (min-width:768px){ :root{ --pad:40px; } }
-
-*,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--manrope);
-  font-size:16px;
-  line-height:1.55;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-h1,h2,h3,p,dl,dt,dd,figure{margin:0;}
-a{ color:inherit; }
-button,input,select,textarea{ font:inherit; color:inherit; }
-.mono{ font-family:var(--mono); }
-[hidden]{ display:none !important; }
-.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-
-@media (prefers-reduced-motion: no-preference){
-  html{ scroll-behavior:smooth; }
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
-  }
-}
-
-/* focus */
-:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{
-  outline:2px solid var(--acc);
-  outline-offset:2px;
-  border-radius:1px;
-}
-.why :focus-visible{ outline-color:var(--paper); }
-
-.wrap{
-  width:100%;
-  max-width:1240px;
-  margin-inline:auto;
-  padding-inline:var(--pad);
-}
-
-.skip{
-  position:fixed; top:10px; left:10px; z-index:200;
-  transform:translateY(-200%);
-  background:var(--ink); color:var(--paper);
-  padding:10px 14px; text-decoration:none; font-weight:600; font-size:.9rem;
-}
-.skip:focus{ transform:none; }
-
-/* buttons */
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
-  font-family:var(--manrope); font-weight:700; font-size:1rem; line-height:1;
-  padding:17px 24px; border:1px solid transparent; border-radius:2px;
-  text-decoration:none; cursor:pointer;
-  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.btn-primary{
-  background:var(--acc); border-color:var(--acc); color:#1A0E06;
-}
-.btn-primary:hover{ background:var(--acc-d); border-color:var(--acc-d); color:#FFF8F0; }
-.btn-ghost{
-  background:transparent; color:var(--ink); border:0; border-bottom:1px solid var(--ink);
-  padding:16px 2px 13px; border-radius:0; font-weight:600;
-}
-.btn-ghost:hover{ color:var(--acc-2); border-color:var(--acc-2); }
-.btn-sm{ padding:11px 16px; font-size:.88rem; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),100% - 48px);margin:0 auto}
+h1,h2,h3{margin:0;font-family:var(--sans);font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(38px,4.6vw,64px)}
+h2{font-size:clamp(30px,3.4vw,46px)}
+p{margin:0 0 16px}
+.section{padding:96px 0}
+.section--tight{padding-top:8px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 14px}
+.section-lead{color:var(--muted);font-size:19px;max-width:52ch;margin:14px 0 0}
+.section-head{margin-bottom:42px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:8px;padding:17px 30px;font-family:var(--sans);font-weight:700;font-size:16px;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn .ar{transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn--acc{background:var(--acc);color:#fff}
+.btn--acc:hover{background:var(--acc-2);transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,86,31,.32)}
+.btn--ghost{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px rgba(242,245,248,.4)}
+.btn--ghost:hover{background:rgba(242,245,248,.1)}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn--line:hover{background:rgba(17,21,26,.05)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 /* header */
-.hdr{
-  position:sticky; top:0; z-index:50;
-  background:rgba(242,238,228,.95);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.hdr-in{
-  display:flex; align-items:center; gap:16px; min-height:64px;
-}
-.logo{
-  font-family:var(--oswald); font-weight:700; font-size:1.05rem; letter-spacing:.12em;
-  line-height:1; text-decoration:none; background:var(--ink); color:var(--paper);
-  padding:8px 11px 7px; flex:none;
-}
-.hdr-right{
-  margin-left:auto; display:flex; align-items:center; gap:22px; min-width:0;
-}
-.nav{ display:none; gap:24px; }
-.nav a{
-  font-size:.9rem; font-weight:500; color:var(--ink-2); text-decoration:none;
-  padding-bottom:3px; border-bottom:1px solid transparent; transition:border-color .15s ease, color .15s ease;
-}
-.nav a:hover{ color:var(--ink); border-color:var(--ink); }
-.hdr-tel{ display:none; font-size:.78rem; letter-spacing:.01em; text-decoration:none; color:var(--ink); white-space:nowrap; }
-.hdr-tel:hover{ color:var(--acc-2); }
-@media (min-width:1000px){ .nav{ display:flex; } }
-@media (min-width:1120px){ .hdr-tel{ display:inline; } }
-
-.hdr-sub{
-  display:flex; gap:20px; padding:0 0 11px; margin-top:-4px;
-  font-size:.82rem; font-weight:500; color:var(--ink-2);
-  white-space:nowrap; overflow-x:auto; scrollbar-width:none;
-}
-.hdr-sub::-webkit-scrollbar{ display:none; }
-.hdr-sub a{ text-decoration:none; }
-.hdr-sub a:hover{ text-decoration:underline; text-underline-offset:3px; }
-@media (min-width:1000px){ .hdr-sub{ display:none; } }
-
-section[id]{ scroll-margin-top:108px; }
-@media (min-width:1000px){ section[id]{ scroll-margin-top:84px; } }
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s,box-shadow .35s,backdrop-filter .35s}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;transition:padding .35s var(--ease)}
+.brand{font-family:var(--sans);font-weight:800;font-size:18px;letter-spacing:.12em;color:#fff;transition:color .35s}
+.nav{display:flex;gap:30px;font-size:16px;color:rgba(242,245,248,.72);transition:color .35s}
+.nav a{transition:color .25s}
+.nav a:hover{color:#fff}
+.hdr__cta{padding:12px 22px;font-size:15px}
+.hdr.is-stuck{background:rgba(244,242,236,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hdr.is-stuck .hdr__in{padding:12px 0}
+.hdr.is-stuck .brand{color:var(--ink)}
+.hdr.is-stuck .nav{color:var(--muted)}
+.hdr.is-stuck .nav a:hover{color:var(--ink)}
+@media (max-width:900px){.nav{display:none}}
 
 /* hero */
-.hero{ padding-top:clamp(22px,3.5vw,40px); }
-.hero-meta{
-  display:flex; justify-content:space-between; gap:16px;
-  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--muted);
-  border-bottom:1px solid var(--line); padding-bottom:13px;
-}
-.hero-h{
-  margin-top:clamp(20px,3vw,38px);
-  font-family:var(--oswald); font-weight:700; text-transform:uppercase;
-  font-size:clamp(2.7rem,8.4vw,6.9rem); line-height:.9; letter-spacing:-.005em;
-}
-.hero-h span{ display:block; }
-.hero-h span:nth-child(2){ margin-left:clamp(0px,5vw,84px); }
-.hero-h .acc{ color:var(--acc); }
-
-.hero-row{
-  display:grid; gap:26px; margin-top:clamp(24px,3.4vw,44px);
-}
-.hero-sub{
-  font-size:clamp(1.02rem,1.2vw,1.16rem); line-height:1.55; color:var(--ink-2); max-width:47ch;
-}
-.hero-cta{
-  display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:26px;
-}
-.hero-side{ display:none; }
-@media (min-width:900px){
-  .hero-row{ grid-template-columns:minmax(0,1fr) minmax(250px,330px); gap:56px; align-items:end; }
-  .hero-side{
-    display:block; border-top:1px solid var(--ink); padding-top:14px;
-    font-family:var(--mono); font-size:.74rem; line-height:1.75; letter-spacing:.03em; color:var(--muted);
-  }
-  .hero-side-t{
-    color:var(--ink); letter-spacing:.12em; margin-bottom:6px;
-  }
-  .hero-side p + p{ margin-top:10px; }
-}
-
-.facts{
-  display:grid; grid-template-columns:1fr; gap:0;
-  margin-top:clamp(34px,5vw,60px);
-  border-top:1px solid var(--ink);
-}
-.fact{ padding:17px 0 22px; border-bottom:1px solid var(--line); }
-.fact:last-child{ border-bottom:0; }
-.fact-t{
-  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
-  font-size:1.02rem; letter-spacing:.03em; line-height:1.15;
-}
-.fact-t::before{
-  content:""; display:inline-block; width:8px; height:8px; background:var(--acc);
-  margin-right:10px; vertical-align:1px;
-}
-.fact-d{ margin-top:7px; color:var(--muted); font-size:.93rem; line-height:1.5; max-width:34ch; }
-@media (min-width:760px){
-  .facts{ grid-template-columns:repeat(3,1fr); }
-  .fact{ border-bottom:0; padding:18px 28px 0 0; }
-  .fact + .fact{ border-left:1px solid var(--line); padding-left:28px; }
-}
-
-/* section header */
-.sec{ padding-top:clamp(60px,8vw,110px); }
-.sec-head{
-  display:grid; grid-template-columns:1fr; gap:9px;
-  margin-bottom:clamp(26px,3.4vw,42px);
-}
-.sec-idx{
-  font-family:var(--mono); font-size:.76rem; font-weight:600; letter-spacing:.08em; color:var(--acc-2);
-}
-.sec-title{
-  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
-  font-size:clamp(2rem,4.6vw,3.4rem); line-height:.95; letter-spacing:.005em;
-}
-.sec-note{ color:var(--muted); font-size:.94rem; line-height:1.5; max-width:52ch; }
-@media (min-width:900px){
-  .sec-head{ grid-template-columns:1fr minmax(0,300px); column-gap:40px; row-gap:12px; }
-  .sec-idx{ grid-column:1; grid-row:1; align-self:end; }
-  .sec-title{ grid-column:1/-1; grid-row:2; }
-  .sec-note{ grid-column:2; grid-row:1; justify-self:end; align-self:end; text-align:right; }
+.hero{position:relative;min-height:min(94svh,860px);display:flex;align-items:center;background:var(--dark);color:var(--on-dark);overflow:hidden}
+.hero__bg{position:absolute;inset:0;background:url("../img/sto/shop.webp") center/cover no-repeat;transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,12,15,.95) 0%,rgba(9,12,15,.82) 38%,rgba(9,12,15,.35) 72%,rgba(9,12,15,.2) 100%)}
+.hero__in{position:relative;z-index:1;padding:150px 0 70px}
+.hero__kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--on-dark-muted);margin:0 0 22px;opacity:0;animation:rise .8s .1s var(--ease) forwards}
+.hero__kicker i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(45,122,80,.25);display:block}
+.hero h1{max-width:16ch;color:#fff;opacity:0;animation:rise .9s .22s var(--ease) forwards}
+.hero h1 em{font-style:normal;color:var(--acc-2)}
+.hero__sub{max-width:46ch;color:var(--on-dark-muted);font-size:20px;margin:22px 0 0;opacity:0;animation:rise .9s .36s var(--ease) forwards}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:rise .9s .5s var(--ease) forwards}
+.hero__stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:60px;padding-top:26px;border-top:1px solid rgba(242,245,248,.18);opacity:0;animation:rise .9s .64s var(--ease) forwards}
+.stat b{display:flex;align-items:baseline;gap:4px;font-family:var(--num);font-size:40px;font-weight:600;line-height:1;color:#fff}
+.stat b small{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--on-dark-muted)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--on-dark-muted)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .hero{min-height:auto}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(9,12,15,.9) 0%,rgba(9,12,15,.72) 60%,rgba(9,12,15,.55) 100%)}
+  .hero__in{padding:126px 0 54px}
+  .hero h1{max-width:14ch}
+  .hero__sub{font-size:18px}
+  .hero__stats{gap:26px;margin-top:40px}
+  .stat b{font-size:30px}
 }
 
 /* services */
-.services-grid{ display:grid; grid-template-columns:1fr; column-gap:36px; }
-.srv{
-  border-top:1px solid var(--line); padding:17px 0 22px;
-  display:flex; flex-direction:column; transition:border-color .15s ease;
-}
-.srv:hover{ border-top-color:var(--acc); }
-.srv-n{ font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--muted); }
-.srv-t{
-  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
-  font-size:1.3rem; line-height:1.06; letter-spacing:.01em; margin-top:10px;
-}
-.srv-d{ color:var(--muted); font-size:.92rem; line-height:1.5; margin:8px 0 18px; }
-.srv-p{
-  margin-top:auto; font-family:var(--mono); font-weight:600; font-size:1rem;
-  display:flex; align-items:baseline; gap:7px;
-}
-.srv-p .from{ font-weight:400; font-size:.78rem; color:var(--muted); }
-@media (min-width:620px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
-@media (min-width:1000px){ .services-grid{ grid-template-columns:repeat(3,1fr); } }
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:rgba(224,86,31,.4);box-shadow:0 20px 44px rgba(17,21,26,.09)}
+.card:hover::before{transform:scaleY(1)}
+.card h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:16px;margin:0;flex:1}
+.card__row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.card__price{font-family:var(--num);font-size:22px;font-weight:600;letter-spacing:.01em}
+.card__pick{background:none;border:0;padding:0;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--acc);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.card__pick .ar{transition:transform .25s var(--ease)}
+.card__pick:hover .ar{transform:translateX(4px)}
+@media (max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
 
-/* steps */
-.steps{ display:grid; grid-template-columns:1fr; gap:0; }
-.step{ border-top:1px solid var(--ink); padding:15px 0 24px; }
-.step-n{
-  display:block; font-family:var(--oswald); font-weight:700;
-  font-size:clamp(2.4rem,3.4vw,3.1rem); line-height:.9; color:var(--acc);
-  font-variant-numeric:tabular-nums;
-}
-.step-t{
-  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
-  font-size:1.14rem; letter-spacing:.02em; margin-top:12px;
-}
-.step-d{ color:var(--muted); font-size:.92rem; line-height:1.5; margin-top:6px; max-width:40ch; }
-@media (min-width:620px){ .steps{ grid-template-columns:repeat(2,1fr); column-gap:32px; } }
-@media (min-width:1000px){ .steps{ grid-template-columns:repeat(4,1fr); column-gap:30px; } }
-
-/* why (dark band) */
-.why{
-  margin-top:clamp(64px,9vw,120px);
-  background:var(--ink); color:var(--paper);
-  padding:clamp(48px,6.5vw,84px) 0;
-}
-.why .sec-note{ color:var(--muted-d); }
-.why .sec-idx{ color:var(--acc); }
-.why-grid{ display:grid; grid-template-columns:1fr; }
-.why-item{ padding:18px 0 24px; border-top:1px solid var(--line-d); }
-.why-n{ font-family:var(--mono); font-size:.72rem; font-weight:600; letter-spacing:.08em; color:var(--acc); }
-.why-t{
-  font-family:var(--oswald); font-weight:500; text-transform:uppercase;
-  font-size:1.22rem; line-height:1.1; letter-spacing:.01em; margin-top:9px;
-}
-.why-d{ color:var(--muted-d); font-size:.93rem; line-height:1.5; margin-top:8px; max-width:42ch; }
-@media (min-width:620px){
-  .why-grid{ grid-template-columns:repeat(2,1fr); column-gap:48px; }
-}
+/* gallery */
+.gal{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.gal__big{position:relative;border-radius:16px;overflow:hidden;min-height:440px}
+.gal__col{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.shot{position:relative;border-radius:16px;overflow:hidden;min-height:212px;display:block}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,22,0) 45%,rgba(14,18,22,.72) 100%)}
+.shot:hover img{transform:scale(1.06)}
+.shot figcaption{position:absolute;left:20px;right:20px;bottom:16px;z-index:1;color:#fff;font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.shot figcaption span{font-weight:500;font-size:14px;color:rgba(255,255,255,.7)}
+@media (max-width:900px){.gal{grid-template-columns:1fr}.gal__big{min-height:280px}.gal__col{grid-template-columns:1fr 1fr;grid-template-rows:none}.shot{min-height:200px}}
 
 /* prices */
-.prices-layout{ display:grid; gap:34px; }
-.price-table{ width:100%; border-collapse:collapse; }
-.price-table caption{ text-align:left; }
-.price-table th{
-  font-family:var(--mono); font-weight:500; font-size:.68rem; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--muted); text-align:left;
-  padding:10px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
-}
-.price-table td{
-  padding:14px 0; border-bottom:1px solid var(--line); font-size:.97rem; font-weight:500;
-  vertical-align:baseline;
-}
-.price-table tr:hover td{ background:rgba(22,19,14,.02); }
-.price-table th:last-child, .price-table td:last-child{ text-align:right; white-space:nowrap; }
-.price-table td.pr{ font-family:var(--mono); font-weight:600; font-size:.96rem; padding-left:16px; }
-.price-aside{ border-top:1px solid var(--ink); padding-top:16px; }
-.price-aside-k{
-  font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
-}
-.price-aside-t{
-  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
-  font-size:1.35rem; line-height:1.1; margin-top:10px;
-}
-.price-aside-d{ color:var(--muted); font-size:.92rem; line-height:1.55; margin:10px 0 20px; }
-.price-aside .btn{ width:100%; }
-@media (min-width:1000px){
-  .prices-layout{ grid-template-columns:minmax(0,1fr) 300px; gap:72px; align-items:start; }
-}
-
-/* faq */
-.faq{ max-width:840px; border-bottom:1px solid var(--line); }
-.faq details{ border-top:1px solid var(--line); }
-.faq summary{
-  list-style:none; cursor:pointer; display:flex; justify-content:space-between;
-  align-items:baseline; gap:20px; padding:19px 0; font-weight:600; font-size:1.04rem; line-height:1.4;
-}
-.faq summary::-webkit-details-marker{ display:none; }
-.faq summary::after{
-  content:"+"; font-family:var(--mono); font-weight:400; font-size:1.45rem; line-height:1;
-  color:var(--acc-2); flex:none; transition:transform .16s ease;
-}
-.faq details[open] summary::after{ transform:rotate(45deg); }
-.faq summary:hover{ color:var(--acc-2); }
-.faq-a{ padding:0 44px 22px 0; color:var(--muted); font-size:.97rem; line-height:1.6; }
-@media (max-width:520px){
-  .faq summary{ font-size:.98rem; }
-  .faq-a{ padding-right:8px; }
-}
+.prices{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.pt{width:100%;border-collapse:collapse}
+.pt th{text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 0 12px;border-bottom:2px solid var(--ink)}
+.pt th:last-child,.pt td:last-child{text-align:right}
+.pt td{padding:16px 0;border-bottom:1px solid var(--line);font-size:17.5px}
+.pt td:last-child{font-family:var(--num);font-size:20px;font-weight:500;white-space:nowrap}
+.pt tr{transition:background .2s}
+.pt tbody tr:hover{background:rgba(17,21,26,.035)}
+.prices__aside{background:var(--dark);color:var(--on-dark);border-radius:20px;padding:34px;position:relative;overflow:hidden}
+.prices__aside::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(224,86,31,.45),rgba(224,86,31,0) 70%)}
+.prices__aside h3{font-size:26px;margin-bottom:10px}
+.prices__aside p{color:var(--on-dark-muted);margin:0 0 22px}
+.prices__aside .btn{width:100%}
+@media (max-width:900px){.prices{grid-template-columns:1fr;gap:30px}}
 
 /* booking */
-#booking{
-  margin-top:clamp(64px,9vw,120px);
-  background:var(--paper-2);
-  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  padding:clamp(48px,6.5vw,84px) 0;
-}
-.booking-grid{ display:grid; gap:40px; }
-.booking-info .sec-idx{ display:block; margin-bottom:10px; }
-.booking-info .sec-title{ font-size:clamp(2.2rem,4.6vw,3.3rem); }
-.booking-sub{ color:var(--ink-2); font-size:1rem; line-height:1.6; margin-top:18px; max-width:40ch; }
-.booking-phone{ margin-top:30px; border-top:1px solid var(--line); padding-top:16px; }
-.contact-k{
-  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
-}
-.phone-link{
-  display:inline-block; margin-top:8px;
-  font-family:var(--mono); font-weight:600; font-size:1.35rem; letter-spacing:-.01em;
-  text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:3px;
-  white-space:nowrap;
-}
-.phone-link:hover{ border-color:var(--ink); color:var(--acc-2); }
-@media (min-width:980px){
-  .booking-grid{ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:72px; align-items:start; }
-}
-
-/* form */
-.form-grid{ display:grid; grid-template-columns:1fr; gap:18px 16px; }
-.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.field label{ font-size:.8rem; font-weight:600; letter-spacing:.02em; color:var(--ink-2); }
-.opt{ font-weight:400; font-size:.74rem; color:var(--muted); }
-.field input, .field select, .field textarea{
-  width:100%; font-size:1rem; line-height:1.3; color:var(--ink);
-  background:var(--field); border:1px solid var(--line); border-radius:2px;
-  padding:13px 14px; min-height:50px;
-  transition:border-color .12s ease, box-shadow .12s ease;
-}
-.field textarea{ min-height:96px; resize:vertical; }
-.field select{
-  appearance:none; -webkit-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316130E' stroke-width='1.6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
-}
-.field select:disabled{ opacity:.55; }
-.field input::placeholder, .field textarea::placeholder{ color:#9A9385; }
-.field input:focus, .field select:focus, .field textarea:focus{
-  border-color:var(--ink); box-shadow:0 0 0 2px rgba(222,85,28,.28); outline:none;
-}
-.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible{
-  outline:2px solid var(--acc); outline-offset:1px;
-}
-.field [aria-invalid="true"]{ border-color:var(--danger); background:#FBF2EE; }
-.field [aria-invalid="true"]:focus{ box-shadow:0 0 0 2px rgba(158,42,30,.2); }
-.hint{ font-size:.75rem; color:var(--muted); line-height:1.35; }
-.err{ font-size:.8rem; font-weight:500; color:var(--danger); line-height:1.35; }
-.form-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:26px; }
-.form-note{ flex:1 1 240px; font-size:.78rem; line-height:1.45; color:var(--muted); }
-.btn-submit{ width:100%; }
-@media (min-width:620px){
-  .form-grid{ grid-template-columns:1fr 1fr; }
-  .col-2{ grid-column:1/-1; }
-  .btn-submit{ width:auto; min-width:230px; }
-}
-noscript p{ margin-top:14px; font-size:.85rem; color:var(--muted); }
-
-/* done */
-.done{ border:1px solid var(--ink); background:var(--field); padding:clamp(22px,3vw,38px); }
-.done:focus{ outline:none; }
-.done-k{ font-family:var(--mono); font-size:.7rem; font-weight:600; letter-spacing:.12em; color:var(--acc-2); }
-.done-t{
-  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
-  font-size:clamp(2rem,3.4vw,2.6rem); line-height:1; margin-top:10px;
-}
-.done-t:focus{ outline:none; }
-.done-when{ font-family:var(--mono); font-size:1.05rem; font-weight:600; margin-top:14px; }
-.done-list{ margin-top:22px; border-top:1px solid var(--line); }
-.done-list div{
-  display:flex; justify-content:space-between; align-items:baseline; gap:18px;
-  padding:10px 0; border-bottom:1px solid var(--line); font-size:.92rem;
-}
-.done-list dt{ color:var(--muted); flex:none; }
-.done-list dd{ text-align:right; font-weight:600; }
-.done-note{ margin:16px 0 22px; color:var(--muted); font-size:.86rem; line-height:1.5; max-width:52ch; }
+.booking{background:var(--dark);color:var(--on-dark);padding:96px 0}
+.booking .section-lead{color:var(--on-dark-muted)}
+.booking__grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.slots{background:var(--dark-2);border:1px solid rgba(242,245,248,.1);border-radius:20px;padding:26px}
+.slots h3{font-size:20px;font-weight:700;margin-bottom:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:86px;text-align:center;background:transparent;border:1px solid rgba(242,245,248,.18);color:var(--on-dark);border-radius:12px;padding:11px 8px;cursor:pointer;font-family:var(--sans);transition:border-color .2s,background .2s,color .2s,transform .2s}
+.day:hover{border-color:var(--acc)}
+.day b{display:block;font-size:17px;font-weight:700}
+.day span{display:block;font-size:12px;color:var(--on-dark-muted);margin-top:2px}
+.day.on{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+.day.on span{color:rgba(255,255,255,.78)}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.time{border:1px solid rgba(242,245,248,.18);background:transparent;color:var(--on-dark);border-radius:10px;padding:13px 4px;font-family:var(--sans);font-size:16px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s}
+.time:hover:not(:disabled){border-color:var(--acc);transform:translateY(-2px)}
+.time.on{background:#fff;color:var(--ink);border-color:#fff}
+.time:disabled{color:#565E66;border-color:rgba(242,245,248,.07);cursor:not-allowed;text-decoration:line-through}
+.slots__hint{font-size:14px;color:var(--on-dark-muted);margin:18px 0 0}
+@media (max-width:520px){.times{grid-template-columns:repeat(3,minmax(0,1fr))}}
+form.book{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.f2{grid-template-columns:1fr}}
+label span{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;min-width:0;padding:14px 15px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-family:var(--sans);font-size:17px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(224,86,31,.16)}
+input[readonly]{background:#F1EFE9}
+textarea{resize:vertical}
+.err{display:none;color:#B33B22;font-size:15px;margin:0}
+.ok{display:none;background:var(--card);color:var(--ink);border-radius:20px;padding:36px}
+.ok b{display:block;font-size:26px;font-weight:800;margin-bottom:10px;line-height:1.15}
+.ok p{color:var(--muted);margin:0 0 6px}
+@media (max-width:900px){.booking__grid{grid-template-columns:1fr}}
 
 /* contacts */
-.contacts-grid{ display:grid; grid-template-columns:1fr; }
-.contact{ border-top:1px solid var(--ink); padding:15px 0 22px; }
-.contact-v{ margin-top:9px; font-size:1.02rem; line-height:1.55; font-weight:500; }
-.contact-v a{ text-decoration:none; border-bottom:1px solid var(--line); }
-.contact-v a:hover{ border-color:var(--ink); color:var(--acc-2); }
-.contact-v .mono{ font-size:.95rem; font-weight:500; }
-@media (min-width:760px){
-  .contacts-grid{ grid-template-columns:repeat(3,1fr); column-gap:40px; }
-}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.contact{border-top:2px solid var(--ink);padding-top:16px}
+.contact b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:8px}
+.contact span{font-size:19px;font-weight:700}
+@media (max-width:780px){.contacts{grid-template-columns:1fr}}
 
-/* footer */
-.foot{
-  margin-top:clamp(56px,8vw,96px);
-  background:var(--ink); color:var(--muted-d);
-  padding:34px 0 26px;
-}
-.foot-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; }
-.foot .logo{ background:var(--paper); color:var(--ink); }
-.foot-nav{ display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.86rem; }
-.foot-nav a{ text-decoration:none; }
-.foot-nav a:hover{ color:var(--paper); }
-.foot-legal{
-  display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px;
-  margin-top:24px; padding-top:16px; border-top:1px solid var(--line-d);
-  font-size:.76rem; line-height:1.5;
+footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,18,22,.95);backdrop-filter:blur(10px)}
+.mbar a{flex:1;text-align:center;padding:14px 10px;border-radius:9px;font-weight:700;font-size:16px;color:#fff;box-shadow:inset 0 0 0 1px rgba(242,245,248,.3)}
+.mbar a:last-child{background:var(--acc);box-shadow:none}
+@media (max-width:760px){.mbar{display:flex}.booking{padding-bottom:120px}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hero__bg{animation:none;transform:none}
+  .hero__kicker,.hero h1,.hero__sub,.hero__actions,.hero__stats{opacity:1;animation:none}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">До вмісту</a>
-
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <a class="logo" href="#top" aria-label="ДЕМО — на початок сторінки">ДЕМО</a>
-    <div class="hdr-right">
-      <nav class="nav" aria-label="Основна навігація">
-        <a href="#services">Послуги</a>
-        <a href="#how">Як працюємо</a>
-        <a href="#prices">Ціни</a>
-        <a href="#faq">Питання</a>
-        <a href="#contacts">Контакти</a>
-      </nav>
-      <a class="hdr-tel mono" href="tel:+380440000000">+380 44 000 00 00</a>
-      <a class="btn btn-primary btn-sm" href="#booking">Записатися</a>
-    </div>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="#top">ДЕМО</a>
+    <nav class="nav"><a href="#services">Послуги</a><a href="#prices">Ціни</a><a href="#booking">Запис</a></nav>
+    <a class="btn btn--acc hdr__cta" href="#booking">Записатися</a>
   </div>
-  <nav class="wrap hdr-sub" aria-label="Швидкі посилання">
-    <a href="#services">Послуги</a>
-    <a href="#prices">Ціни</a>
-    <a href="#faq">Питання</a>
-    <a href="#booking">Запис</a>
-    <a href="#contacts">Контакти</a>
-  </nav>
 </header>
 
-<main id="main">
+<section class="hero" id="top">
+  <div class="hero__bg"></div>
+  <div class="wrap hero__in">
+    <p class="hero__kicker"><i></i>Автосервіс у Вінниці · Пн–Сб 9:00–20:00</p>
+    <h1>Ремонт без <em>сюрпризів</em> у рахунку</h1>
+    <p class="hero__sub">Діагностика, ТО, ходова, гальма. Кошторис пишемо до початку робіт.</p>
+    <div class="hero__actions">
+      <a class="btn btn--acc" href="#booking">Записатися <span class="ar">→</span></a>
+      <a class="btn btn--ghost" href="#services">Послуги</a>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><b><span data-count="60">0</span><small>хв</small></b><span>середнє ТО</span></div>
+      <div class="stat"><b><span data-count="6">0</span><small>міс</small></b><span>гарантія на роботи</span></div>
+      <div class="stat"><b>0<small>₴</small></b><span>діагностика при ремонті</span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <div class="hero-meta">
-        <span>АВТОСЕРВІС · КИЇВ</span>
-        <span>ПН–СБ · 09:00–19:00</span>
-      </div>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="kicker">Послуги</p>
+      <h2>Що робимо</h2>
+      <p class="section-lead">Шість напрямків. Ціну за роботу кажемо одразу, запчастини — окремо в кошторисі.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv"><h3>Технічне обслуговування</h3><p>Масло, фільтри, рідини. За регламентом.</p><div class="card__row"><span class="card__price">від 1 800 ₴</span><button class="card__pick" data-service="Технічне обслуговування">Обрати <span class="ar">→</span></button></div></article>
+      <article class="card rv" style="--d:70ms"><h3>Комп'ютерна діагностика</h3><p>0 ₴, якщо ремонт робите в нас.</p><div class="card__row"><span class="card__price">600 ₴</span><button class="card__pick" data-service="Комп'ютерна діагностика">Обрати <span class="ar">→</span></button></div></article>
+      <article class="card rv" style="--d:140ms"><h3>Гальмівна система</h3><p>Колодки, диски, рідина.</p><div class="card__row"><span class="card__price">від 1 200 ₴</span><button class="card__pick" data-service="Гальмівна система">Обрати <span class="ar">→</span></button></div></article>
+      <article class="card rv"><h3>Ходова частина</h3><p>Амортизатори, важелі, стійки.</p><div class="card__row"><span class="card__price">від 900 ₴</span><button class="card__pick" data-service="Ходова частина">Обрати <span class="ar">→</span></button></div></article>
+      <article class="card rv" style="--d:70ms"><h3>Шиномонтаж</h3><p>R13–R21, балансування.</p><div class="card__row"><span class="card__price">від 400 ₴</span><button class="card__pick" data-service="Шиномонтаж">Обрати <span class="ar">→</span></button></div></article>
+      <article class="card rv" style="--d:140ms"><h3>Кондиціонер</h3><p>Пошук витоку, вакуум, заправка.</p><div class="card__row"><span class="card__price">від 1 500 ₴</span><button class="card__pick" data-service="Кондиціонер">Обрати <span class="ar">→</span></button></div></article>
+    </div>
+  </div>
+</section>
 
-      <h1 class="hero-h">
-        <span>Лагодження</span>
-        <span>без сюрпризів</span>
-        <span class="acc">у рахунку</span>
-      </h1>
-
-      <div class="hero-row">
-        <div class="hero-lead">
-          <p class="hero-sub">Діагностика, технічне обслуговування, ходова й гальма. Складаємо кошторис до початку робіт і не беремося за те, чого ви не погоджували.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#booking">Записатися</a>
-            <a class="btn btn-ghost" href="#prices">Подивитися ціни <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <aside class="hero-side" aria-label="Графік і адреса">
-          <p class="hero-side-t">ПРИЙМАЄМО</p>
-          <p>Пн–Сб 09:00–19:00<br>Нд — вихідний</p>
-          <p>вул. Прикладна, 1<br>Київ</p>
-        </aside>
-      </div>
-
-      <div class="facts">
-        <div class="fact">
-          <p class="fact-t">Ціна — до робіт</p>
-          <p class="fact-d">Кошторис складаємо після огляду. Сума не змінюється без вашого «так».</p>
-        </div>
-        <div class="fact">
-          <p class="fact-t">Запис на конкретний час</p>
-          <p class="fact-d">Ви приїжджаєте до своєї години, а не чекаєте, коли звільниться пост.</p>
-        </div>
-        <div class="fact">
-          <p class="fact-t">Пояснюємо, що і чому</p>
-          <p class="fact-d">Кожна заміна — з причиною простими словами, а не «так треба».</p>
-        </div>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="gal">
+      <figure class="shot gal__big rv" style="margin:0">
+        <img src="../img/sto/mech.webp" alt="Механік працює під капотом" loading="lazy">
+        <figcaption>Працюємо без поспіху <span>Кожен вузол — під контролем</span></figcaption>
+      </figure>
+      <div class="gal__col">
+        <figure class="shot rv" style="margin:0;--d:80ms">
+          <img src="../img/sto/brake.webp" alt="Заміна гальмівного диска" loading="lazy">
+          <figcaption>Гальма <span>Замір товщини</span></figcaption>
+        </figure>
+        <figure class="shot rv" style="margin:0;--d:160ms">
+          <img src="../img/sto/engine.webp" alt="Диагностика двигуна" loading="lazy">
+          <figcaption>Двигун <span>Сканер і руки</span></figcaption>
+        </figure>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SERVICES -->
-  <section class="sec" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-idx mono">01</span>
-        <h2 class="sec-title" id="services-title">Що робимо</h2>
-        <p class="sec-note">Ціни — за роботу, без вартості запчастин. Точну суму називаємо після огляду.</p>
-      </div>
-
-      <div class="services-grid">
-        <article class="srv">
-          <span class="srv-n mono">01</span>
-          <h3 class="srv-t">Технічне обслуговування</h3>
-          <p class="srv-d">Заміна оливи, фільтрів, перевірка рідин і ременів.</p>
-          <p class="srv-p"><span class="from">від</span> 900 ₴</p>
-        </article>
-        <article class="srv">
-          <span class="srv-n mono">02</span>
-          <h3 class="srv-t">Комп'ютерна діагностика</h3>
-          <p class="srv-d">Зчитуємо помилки, перевіряємо датчики й живі дані.</p>
-          <p class="srv-p"><span class="from">від</span> 500 ₴</p>
-        </article>
-        <article class="srv">
-          <span class="srv-n mono">03</span>
-          <h3 class="srv-t">Гальмівна система</h3>
-          <p class="srv-d">Колодки, диски, супорти, гальмівна рідина.</p>
-          <p class="srv-p"><span class="from">від</span> 700 ₴</p>
-        </article>
-        <article class="srv">
-          <span class="srv-n mono">04</span>
-          <h3 class="srv-t">Ходова частина</h3>
-          <p class="srv-d">Амортизатори, важелі, сайлентблоки, кульові, розвал-сходження.</p>
-          <p class="srv-p"><span class="from">від</span> 650 ₴</p>
-        </article>
-        <article class="srv">
-          <span class="srv-n mono">05</span>
-          <h3 class="srv-t">Шиномонтаж</h3>
-          <p class="srv-d">Сезонне перевзуття, балансування, ремонт проколів.</p>
-          <p class="srv-p"><span class="from">від</span> 300 ₴</p>
-        </article>
-        <article class="srv">
-          <span class="srv-n mono">06</span>
-          <h3 class="srv-t">Кондиціонер</h3>
-          <p class="srv-d">Перевірка на витік, заправка, діагностика компресора.</p>
-          <p class="srv-p"><span class="from">від</span> 900 ₴</p>
-        </article>
-      </div>
+<section class="section" id="prices">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="kicker">Ціни</p>
+      <h2>Скільки коштує</h2>
+      <p class="section-lead">За роботу. Запчастини й рідини — окремою позицією в кошторисі.</p>
     </div>
-  </section>
-
-  <!-- HOW -->
-  <section class="sec" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-idx mono">02</span>
-        <h2 class="sec-title" id="how-title">Як працюємо</h2>
-        <p class="sec-note">Від заявки до видачі — зрозумілі кроки, без «залиште, ми подивимось».</p>
-      </div>
-
-      <ol class="steps" style="list-style:none;margin:0;padding:0;">
-        <li class="step">
-          <span class="step-n mono" aria-hidden="true">01</span>
-          <h3 class="step-t">Заявка</h3>
-          <p class="step-d">Залишаєте форму або дзвоните. Підтверджуємо дату й час.</p>
-        </li>
-        <li class="step">
-          <span class="step-n mono" aria-hidden="true">02</span>
-          <h3 class="step-t">Діагностика</h3>
-          <p class="step-d">Оглядаємо авто, зчитуємо помилки й складаємо кошторис.</p>
-        </li>
-        <li class="step">
-          <span class="step-n mono" aria-hidden="true">03</span>
-          <h3 class="step-t">Погодження</h3>
-          <p class="step-d">Ви бачите ціну й перелік робіт. Без вашого «так» не починаємо.</p>
-        </li>
-        <li class="step">
-          <span class="step-n mono" aria-hidden="true">04</span>
-          <h3 class="step-t">Ремонт і видача</h3>
-          <p class="step-d">Виконуємо роботи, показуємо зняті деталі, віддаємо авто.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="why sec" id="why" aria-labelledby="why-title" style="padding-top:0;">
-    <div class="wrap" style="padding-top:clamp(48px,6.5vw,84px);">
-      <div class="sec-head">
-        <span class="sec-idx mono">03</span>
-        <h2 class="sec-title" id="why-title">Чому ми</h2>
-        <p class="sec-note">Чотири речі, які для нас не опція, а нормальна робота.</p>
-      </div>
-
-      <div class="why-grid">
-        <div class="why-item">
-          <span class="why-n mono">01</span>
-          <h3 class="why-t">Кошторис до робіт</h3>
-          <p class="why-d">Ціна, яку назвали, не змінюється без вашого погодження. Нові знахідки — окремий дзвінок і окреме «так».</p>
-        </div>
-        <div class="why-item">
-          <span class="why-n mono">02</span>
-          <h3 class="why-t">Показуємо, що зняли</h3>
-          <p class="why-d">Старі деталі не зникають у смітнику — можна подивитися, що саме було не так.</p>
-        </div>
-        <div class="why-item">
-          <span class="why-n mono">03</span>
-          <h3 class="why-t">Один майстер на авто</h3>
-          <p class="why-d">Від діагностики до видачі — одна відповідальна людина, яку можна спитати про все.</p>
-        </div>
-        <div class="why-item">
-          <span class="why-n mono">04</span>
-          <h3 class="why-t">Запис на час</h3>
-          <p class="why-d">Приїжджаєте до своєї години. Якщо щось змінюється з нашого боку — телефонуємо першими.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICES -->
-  <section class="sec" id="prices" aria-labelledby="prices-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-idx mono">04</span>
-        <h2 class="sec-title" id="prices-title">Ціни на роботи</h2>
-        <p class="sec-note">Прайс за роботу. Запчастини й матеріали — окремо, за погодженням.</p>
-      </div>
-
-      <div class="prices-layout">
-        <table class="price-table">
-          <caption class="sr-only">Орієнтовні ціни на роботи, у гривнях</caption>
-          <thead>
-            <tr>
-              <th scope="col">Робота</th>
-              <th scope="col">Ціна, ₴</th>
-            </tr>
-          </thead>
+    <div class="prices">
+      <div class="rv">
+        <table class="pt">
+          <thead><tr><th>Робота</th><th>Ціна</th></tr></thead>
           <tbody>
-            <tr><td>Заміна оливи та оливного фільтра</td><td class="pr">450 ₴</td></tr>
-            <tr><td>Заміна повітряного або салонного фільтра</td><td class="pr">250 ₴</td></tr>
-            <tr><td>Комп'ютерна діагностика</td><td class="pr">500 ₴</td></tr>
-            <tr><td>Заміна передніх гальмівних колодок</td><td class="pr">700 ₴</td></tr>
-            <tr><td>Заміна амортизатора (одна сторона)</td><td class="pr">900 ₴</td></tr>
-            <tr><td>Розвал-сходження</td><td class="pr">650 ₴</td></tr>
-            <tr><td>Заправка кондиціонера</td><td class="pr">950 ₴</td></tr>
+            <tr><td>Заміна масла та фільтра</td><td>від 800 ₴</td></tr>
+            <tr><td>Комп'ютерна діагностика</td><td>600 ₴</td></tr>
+            <tr><td>Гальмівні колодки (вісь)</td><td>від 700 ₴</td></tr>
+            <tr><td>Амортизатор</td><td>від 900 ₴</td></tr>
+            <tr><td>Шиномонтаж R16</td><td>450 ₴</td></tr>
+            <tr><td>Заправка кондиціонера</td><td>1 500 ₴</td></tr>
           </tbody>
         </table>
-
-        <aside class="price-aside" aria-label="Про ціни">
-          <p class="price-aside-k">Як формується сума</p>
-          <p class="price-aside-t">Точна ціна — після огляду</p>
-          <p class="price-aside-d">Кошторис погоджуємо до початку робіт. Якщо під час ремонту знаходимо щось нове — зупиняємось і телефонуємо вам.</p>
-          <a class="btn btn-primary" href="#booking">Записатися</a>
-        </aside>
       </div>
+      <aside class="prices__aside rv" style="--d:100ms">
+        <h3>Не знаєте, що потрібно?</h3>
+        <p>Опишіть симптоми або приїжджайте на діагностику — огляд безкоштовний при ремонті в нас.</p>
+        <a class="btn btn--acc" href="#booking">Записатися <span class="ar">→</span></a>
+      </aside>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FAQ -->
-  <section class="sec" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-idx mono">05</span>
-        <h2 class="sec-title" id="faq-title">Часті питання</h2>
-      </div>
-
-      <div class="faq">
-        <details>
-          <summary>Чи можна приїхати без запису?</summary>
-          <p class="faq-a">Так, якщо є вільний час. Але із записом авто беремо в роботу в призначену годину, а не «коли звільнимось».</p>
-        </details>
-        <details>
-          <summary>Скільки коштує діагностика?</summary>
-          <p class="faq-a">Комп'ютерна діагностика — 500 ₴. Після неї ви отримуєте кошторис і вирішуєте, чи робити ремонт.</p>
-        </details>
-        <details>
-          <summary>Чи можна зі своїми запчастинами?</summary>
-          <p class="faq-a">Так. У такому разі гарантія діє на виконану роботу, а не на деталь.</p>
-        </details>
-        <details>
-          <summary>Як швидко виконуєте роботи?</summary>
-          <p class="faq-a">Залежить від обсягу. Точний строк називаємо після огляду й фіксуємо в наряді-замовленні.</p>
-        </details>
-        <details>
-          <summary>Чи є гарантія на роботи?</summary>
-          <p class="faq-a">Так, на виконані роботи діє гарантія. Умови фіксуємо в наряді-замовленні під час видачі авто.</p>
-        </details>
-      </div>
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="kicker">Запис</p>
+      <h2>Записатися на сервіс</h2>
+      <p class="section-lead">Оберіть день і час — заповнимо форму. Підтвердимо дзвінком протягом 15 хвилин.</p>
     </div>
-  </section>
-
-  <!-- BOOKING -->
-  <section id="booking" aria-labelledby="booking-title">
-    <div class="wrap booking-grid">
-      <div class="booking-info">
-        <span class="sec-idx mono">06 / запис</span>
-        <h2 class="sec-title" id="booking-title">Запишіться <br>на час</h2>
-        <p class="booking-sub">Оберіть послугу, день і час. Адміністратор передзвонить, щоб підтвердити запис — дата й час закріпляться за вами.</p>
-        <div class="booking-phone">
-          <p class="contact-k">Або телефоном</p>
-          <a class="phone-link" href="tel:+380440000000">+380 44 000 00 00</a>
-        </div>
+    <div class="booking__grid">
+      <div class="slots rv">
+        <h3>Коли вам зручно?</h3>
+        <div class="days" id="days"></div>
+        <div class="times" id="times"></div>
+        <p class="slots__hint" id="slotHint">Оберіть день, потім час.</p>
       </div>
-
-      <div>
-        <form id="booking-form" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="f-name">Ім'я</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Олександр" required aria-describedby="err-name">
-              <p class="err" id="err-name" role="alert" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="f-phone">Телефон</label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (67) 123-45-67" required aria-describedby="hint-phone err-phone">
-              <p class="hint" id="hint-phone">Формат: +380 (XX) XXX-XX-XX</p>
-              <p class="err" id="err-phone" role="alert" hidden></p>
-            </div>
-
-            <div class="field col-2">
-              <label for="f-car">Авто</label>
-              <input id="f-car" name="car" type="text" autocomplete="off" placeholder="Наприклад, Volkswagen Golf 2016" required aria-describedby="err-car">
-              <p class="err" id="err-car" role="alert" hidden></p>
-            </div>
-
-            <div class="field col-2">
-              <label for="f-service">Послуга</label>
-              <select id="f-service" name="service" required aria-describedby="err-service">
-                <option value="">Оберіть послугу</option>
-                <option>Технічне обслуговування (ТО)</option>
+      <div class="rv" style="--d:90ms">
+        <form class="book" id="bookForm" novalidate>
+          <div class="f2">
+            <label><span>Ім'я *</span><input name="name" autocomplete="name" placeholder="Як до вас звертатися" required maxlength="60"></label>
+            <label><span>Телефон *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required></label>
+          </div>
+          <div class="f2">
+            <label><span>Авто</span><input name="car" placeholder="Напр. Skoda Octavia 2019"></label>
+            <label><span>Послуга</span>
+              <select name="service">
+                <option value="">Ще не визначився</option>
+                <option>Технічне обслуговування</option>
                 <option>Комп'ютерна діагностика</option>
                 <option>Гальмівна система</option>
                 <option>Ходова частина</option>
                 <option>Шиномонтаж</option>
                 <option>Кондиціонер</option>
-                <option>Інше / не знаю</option>
               </select>
-              <p class="err" id="err-service" role="alert" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="f-date">Дата</label>
-              <input id="f-date" name="date" type="date" required aria-describedby="hint-date err-date">
-              <p class="hint" id="hint-date">Пн–Сб, 09:00–19:00. Нд — вихідний.</p>
-              <p class="err" id="err-date" role="alert" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="f-time">Час</label>
-              <select id="f-time" name="time" required aria-describedby="err-time">
-                <option value="">Оберіть час</option>
-              </select>
-              <p class="err" id="err-time" role="alert" hidden></p>
-            </div>
-
-            <div class="field col-2">
-              <label for="f-comment">Коментар <span class="opt">не обов'язково</span></label>
-              <textarea id="f-comment" name="comment" rows="3" maxlength="400" placeholder="Що турбує, коли зручно приїхати..."></textarea>
-            </div>
+            </label>
           </div>
-
-          <div class="form-foot">
-            <button class="btn btn-primary btn-submit" type="submit">Записатися</button>
-            <p class="form-note">Натискаючи «Записатися», ви погоджуєтеся, що з вами зв'яжуться щодо запису. Це демо: дані нікуди не надсилаються.</p>
+          <div class="f2">
+            <label><span>День</span><input name="date" id="fDate" readonly placeholder="Оберіть у слотax"></label>
+            <label><span>Час</span><input name="time" id="fTime" readonly placeholder="Оберіть у слотax"></label>
           </div>
-          <noscript><p>Для запису потрібен JavaScript — або телефонуйте за номером у розділі «Контакти».</p></noscript>
+          <label><span>Коментар</span><textarea name="comment" rows="2" placeholder="Що турбує: стукіт, скрип, помилка на панелі…"></textarea></label>
+          <p class="err" id="formErr"></p>
+          <button class="btn btn--acc" type="submit">Записатися <span class="ar">→</span></button>
         </form>
-
-        <div class="done" id="done" role="status" tabindex="-1" hidden>
-          <p class="done-k mono">ЗАПИС ПРИЙНЯТО</p>
-          <h3 class="done-t" id="done-title" tabindex="-1">Чекаємо на вас</h3>
-          <p class="done-when" id="done-when"></p>
-          <dl class="done-list">
-            <div><dt>Послуга</dt><dd id="done-service"></dd></div>
-            <div><dt>Авто</dt><dd id="done-car"></dd></div>
-            <div><dt>Ім'я</dt><dd id="done-name"></dd></div>
-            <div><dt>Телефон</dt><dd id="done-phone"></dd></div>
-          </dl>
-          <p class="done-note">Адміністратор зателефонує на вказаний номер, щоб підтвердити запис. Це демо: заявка нікуди не надіслана.</p>
-          <button class="btn btn-ghost" type="button" id="again">Записати ще раз</button>
+        <div class="ok" id="formOk">
+          <b>Дякуємо, <span id="okName">друже</span>!</b>
+          <p id="okText">Запис прийнято.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- CONTACTS -->
-  <section class="sec" id="contacts" aria-labelledby="contacts-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-idx mono">07</span>
-        <h2 class="sec-title" id="contacts-title">Контакти</h2>
-      </div>
-
-      <div class="contacts-grid">
-        <div class="contact">
-          <p class="contact-k">Адреса</p>
-          <p class="contact-v">вул. Прикладна, 1<br>Київ</p>
-        </div>
-        <div class="contact">
-          <p class="contact-k">Графік</p>
-          <p class="contact-v"><span class="mono">Пн–Сб: 09:00–19:00</span><br><span class="mono">Нд: вихідний</span></p>
-        </div>
-        <div class="contact">
-          <p class="contact-k">Телефон</p>
-          <p class="contact-v"><a class="mono" href="tel:+380440000000">+380 (44) 000 00 00</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="logo" href="#top" aria-label="ДЕМО — на початок сторінки">ДЕМО</a>
-      <nav class="foot-nav" aria-label="Навігація в підвалі">
-        <a href="#services">Послуги</a>
-        <a href="#how">Як працюємо</a>
-        <a href="#prices">Ціни</a>
-        <a href="#faq">Питання</a>
-        <a href="#booking">Запис</a>
-        <a href="#contacts">Контакти</a>
-      </nav>
-    </div>
-    <div class="foot-legal">
-      <span>© <span id="year">2026</span> ДЕМО. Демо-сторінка: назва, контакти й ціни — плейсхолдери.</span>
-      <span>Лендінг автосервісу · приклад</span>
     </div>
   </div>
-</footer>
+</section>
+
+<section class="section" id="contacts">
+  <div class="wrap">
+    <div class="section-head rv"><p class="kicker">Контакти</p><h2>Де ми</h2></div>
+    <div class="contacts">
+      <div class="contact rv"><b>Адреса</b><span>вул. _______, Вінниця</span></div>
+      <div class="contact rv" style="--d:70ms"><b>Графік</b><span>Пн–Сб 9:00–20:00, Нд — за записом</span></div>
+      <div class="contact rv" style="--d:140ms"><b>Телефон</b><span>+380 __ ___ __ __</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap foot"><span>ДЕМО · автосервіс</span><span>Форма — демо, заявки нікуди не йдуть</span></div></footer>
+
+<div class="mbar"><a href="tel:+380000000000">Подзвонити</a><a href="#booking">Записатися</a></div>
 
 <script>
-(function () {
-  'use strict';
+(function(){
+  var h=document.getElementById('hdr');
+  function u(){ h.classList.toggle('is-stuck', window.scrollY>60); }
+  u(); addEventListener('scroll',u,{passive:true});
+})();
 
-  var $ = function (s) { return document.querySelector(s); };
-  var form = $('#booking-form');
-  var done = $('#done');
-  var dateIn = $('#f-date');
-  var timeSel = $('#f-time');
-  var phoneIn = $('#f-phone');
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
 
-  var SLOTS = ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00'];
+(function(){
+  var nums=document.querySelectorAll('[data-count]');
+  if(!('IntersectionObserver' in window)){ nums.forEach(function(n){n.textContent=n.dataset.count;}); return; }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var n=e.target, to=+n.dataset.count, t0=performance.now(), dur=1100;
+    function tick(t){var k=Math.min(1,(t-t0)/dur); n.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick);}
+    requestAnimationFrame(tick); io.unobserve(n);
+  });},{threshold:.6});
+  nums.forEach(function(n){io.observe(n);});
+})();
 
-  function pad2(n) { return String(n).padStart(2, '0'); }
-  function iso(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  function today() { return iso(new Date()); }
-
-  var yearEl = $('#year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- errors ---------- */
-  var ERR = {
-    name: '#err-name', phone: '#err-phone', car: '#err-car',
-    service: '#err-service', date: '#err-date', time: '#err-time'
-  };
-  var CTRL = {
-    name: '#f-name', phone: '#f-phone', car: '#f-car',
-    service: '#f-service', date: '#f-date', time: '#f-time'
-  };
-
-  function setError(key, msg) {
-    var err = $(ERR[key]);
-    var el = $(CTRL[key]);
-    if (!err || !el) return;
-    if (msg) {
-      err.textContent = msg;
-      err.hidden = false;
-      el.setAttribute('aria-invalid', 'true');
-    } else {
-      err.textContent = '';
-      err.hidden = true;
-      el.removeAttribute('aria-invalid');
-    }
+(function(){
+  var daysBox=document.getElementById('days'), timesBox=document.getElementById('times');
+  var fDate=document.getElementById('fDate'), fTime=document.getElementById('fTime'), hint=document.getElementById('slotHint');
+  if(!daysBox) return;
+  var WD=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'], MN=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  var today=new Date(); today.setHours(0,0,0,0);
+  var days=[]; for(var i=1;i<=7;i++){ var d=new Date(today); d.setDate(d.getDate()+i); days.push(d); }
+  var slots=['09:00','10:30','12:00','13:30','15:00','16:30','18:00'];
+  function busy(di,ti){ return ((di*3+ti*5)%7)===0 || ((di+ti)%11)===0; }
+  var selDay=0, selTime='';
+  function renderDays(){
+    daysBox.innerHTML='';
+    days.forEach(function(d,idx){
+      var b=document.createElement('button'); b.type='button'; b.className='day'+(idx===selDay?' on':'');
+      b.innerHTML='<b>'+d.getDate()+'</b><span>'+WD[d.getDay()]+' · '+MN[d.getMonth()]+'</span>';
+      b.addEventListener('click',function(){ selDay=idx; selTime=''; fTime.value=''; fDate.value=d.getDate()+' '+MN[d.getMonth()]+', '+WD[d.getDay()]; renderDays(); renderTimes(); hint.textContent='Оберіть час.'; });
+      daysBox.appendChild(b);
+    });
   }
-
-  function clearErrors() {
-    Object.keys(ERR).forEach(function (k) { setError(k, ''); });
+  function renderTimes(){
+    timesBox.innerHTML='';
+    slots.forEach(function(t,ti){
+      var b=document.createElement('button'); b.type='button'; b.className='time'+(t===selTime?' on':''); b.textContent=t;
+      if(busy(selDay,ti)) b.disabled=true;
+      b.addEventListener('click',function(){ if(b.disabled) return; selTime=t; fTime.value=t; renderTimes(); hint.textContent='Обрано: '+days[selDay].getDate()+' '+MN[days[selDay].getMonth()]+' о '+t+'. Заповніть ім\'я й телефон.'; });
+      timesBox.appendChild(b);
+    });
   }
+  fDate.value=days[0].getDate()+' '+MN[days[0].getMonth()]+', '+WD[days[0].getDay()];
+  renderDays(); renderTimes();
+})();
 
-  Object.keys(ERR).forEach(function (k) {
-    var el = $(CTRL[k]);
-    if (!el) return;
-    el.addEventListener('input', function () {
-      if (el.getAttribute('aria-invalid') === 'true') setError(k, '');
+(function(){
+  var sel=document.querySelector('#bookForm [name=service]');
+  document.querySelectorAll('.card__pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(sel && b.dataset.service){ sel.value=b.dataset.service; }
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
     });
   });
+})();
 
-  /* ---------- phone mask: +380 (XX) XXX-XX-XX ---------- */
-  function fmtPhone(d) {
-    if (!d.length) return '+380 ';
-    var out = '+380 (' + d.slice(0, 2);
-    if (d.length >= 2) {
-      out += ')';
-      if (d.length > 2) out += ' ' + d.slice(2, 5);
-      if (d.length > 5) out += '-' + d.slice(5, 7);
-      if (d.length > 7) out += '-' + d.slice(7, 9);
-    }
-    return out;
-  }
-
-  function phoneDigits(str) {
-    var d = String(str).replace(/\D/g, '');
-    if (d.indexOf('380') === 0) d = d.slice(3);
-    else if (d.indexOf('80') === 0) d = d.slice(2);
-    d = d.replace(/^0+/, '');
-    return d.slice(0, 9);
-  }
-
-  phoneIn.addEventListener('input', function () {
-    phoneIn.value = fmtPhone(phoneDigits(phoneIn.value));
-    if (phoneIn.getAttribute('aria-invalid') === 'true') setError('phone', '');
-    try { phoneIn.setSelectionRange(phoneIn.value.length, phoneIn.value.length); } catch (e) {}
+(function(){
+  var f=document.getElementById('bookForm'); if(!f) return;
+  var err=document.getElementById('formErr'), ok=document.getElementById('formOk');
+  var ph=f.querySelector('[name=phone]');
+  ph.addEventListener('input',function(){
+    var d=ph.value.replace(/\D/g,'');
+    if(d.indexOf('380')===0) d=d.slice(2);
+    if(d[0]!=='0') d='0'+d;
+    d=d.slice(0,10);
+    ph.value=d.length>1?('+380 ('+d.slice(1,3)+') '+d.slice(3,6)+'-'+d.slice(6,8)+'-'+d.slice(8,10)):'';
   });
-
-  phoneIn.addEventListener('keydown', function (e) {
-    if (e.key !== 'Backspace' || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (phoneIn.selectionStart !== phoneIn.selectionEnd) return;
-    if (phoneIn.selectionStart !== phoneIn.value.length) return;
-    var d = phoneDigits(phoneIn.value);
-    e.preventDefault();
-    if (!d.length) { phoneIn.value = ''; return; }
-    d = d.slice(0, -1);
-    phoneIn.value = fmtPhone(d);
-    try { phoneIn.setSelectionRange(phoneIn.value.length, phoneIn.value.length); } catch (err) {}
-  });
-
-  phoneIn.addEventListener('focus', function () {
-    if (!phoneIn.value.trim()) phoneIn.value = '+380 ';
-  });
-
-  phoneIn.addEventListener('blur', function () {
-    if (phoneIn.value.trim() === '+380') phoneIn.value = '';
-  });
-
-  /* ---------- date + time slots ---------- */
-  function dateProblem(d) {
-    if (!d) return '';
-    if (d < today()) return 'Ця дата вже минула — оберіть іншу';
-    if (new Date(d + 'T12:00:00').getDay() === 0) return 'Неділя — вихідний. Оберіть інший день';
-    return '';
-  }
-
-  function buildTimes() {
-    var prev = timeSel.value;
-    var d = dateIn.value;
-    var note = '';
-
-    if (d) {
-      if (d < today()) note = 'Дата вже минула';
-      else if (new Date(d + 'T12:00:00').getDay() === 0) note = 'Неділя — вихідний';
-    }
-
-    if (note) {
-      var only = document.createElement('option');
-      only.value = '';
-      only.textContent = note;
-      timeSel.innerHTML = '';
-      timeSel.appendChild(only);
-      timeSel.disabled = true;
-      timeSel.value = '';
-      return;
-    }
-
-    var now = new Date();
-    var isToday = d === today();
-    var cutoff = new Date(now.getTime() + 30 * 60000);
-    var avail = 0;
-
-    timeSel.innerHTML = '';
-    var ph = document.createElement('option');
-    ph.value = '';
-    ph.textContent = 'Оберіть час';
-    timeSel.appendChild(ph);
-
-    SLOTS.forEach(function (s) {
-      var parts = s.split(':');
-      var dis = false;
-      if (isToday) {
-        var t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), +parts[0], +parts[1], 0, 0);
-        if (t <= cutoff) dis = true;
-      }
-      var o = document.createElement('option');
-      o.value = s;
-      o.textContent = dis ? s + ' — недоступно' : s;
-      o.disabled = dis;
-      timeSel.appendChild(o);
-      if (!dis) avail++;
-    });
-
-    if (!avail) {
-      var none = document.createElement('option');
-      none.value = '';
-      none.textContent = 'На сьогодні час закінчився — оберіть інший день';
-      timeSel.innerHTML = '';
-      timeSel.appendChild(none);
-      timeSel.disabled = true;
-      timeSel.value = '';
-      return;
-    }
-
-    timeSel.disabled = false;
-    if (prev) {
-      var match = Array.prototype.slice.call(timeSel.options).filter(function (o) {
-        return o.value === prev && !o.disabled;
-      })[0];
-      if (match) timeSel.value = prev;
-    }
-  }
-
-  dateIn.min = today();
-  buildTimes();
-
-  dateIn.addEventListener('change', function () {
-    var problem = dateProblem(dateIn.value);
-    setError('date', problem);
-    if (problem) setError('time', '');
-    buildTimes();
-  });
-
-  /* ---------- submit ---------- */
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var firstBad = null;
-    function bad(key, msg) {
-      setError(key, msg);
-      if (!firstBad) firstBad = $(CTRL[key]);
-    }
-
-    var name = $('#f-name').value.trim();
-    var car = $('#f-car').value.trim();
-    var serviceSel = $('#f-service');
-    var service = serviceSel.value;
-    var d = dateIn.value;
-    var t = timeSel.value;
-
-    if (!name) bad('name', 'Вкажіть ім\'я');
-    else if (name.length < 2) bad('name', 'Ім\'я — щонайменше 2 символи');
-    else setError('name', '');
-
-    if (phoneDigits(phoneIn.value).length !== 9) bad('phone', 'Введіть номер повністю: +380 (XX) XXX-XX-XX');
-    else setError('phone', '');
-
-    if (!car) bad('car', 'Вкажіть марку й модель авто');
-    else if (car.length < 2) bad('car', 'Замало тексту — вкажіть марку й модель');
-    else setError('car', '');
-
-    if (!service) bad('service', 'Оберіть послугу зі списку');
-    else setError('service', '');
-
-    if (!d) bad('date', 'Оберіть дату');
-    else {
-      var problem = dateProblem(d);
-      if (problem) bad('date', problem);
-      else setError('date', '');
-    }
-
-    if (!t || timeSel.disabled) bad('time', 'Оберіть час візиту');
-    else setError('time', '');
-
-    if (firstBad) { firstBad.focus(); return; }
-
-    var when = new Date(d + 'T' + t + ':00');
-    var dateText;
-    try {
-      dateText = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }).format(when);
-    } catch (err) {
-      dateText = d;
-    }
-    dateText = dateText.charAt(0).toUpperCase() + dateText.slice(1);
-
-    $('#done-when').textContent = dateText + ', ' + t;
-    $('#done-service').textContent = serviceSel.options[serviceSel.selectedIndex].textContent;
-    $('#done-car').textContent = car;
-    $('#done-name').textContent = name;
-    $('#done-phone').textContent = phoneIn.value;
-
-    form.hidden = true;
-    done.hidden = false;
-    try { done.scrollIntoView({ block: 'nearest' }); } catch (err) {}
-    $('#done-title').focus();
-  });
-
-  /* ---------- reset ---------- */
-  $('#again').addEventListener('click', function () {
-    form.reset();
-    clearErrors();
-    phoneIn.value = '';
-    dateIn.min = today();
-    timeSel.disabled = false;
-    buildTimes();
-    done.hidden = true;
-    form.hidden = false;
-    $('#f-name').focus();
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.style.display='none';
+    var name=f.name.value.trim(), digits=ph.value.replace(/\D/g,'');
+    if(name.length<2){ err.textContent='Вкажіть ім\'я'; err.style.display='block'; return; }
+    if(digits.length!==12){ err.textContent='Телефон у форматі +380 XX XXX XX XX'; err.style.display='block'; return; }
+    if(!f.time.value){ err.textContent='Оберіть час у блоці «Коли вам зручно?»'; err.style.display='block'; return; }
+    var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Надсилаємо…';
+    setTimeout(function(){
+      document.getElementById('okName').textContent=name;
+      var t='Запис прийнято: '+f.date.value+' о '+f.time.value+'.';
+      if(f.service.value) t+=' Послуга: '+f.service.value+'.';
+      t+=' Наберемо протягом 15 хвилин у робочі години.';
+      document.getElementById('okText').textContent=t;
+      f.style.display='none'; ok.style.display='block';
+    },400);
   });
 })();
 </script>
