@@ -59,7 +59,7 @@ p{margin:0 0 16px}
 /* hero */
 .hero{position:relative;min-height:min(100svh,880px);background:#fff;color:var(--ink);overflow:hidden;display:flex;align-items:center}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 540px at 72% 46%,#F1F1F1 0%,rgba(255,255,255,0) 72%);pointer-events:none}
-.hero__car{position:absolute;left:0;top:0;width:min(46vw,640px);z-index:1;pointer-events:none;will-change:transform;transform-origin:50% 94%;filter:drop-shadow(0 24px 30px rgba(10,10,12,.16))}
+.hero__car{position:absolute;right:5%;bottom:8%;width:min(46vw,640px);z-index:1;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(10,10,12,.16))}
 .hero__car>img{width:100%;display:block}
 .wheel{position:absolute;border-radius:50%;overflow:hidden;pointer-events:none}
 .wheel img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
@@ -67,13 +67,13 @@ p{margin:0 0 16px}
 .hero__fx--front{z-index:2}
 .hero__inner{position:relative;z-index:3;padding:132px 0 84px}
 .hero__copy{position:relative;max-width:600px}
-.hero__kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:0 0 22px;opacity:0;animation:rise .8s .1s var(--ease) forwards}
+.hero__kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:0 0 22px}
 .hero__kicker i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:block}
-.hero h1{max-width:15ch;color:var(--ink);opacity:0;animation:rise .9s .24s var(--ease) forwards}
+.hero h1{max-width:15ch;color:var(--ink)}
 .hero h1 em{font-style:normal;color:#9A9CA1}
-.hero__sub{max-width:44ch;color:var(--muted);font-size:20px;margin:22px 0 0;opacity:0;animation:rise .9s .38s var(--ease) forwards}
-.hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:rise .9s .52s var(--ease) forwards}
-.hero__stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:56px;padding-top:26px;border-top:1px solid var(--line);opacity:0;animation:rise .9s .66s var(--ease) forwards}
+.hero__sub{max-width:44ch;color:var(--muted);font-size:20px;margin:22px 0 0}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero__stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:56px;padding-top:26px;border-top:1px solid var(--line)}
 .stat b{display:flex;align-items:baseline;gap:4px;font-family:var(--num);font-size:38px;font-weight:600;line-height:1;color:var(--ink)}
 .stat b small{font-family:var(--sans);font-size:16px;font-weight:600;color:var(--muted)}
 .stat span{display:block;margin-top:7px;font-size:14px;color:var(--muted)}
@@ -81,7 +81,7 @@ p{margin:0 0 16px}
 @media (max-width:820px){
   .hero{min-height:auto;display:block}
   .hero__inner{padding:118px 0 300px}
-  .hero__car{width:min(94vw,560px)}
+  .hero__car{width:min(94vw,520px);right:50%;transform:translateX(50%);bottom:26px}
   .hero h1{max-width:14ch}
   .hero__sub{font-size:18px}
   .hero__stats{gap:26px;margin-top:36px}
@@ -183,7 +183,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
 .mbar a:last-child{background:#fff;color:var(--ink);box-shadow:none}
 @media (max-width:760px){.mbar{display:flex}.booking{padding-bottom:120px}}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.rv{opacity:1;transform:none}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
@@ -205,11 +205,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
 <section class="hero" id="top">
   <div class="hero__car" id="carWrap" aria-hidden="true">
     <img id="car" src="../img/sto/car-cut.png" alt="">
-    <div class="wheel" style="left:47.18%;top:61.09%;width:9.73%;height:34.24%"><img id="wf" src="../img/sto/wheel-f.png" alt=""></div>
-    <div class="wheel" style="left:88.91%;top:53.5%;width:5.64%;height:29.18%"><img id="wr" src="../img/sto/wheel-r.png" alt=""></div>
   </div>
-  <canvas class="hero__fx" id="fx" aria-hidden="true"></canvas>
-  <canvas class="hero__fx hero__fx--front" id="fx2" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
    <div class="hero__copy">
     <p class="hero__kicker"><i></i>Автосервіс у Вінниці · Пн–Сб 9:00–20:00</p>
@@ -220,8 +216,8 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
       <a class="btn btn--line" href="#services">Послуги</a>
     </div>
     <div class="hero__stats">
-      <div class="stat"><b><span data-count="60">0</span><small>хв</small></b><span>середнє ТО</span></div>
-      <div class="stat"><b><span data-count="6">0</span><small>міс</small></b><span>гарантія на роботи</span></div>
+      <div class="stat"><b><span>60</span><small>хв</small></b><span>середнє ТО</span></div>
+      <div class="stat"><b><span>6</span><small>міс</small></b><span>гарантія на роботи</span></div>
       <div class="stat"><b>0<small>₴</small></b><span>діагностика при ремонті</span></div>
     </div>
    </div>
@@ -376,17 +372,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
   els.forEach(function(e){io.observe(e);});
 })();
 
-(function(){
-  var nums=document.querySelectorAll('[data-count]');
-  if(!('IntersectionObserver' in window)){ nums.forEach(function(n){n.textContent=n.dataset.count;}); return; }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting) return;
-    var n=e.target, to=+n.dataset.count, t0=performance.now(), dur=1100;
-    function tick(t){var k=Math.min(1,(t-t0)/dur); n.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick);}
-    requestAnimationFrame(tick); io.unobserve(n);
-  });},{threshold:.6});
-  nums.forEach(function(n){io.observe(n);});
-})();
+
 
 (function(){
   var daysBox=document.getElementById('days'), timesBox=document.getElementById('times');
@@ -460,392 +446,6 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
 })();
 
 
-/* ---- hero: авто — в'їзд → бернаут → різкий старт → дрифт → вихід ---- */
-(function(){
-  var hero=document.getElementById('top'), car=document.getElementById('carWrap'), cimg=document.getElementById('car');
-  var cv=document.getElementById('fx'), cv2=document.getElementById('fx2');
-  if(!hero||!car||!cv||!cv2) return;
-  var wf=document.getElementById('wf'), wr=document.getElementById('wr');
-  var ctx=cv.getContext('2d'), fg=cv2.getContext('2d');
-  var W=0,H=0,cw=0,ch=0,dpr=1,baseCx=0,baseBot=0,rF=40,rR=30,A_ENTER=0;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
-  function lerp(a,b,t){return a+(b-a)*t;}
-  function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
-  function rng(seed){var s=seed>>>0;return function(){s+=0x6D2B79F5;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
-
-  /* ---------- спрайти ---------- */
-  /* дим: 4 «клубкові» спрайти, м'яка маска по краю */
-  var SMOKE=[];
-  for(var si=0;si<4;si++){
-    var c1=document.createElement('canvas'); c1.width=c1.height=192;
-    var x1=c1.getContext('2d'), rr=rng(7919+si*977);
-    for(var bi=0;bi<13;bi++){
-      var an=rr()*6.283, di=14+rr()*44, Rd=24+rr()*22, bx=96+Math.cos(an)*di, by=96+Math.sin(an)*di;
-      var gr=x1.createRadialGradient(bx,by,Rd*0.12,bx,by,Rd);
-      gr.addColorStop(0,'rgba(52,52,58,0.55)');gr.addColorStop(.6,'rgba(52,52,58,0.42)');gr.addColorStop(.86,'rgba(52,52,58,0.12)');gr.addColorStop(1,'rgba(52,52,58,0)');
-      x1.fillStyle=gr;x1.beginPath();x1.arc(bx,by,Rd,0,6.283);x1.fill();
-    }
-    x1.globalCompositeOperation='destination-in';
-    var mg=x1.createRadialGradient(96,96,54,96,96,96);
-    mg.addColorStop(0,'rgba(0,0,0,1)');mg.addColorStop(.55,'rgba(0,0,0,.96)');mg.addColorStop(1,'rgba(0,0,0,0)');
-    x1.fillStyle=mg;x1.fillRect(0,0,192,192);
-    /* легке розмиття, щоб згладити клубки */
-    var sc=document.createElement('canvas'); sc.width=sc.height=192;
-    var sx=sc.getContext('2d');
-    try{ sx.filter="blur(1.1px)"; }catch(e){}
-    sx.drawImage(c1,0,0);
-    sx.filter='none';
-    /* нормалізуємо пік альфи спрайта до 0.6 — щоб альфа частинок була передбачуваною */
-    var id=sx.getImageData(0,0,192,192), dd=id.data, mx=0;
-    for(var pi2=3;pi2<dd.length;pi2+=4){ if(dd[pi2]>mx) mx=dd[pi2]; }
-    if(mx>4){ var kk2=0.6*255/mx; for(var pi3=3;pi3<dd.length;pi3+=4){ dd[pi3]=Math.min(255,dd[pi3]*kk2); } sx.putImageData(id,0,0); }
-    /* об'єм: верхньо-лівий бік клубка "світліший" (менш щільний), нижньо-правий — щільніший */
-    sx.globalCompositeOperation='destination-out';
-    var lg=sx.createLinearGradient(0,0,192,192);
-    lg.addColorStop(0,'rgba(0,0,0,0.5)');lg.addColorStop(.42,'rgba(0,0,0,0.16)');lg.addColorStop(.72,'rgba(0,0,0,0)');
-    sx.fillStyle=lg;sx.fillRect(0,0,192,192);
-    sx.globalCompositeOperation='source-over';
-    SMOKE.push(sc);
-  }
-  /* м'яка тінь під авто */
-  var SHADOW=(function(){
-    var c=document.createElement('canvas'); c.width=256; c.height=96;
-    var x=c.getContext('2d'); x.translate(128,48); x.scale(1,0.375);
-    var g=x.createRadialGradient(0,0,0,0,0,128);
-    g.addColorStop(0,'rgba(10,10,12,0.42)');g.addColorStop(.35,'rgba(10,10,12,0.24)');
-    g.addColorStop(.62,'rgba(10,10,12,0.09)');g.addColorStop(.84,'rgba(10,10,12,0.02)');g.addColorStop(1,'rgba(10,10,12,0)');
-    x.fillStyle=g; x.beginPath(); x.arc(0,0,128,0,6.283); x.fill();
-    return c;
-  })();
-  /* відбиток шини */
-  var DAB=(function(){
-    var c=document.createElement('canvas'); c.width=c.height=64;
-    var x=c.getContext('2d'); var g=x.createRadialGradient(32,32,0,32,32,32);
-    g.addColorStop(0,'rgba(40,40,46,1)');g.addColorStop(.5,'rgba(40,40,46,.62)');g.addColorStop(1,'rgba(40,40,46,0)');
-    x.fillStyle=g; x.fillRect(0,0,64,64); return c;
-  })();
-  /* розмитий силует авто для шлейфу руху */
-  var HAS_FILTER=(function(){ try{ return 'filter' in document.createElement('canvas').getContext('2d'); }catch(e){ return false; } })();
-  var BLUR=document.createElement('canvas'); BLUR.width=320; BLUR.height=150;
-  function buildBlur(){
-    var x=BLUR.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,320,150);
-    if(!cimg||!cimg.complete||!cimg.naturalWidth) return;
-    if(HAS_FILTER){
-      x.save();
-      x.filter='blur(5px)';
-      x.drawImage(cimg,0,0,320,150);
-      x.restore();
-    }else{
-      /* браузери без ctx.filter: імітуємо розмиття кількома зсунутими копіями */
-      x.save();
-      x.globalAlpha=0.2;
-      for(var oy=-2;oy<=2;oy++){ for(var ox=-2;ox<=2;ox++){ x.drawImage(cimg,ox*1.3,oy*1.3,320,150); } }
-      x.restore();
-    }
-    x.globalCompositeOperation='source-atop';
-    x.fillStyle='rgba(12,12,14,0.46)';
-    x.fillRect(0,0,320,150);
-    x.globalCompositeOperation='source-over';
-  }
-
-  /* ---------- шари ---------- */
-  var MS=0.5, marks=document.createElement('canvas'), mctx=marks.getContext('2d');
-  var started=false, DX_L=0, DX_D=0, DX_O=0;
-
-  function size(){
-    var w=hero.clientWidth, h=hero.clientHeight;
-    if(!w||!h) return;
-    W=w; H=h;
-    var dprB=Math.min(1.5,window.devicePixelRatio||1);
-    /* обмежуємо бюджет пікселів канв: і шлейф, і дим м'які */
-    if(W*H*dprB*dprB>3200000) dprB=Math.sqrt(3200000/(W*H));
-    var dprF=Math.min(1.25,window.devicePixelRatio||1);
-    if(W*H*dprF*dprF>1600000) dprF=Math.sqrt(1600000/(W*H));
-    cv.width=Math.round(W*dprB); cv.height=Math.round(H*dprB);
-    cv.style.width=W+'px'; cv.style.height=H+'px';
-    cv2.width=Math.round(W*dprF); cv2.height=Math.round(H*dprF);
-    cv2.style.width=W+'px'; cv2.style.height=H+'px';
-    ctx.setTransform(dprB,0,0,dprB,0,0);
-    fg.setTransform(dprF,0,0,dprF,0,0);
-    cw=car.clientWidth; ch=car.clientHeight;
-    baseCx = W>820 ? W*0.755 : W*0.5;
-    baseBot = H - Math.max(30, H*0.085);
-    A_ENTER = (W-baseCx)+cw*0.66;
-    rF=(wf&&wf.parentNode.offsetHeight?wf.parentNode.offsetHeight:ch*0.34)/2;
-    rR=(wr&&wr.parentNode.offsetHeight?wr.parentNode.offsetHeight:ch*0.29)/2;
-    DX_L=-0.05*cw-0.07*W; DX_D=DX_L-0.26*W; DX_O=-(baseCx+cw*0.72);
-    marks.width=Math.round(W*MS); marks.height=Math.round(H*MS);
-    mctx=marks.getContext('2d');
-    buildBlur();
-    if(reduce){
-      car.style.transform='translate('+(baseCx-cw/2)+'px,'+(baseBot-ch)+'px)';
-    }else if(!started){
-      car.style.transform='translate('+(baseCx+A_ENTER-cw/2)+'px,'+(baseBot-ch)+'px)';
-    }
-  }
-
-  var started=false;
-  size();
-  if(cimg){
-    if(cimg.complete) size();
-    /* if the image loads later, re-measure and rebuild the smear sprite, otherwise ch=0 stalls the loop */
-    cimg.addEventListener('load',function(){ size(); });
-  }
-  window.addEventListener('resize',size);
-  window.addEventListener('orientationchange',size);
-  if(reduce) return;
-
-  /* ---------- хореографія ---------- */
-  var ORDER=['enter','idle','burn','launch','drift','exit','gap'];
-  var DUR={enter:1.55,idle:0.95,burn:2.75,launch:0.45,drift:1.15,exit:1.05,gap:0.85};
-  var RATE={enter:22,idle:16,burn:32,launch:34,drift:30,exit:26,gap:0};
-  var pi=0, pt=0, last=-1, visible=true;
-  var P=[], MAXP=124, hist=[], emitAcc=0;
-  var aF=0, aR=0, prevCx=null, vxs=0, pfx=null, pfy=0, prx=0, pry=0, markT=-9;
-
-  /* частинка */
-  function puff(x,y,bvx,bvy,r0,grow,life,al,stretch,tug){
-    if(P.length>=MAXP) return;
-    P.push({x:x,y:y,vx:bvx,vy:bvy,r:r0,g:grow,age:0,max:life,a:al,
-            rot:(Math.random()-0.5)*0.8,vr:(Math.random()-0.5)*0.3,st:stretch,
-            sp:SMOKE[(Math.random()*SMOKE.length)|0],ph:Math.random()*6.283,
-            fade:0.09+Math.random()*0.14,tug:tug===undefined?1:tug});
-  }
-  function dab(x,y,rx,ry,al){
-    if(al<=0.002) return;
-    mctx.globalAlpha=al;
-    mctx.drawImage(DAB,x-rx,y-ry,rx*2,ry*2);
-  }
-  /* відбиток шини між двома точками контакту — безперервна смуга */
-  function dabSeg(x0,y0,x1,y1,rx,ry,al){
-    if(al<=0.002) return;
-    var dx=x1-x0, dy=y1-y0, len=Math.sqrt(dx*dx+dy*dy), hx=rx+len/2;
-    mctx.save();
-    mctx.globalAlpha=al;
-    mctx.translate((x0+x1)/2,(y0+y1)/2);
-    mctx.rotate(Math.atan2(dy,dx));
-    mctx.drawImage(DAB,-hx,-ry,hx*2,ry*2);
-    mctx.restore();
-  }
-
-  function frame(nowMs){
-    requestAnimationFrame(frame);
-    if(!W||!H||!cw||!ch) return;
-    var now=nowMs/1000;
-    if(last<0){ last=now; return; }
-    var dt=Math.min(0.04,Math.max(0,now-last)); last=now;
-    if(dt<=0||!visible) return;
-
-    pt+=dt;
-    var name=ORDER[pi], dur=DUR[name];
-    while(pt>=dur){
-      pt-=dur; pi=(pi+1)%ORDER.length; name=ORDER[pi]; dur=DUR[name];
-      if(name==='enter'){
-        P.length=0; hist.length=0; emitAcc=0; prevCx=null; vxs=0; pfx=null;
-        mctx.setTransform(1,0,0,1,0,0); mctx.clearRect(0,0,marks.width,marks.height);
-      }
-    }
-    var k=pt/dur;
-
-    /* ---------- поза ---------- */
-    var dx=0,dy=0,rot=0,scl=1,skx=0,op=1,smoke=0,skid=0,slipR=0,spF=1,spR=1,shd=1,fadeAll=1;
-    if(name==='enter'){
-      /* в'їзд: швидко з-за правого краю, гальмує — носова «зануреність» і осідання */
-      var e=1-Math.pow(1-k,4);
-      dx=A_ENTER*(1-e);
-      rot=-3.0*(1-e)+0.85*Math.exp(-6*k)*Math.sin(14*k);
-      dy=1.4*Math.exp(-5.5*k)*Math.sin(11*k);
-      smoke=0.10*(1-e);
-    } else if(name==='idle'){
-      /* спокій + пружинне осідання, далі — замах перед бернаутом */
-      rot=0.5*Math.exp(-7*k)*Math.sin(16*k)+0.07*Math.sin(now*31);
-      dy=0.85*Math.exp(-7*k)*Math.sin(13*k)+0.22*Math.sin(23*now);
-      var pre=smooth(0.6,1,k); pre=pre*pre;
-      rot+=1.75*pre; dy+=1.1*pre;
-      smoke=0.12*pre; skid=0.15*pre;
-    } else if(name==='burn'){
-      /* бернаут: задні колеса в шліфі, кузов осів на задню вісь і дрібно тремтить */
-      var q=smooth(0,0.22,k), bp=smooth(0.72,1,k);
-      var vib=Math.sin(now*59)+0.55*Math.sin(now*87)+0.3*Math.sin(now*113);
-      rot=lerp(1.75,2.32,q)+0.42*bp+q*(0.26+0.18*bp)*vib;
-      dy=1.1+1.2*q+0.5*q*Math.sin(now*71)+0.3*bp;
-      dx=-0.05*cw*smooth(0,1,k);
-      skx=0.35*q*Math.sin(now*47);
-      smoke=0.35+0.65*q+0.35*bp;
-      skid=0.4*q+0.45*bp;
-      slipR=-(700+1500*(0.45+0.55*bp));
-      spF=0.9;
-    } else if(name==='launch'){
-      /* різкий старт: короткий присідаючий замах → ривок */
-      var tl=k*dur;
-      var c0=clamp(tl/0.11,0,1), c1=clamp((tl-0.15)/(dur-0.15),0,1);
-      var e0=c0*c0, e1=1-Math.pow(1-c1,3);
-      rot=lerp(2.72,0.4,e0)+3.15*e1+0.4*(1-c0)*Math.sin(now*59);
-      dy=lerp(2.6,4.3,e0)-3.0*e1;
-      dx=-0.05*cw-0.07*W*Math.pow(c1,2.0);
-      smoke=0.7+0.9*c1;
-      skid=0.85+0.3*c1;
-      slipR=-1200*(1-0.5*c1);
-      spF=1.15;
-    } else if(name==='drift'){
-      /* дрифт: ковзання вліво з заносом (ротація + скос), контрруль, дим з обох коліс */
-      var e2=1-Math.pow(1-k,1.35);
-      dx=DX_L-0.26*W*e2;
-      var nb=Math.sin(Math.PI*Math.pow(k,0.8));
-      rot=3.55+9.4*nb-1.75*smooth(0.72,1,k)+0.9*Math.sin(Math.PI*Math.min(1,k*3))*(1-k);
-      dy=1.3+2.2*nb+1.0*Math.sin(k*6.283)*nb;
-      skx=-5.2*nb;
-      scl=1-0.018*nb;
-      smoke=1.05-0.45*k;
-      skid=1.0-0.4*k;
-      slipR=-650*(0.4+0.6*nb);
-      spF=0.92;
-    } else if(name==='exit'){
-      /* вихід: розгін вліво за край, тінь/шлейф тягнуться за авто */
-      var e3=Math.pow(k,1.75);
-      dx=lerp(DX_D,DX_O,e3);
-      rot=1.8+1.4*smooth(0,0.3,k)-1.0*smooth(0.55,1,k);
-      scl=1+0.045*e3;
-      dy=1.3+0.7*e3;
-      smoke=1.1-0.55*e3;
-      skid=0.8-0.4*e3;
-      slipR=-450;
-    } else {
-      /* пауза: сцена порожня, дим і слід тануть */
-      dx=DX_O; op=0; smoke=0; skid=0;
-      fadeAll=1-smooth(0,0.78,pt);   /* сцена вигасає до кінця паузи — цикл стикується без стрибка */
-    }
-    started=true;
-
-    var cx=baseCx+dx, bot=baseBot+dy;
-    var gy=bot-0.0175*ch;              /* контакт переднього колеса */
-    var ryc=bot-0.101*ch;              /* контакт заднього колеса (далі в перспективі) */
-    var fwx=cx-cw*0.5+cw*0.5205, rwx=cx-cw*0.5+cw*0.9173;
-
-    /* швидкість → обертання коліс */
-    var vx=(prevCx===null)?0:(cx-prevCx)/dt;
-    if(Math.abs(vx)>7000) vx=vxs;
-    prevCx=cx;
-    vxs+=(vx-vxs)*Math.min(1,dt*20);
-    aF+=(vxs/rF*57.2958)*spF*dt;
-    aR+=(vxs/rR*57.2958)*spR*dt+slipR*dt;
-
-    car.style.opacity=op;
-    car.style.transform='translate('+(cx-cw/2).toFixed(2)+'px,'+(bot-ch).toFixed(2)+'px) rotate('+rot.toFixed(2)+'deg) scale('+scl.toFixed(4)+') skewX('+skx.toFixed(2)+'deg)';
-    if(wf) wf.style.transform='scaleX(0.608) rotate('+aF.toFixed(1)+'deg)';
-    if(wr) wr.style.transform='scaleX(0.4133) rotate('+aR.toFixed(1)+'deg)';
-
-    /* ---------- дим ---------- */
-    if(smoke>0.01&&op>0){
-      emitAcc+=smoke*RATE[name]*dt;
-      var guard=0;
-      while(emitAcc>=1&&guard++<8){
-        emitAcc-=1;
-        var q1=Math.random();
-        var rear = (name==='burn'||name==='launch') ? q1<0.93 : (name==='drift'||name==='exit' ? q1<0.6 : q1<0.45);
-        var ex = rear?rwx:fwx, ey = rear?ryc:gy;
-        var vAtt = vxs*0.35;
-        /* щільний темний клуб біля шини */
-        puff(ex+(Math.random()-.5)*cw*0.03, ey-2-Math.random()*10,
-             vAtt+(Math.random()-.5)*110-110, -50-Math.random()*110,
-             9+Math.random()*10, 130+Math.random()*70, 0.35+Math.random()*0.25,
-             0.10+Math.random()*0.08, 1+Math.random()*0.5, 0.5);
-        /* великий світлий клуб, що піднімається */
-        puff(ex+(Math.random()-.5)*cw*0.09, ey-8-Math.random()*18,
-             vAtt+(Math.random()-.5)*240-180, -70-Math.random()*150,
-             24+Math.random()*26, 26+Math.random()*30, 1.35+Math.random()*1.0,
-             0.42+Math.random()*0.22, 1+Math.random()*0.7, 1);
-        /* «спідниця» — дим стелиться по землі */
-        if(Math.random()<0.45){
-          puff(ex+(Math.random()-.5)*cw*0.06, ey+3-Math.random()*8,
-               vAtt+(Math.random()-.5)*360-110, -3-Math.random()*18,
-               30+Math.random()*30, 40+Math.random()*40, 0.8+Math.random()*0.6,
-               0.22+Math.random()*0.15, 1.5+Math.random()*0.8, 0.3);
-        }
-      }
-    }
-
-    /* ---------- задній шар: тінь, сліди, шлейф ---------- */
-    ctx.clearRect(0,0,W,H);
-    ctx.globalAlpha=0.3*shd;
-    var shW=cw*1.16, shH=cw*0.2;
-    ctx.drawImage(SHADOW, cx-shW/2, gy-shH*0.52, shW, shH);
-    ctx.globalAlpha=1;
-
-    mctx.setTransform(1,0,0,1,0,0);
-    mctx.globalCompositeOperation='destination-out';
-    mctx.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt*(1.3+(1-fadeAll)*4.5))).toFixed(4)+')';
-    mctx.fillRect(0,0,marks.width,marks.height);
-    mctx.globalCompositeOperation='source-over';
-    if(skid>0.01&&cx>-cw*1.3&&cx<W+cw*1.3){
-      mctx.setTransform(MS,0,0,MS,0,0);
-      /* відбитки шин: накопичуються по траєкторії і повільно тануть */
-      if(pfx===null){ pfx=fwx; pfy=gy; prx=rwx; pry=ryc; }
-      dabSeg(pfx,pfy,fwx,gy,cw*0.055,cw*0.022,0.11*skid);
-      dabSeg(prx,pry,rwx,ryc,cw*0.042,cw*0.016,0.13*skid);
-      mctx.globalAlpha=1;
-      pfx=fwx; pfy=gy; prx=rwx; pry=ryc;
-      markT=now;
-    } else { pfx=null; }
-    if(now-markT<2.6) ctx.drawImage(marks,0,0,W,H);
-
-    /* шлейф руху — розмиті «сліди» авто по траєкторії */
-    hist.push({t:now,x:cx,y:bot,rot:rot,scl:scl,skx:skx});
-    if(hist.length>26) hist.shift();
-    var spd=clamp(Math.abs(vxs)/620,0,1);
-    if(spd>0.02&&op>0){
-      for(var hi=hist.length-1;hi>=0;hi-=2){
-        var hh=hist[hi], age=now-hh.t;
-        if(age<0||age>0.24) continue;
-        var wgt=1-age/0.24;
-        var al=0.09*wgt*wgt*spd*fadeAll;
-        if(al<0.004) continue;
-        ctx.globalAlpha=al;
-        ctx.save();
-        ctx.translate(hh.x, hh.y-0.06*ch);
-        ctx.rotate(hh.rot*Math.PI/180);
-        ctx.scale(hh.scl,hh.scl);
-        ctx.transform(1,Math.tan(hh.skx*Math.PI/180),0,1,0,0);
-        ctx.drawImage(BLUR,-cw/2,-ch*0.94,cw,ch);
-        ctx.restore();
-      }
-      ctx.globalAlpha=1;
-    }
-
-    /* ---------- передній шар: дим ---------- */
-    fg.clearRect(0,0,W,H);
-    for(var i=P.length-1;i>=0;i--){
-      var p=P[i]; p.age+=dt;
-      if(p.age>=p.max){ P.splice(i,1); continue; }
-      var dg=Math.exp(-dt*1.05);
-      p.vx*=dg; p.vy*=dg;
-      p.vy-=dt*80*p.tug;
-      p.vx+=Math.sin(now*1.35+p.ph)*11*dt*p.tug;
-      p.vy+=Math.cos(now*0.95+p.ph*1.7)*7*dt*p.tug;
-      p.x+=p.vx*dt; p.y+=p.vy*dt;
-      var kk=p.age/p.max;
-      var pa=p.a*Math.min(1,p.age/p.fade)*Math.pow(1-kk,1.15)*fadeAll;
-      if(pa<0.003) continue;
-      var r=p.r+p.g*p.age;
-      fg.globalAlpha=pa;
-      fg.save();
-      fg.translate(p.x,p.y);
-      fg.rotate(p.rot+p.vr*p.age);
-      fg.scale(p.st,1);
-      fg.drawImage(p.sp,-r,-r,r*2,r*2);
-      fg.restore();
-    }
-    fg.globalAlpha=1;
-  }
-
-  /* гальмуємо, коли hero поза екраном */
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:0.02}).observe(hero);
-  }
-  requestAnimationFrame(frame);
-})();
 </script>
 </body>
 </html>
