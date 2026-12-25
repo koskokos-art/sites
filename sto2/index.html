@@ -204,8 +204,8 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
 <section class="hero" id="top">
   <div class="hero__car" id="carWrap" aria-hidden="true">
     <img id="car" src="../img/sto/car-cut.png" alt="">
-    <div class="wheel" style="left:44.64%;top:57.2%;width:13.64%;height:39.3%"><img id="wf" src="../img/sto/wheel-f.png" alt=""></div>
-    <div class="wheel" style="left:90.9%;top:54.5%;width:7.45%;height:26.46%"><img id="wr" src="../img/sto/wheel-r.png" alt=""></div>
+    <div class="wheel" style="left:45.27%;top:58.56%;width:12.36%;height:36.58%"><img id="wf" src="../img/sto/wheel-f.png" alt=""></div>
+    <div class="wheel" style="left:91.36%;top:55.64%;width:6.55%;height:24.12%"><img id="wr" src="../img/sto/wheel-r.png" alt=""></div>
   </div>
   <canvas class="hero__fx" id="fx" aria-hidden="true"></canvas>
   <div class="wrap hero__inner">
@@ -531,8 +531,8 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
     else if(phase===4){ aR-=600*dt; dF*=0.5; }
     else if(phase===1||phase===6){ dF=0; dR=0; }
     aF+=dF*dt; aR+=dR*dt;
-    if(wf) wf.style.transform='rotate('+aF.toFixed(1)+'deg) scale(1.36)';
-    if(wr) wr.style.transform='rotate('+aR.toFixed(1)+'deg) scale(1.62)';
+    if(wf) wf.style.transform='scaleX(0.7234) rotate('+aF.toFixed(1)+'deg)';
+    if(wr) wr.style.transform='scaleX(0.5806) rotate('+aR.toFixed(1)+'deg)';
     car.style.opacity=op;
     car.style.transform='translate('+(cx-cw/2)+'px,'+(bot-ch)+'px) rotate('+rot.toFixed(2)+'deg) scale('+scl.toFixed(3)+')';
 
