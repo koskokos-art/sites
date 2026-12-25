@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосервіс — запис на ремонт і ТО · демо</title>
+<meta name="description" content="Демо-лендінг автосервісу: діагностика, ТО, ходова, гальма, шиномонтаж, кондиціонер. Запис на час онлайн.">
+<meta name="theme-color" content="#F2EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316130E'/%3E%3Crect x='16' y='16' width='32' height='32' fill='%23DE551C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EEE4;
+  --paper-2:#E9E4D7;
+  --field:#FBF9F3;
+  --ink:#16130E;
+  --ink-2:#3A342B;
+  --muted:#655E52;
+  --muted-d:#B3AB9C;
+  --line:#C9C2B2;
+  --line-d:rgba(242,238,228,.2);
+  --acc:#DE551C;
+  --acc-d:#BC4412;
+  --acc-2:#B23E10;
+  --danger:#9E2A1E;
+  --oswald:"Oswald","Arial Narrow",Impact,sans-serif;
+  --manrope:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:20px;
+}
+@media (min-width:768px){ :root{ --pad:40px; } }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--manrope);
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p,dl,dt,dd,figure{margin:0;}
+a{ color:inherit; }
+button,input,select,textarea{ font:inherit; color:inherit; }
+.mono{ font-family:var(--mono); }
+[hidden]{ display:none !important; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* focus */
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--acc);
+  outline-offset:2px;
+  border-radius:1px;
+}
+.why :focus-visible{ outline-color:var(--paper); }
+
+.wrap{
+  width:100%;
+  max-width:1240px;
+  margin-inline:auto;
+  padding-inline:var(--pad);
+}
+
+.skip{
+  position:fixed; top:10px; left:10px; z-index:200;
+  transform:translateY(-200%);
+  background:var(--ink); color:var(--paper);
+  padding:10px 14px; text-decoration:none; font-weight:600; font-size:.9rem;
+}
+.skip:focus{ transform:none; }
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+  font-family:var(--manrope); font-weight:700; font-size:1rem; line-height:1;
+  padding:17px 24px; border:1px solid transparent; border-radius:2px;
+  text-decoration:none; cursor:pointer;
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn-primary{
+  background:var(--acc); border-color:var(--acc); color:#1A0E06;
+}
+.btn-primary:hover{ background:var(--acc-d); border-color:var(--acc-d); color:#FFF8F0; }
+.btn-ghost{
+  background:transparent; color:var(--ink); border:0; border-bottom:1px solid var(--ink);
+  padding:16px 2px 13px; border-radius:0; font-weight:600;
+}
+.btn-ghost:hover{ color:var(--acc-2); border-color:var(--acc-2); }
+.btn-sm{ padding:11px 16px; font-size:.88rem; }
+
+/* header */
+.hdr{
+  position:sticky; top:0; z-index:50;
+  background:rgba(242,238,228,.95);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{
+  display:flex; align-items:center; gap:16px; min-height:64px;
+}
+.logo{
+  font-family:var(--oswald); font-weight:700; font-size:1.05rem; letter-spacing:.12em;
+  line-height:1; text-decoration:none; background:var(--ink); color:var(--paper);
+  padding:8px 11px 7px; flex:none;
+}
+.hdr-right{
+  margin-left:auto; display:flex; align-items:center; gap:22px; min-width:0;
+}
+.nav{ display:none; gap:24px; }
+.nav a{
+  font-size:.9rem; font-weight:500; color:var(--ink-2); text-decoration:none;
+  padding-bottom:3px; border-bottom:1px solid transparent; transition:border-color .15s ease, color .15s ease;
+}
+.nav a:hover{ color:var(--ink); border-color:var(--ink); }
+.hdr-tel{ display:none; font-size:.78rem; letter-spacing:.01em; text-decoration:none; color:var(--ink); white-space:nowrap; }
+.hdr-tel:hover{ color:var(--acc-2); }
+@media (min-width:1000px){ .nav{ display:flex; } }
+@media (min-width:1120px){ .hdr-tel{ display:inline; } }
+
+.hdr-sub{
+  display:flex; gap:20px; padding:0 0 11px; margin-top:-4px;
+  font-size:.82rem; font-weight:500; color:var(--ink-2);
+  white-space:nowrap; overflow-x:auto; scrollbar-width:none;
+}
+.hdr-sub::-webkit-scrollbar{ display:none; }
+.hdr-sub a{ text-decoration:none; }
+.hdr-sub a:hover{ text-decoration:underline; text-underline-offset:3px; }
+@media (min-width:1000px){ .hdr-sub{ display:none; } }
+
+section[id]{ scroll-margin-top:108px; }
+@media (min-width:1000px){ section[id]{ scroll-margin-top:84px; } }
+
+/* hero */
+.hero{ padding-top:clamp(22px,3.5vw,40px); }
+.hero-meta{
+  display:flex; justify-content:space-between; gap:16px;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--muted);
+  border-bottom:1px solid var(--line); padding-bottom:13px;
+}
+.hero-h{
+  margin-top:clamp(20px,3vw,38px);
+  font-family:var(--oswald); font-weight:700; text-transform:uppercase;
+  font-size:clamp(2.7rem,8.4vw,6.9rem); line-height:.9; letter-spacing:-.005em;
+}
+.hero-h span{ display:block; }
+.hero-h span:nth-child(2){ margin-left:clamp(0px,5vw,84px); }
+.hero-h .acc{ color:var(--acc); }
+
+.hero-row{
+  display:grid; gap:26px; margin-top:clamp(24px,3.4vw,44px);
+}
+.hero-sub{
+  font-size:clamp(1.02rem,1.2vw,1.16rem); line-height:1.55; color:var(--ink-2); max-width:47ch;
+}
+.hero-cta{
+  display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:26px;
+}
+.hero-side{ display:none; }
+@media (min-width:900px){
+  .hero-row{ grid-template-columns:minmax(0,1fr) minmax(250px,330px); gap:56px; align-items:end; }
+  .hero-side{
+    display:block; border-top:1px solid var(--ink); padding-top:14px;
+    font-family:var(--mono); font-size:.74rem; line-height:1.75; letter-spacing:.03em; color:var(--muted);
+  }
+  .hero-side-t{
+    color:var(--ink); letter-spacing:.12em; margin-bottom:6px;
+  }
+  .hero-side p + p{ margin-top:10px; }
+}
+
+.facts{
+  display:grid; grid-template-columns:1fr; gap:0;
+  margin-top:clamp(34px,5vw,60px);
+  border-top:1px solid var(--ink);
+}
+.fact{ padding:17px 0 22px; border-bottom:1px solid var(--line); }
+.fact:last-child{ border-bottom:0; }
+.fact-t{
+  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
+  font-size:1.02rem; letter-spacing:.03em; line-height:1.15;
+}
+.fact-t::before{
+  content:""; display:inline-block; width:8px; height:8px; background:var(--acc);
+  margin-right:10px; vertical-align:1px;
+}
+.fact-d{ margin-top:7px; color:var(--muted); font-size:.93rem; line-height:1.5; max-width:34ch; }
+@media (min-width:760px){
+  .facts{ grid-template-columns:repeat(3,1fr); }
+  .fact{ border-bottom:0; padding:18px 28px 0 0; }
+  .fact + .fact{ border-left:1px solid var(--line); padding-left:28px; }
+}
+
+/* section header */
+.sec{ padding-top:clamp(60px,8vw,110px); }
+.sec-head{
+  display:grid; grid-template-columns:1fr; gap:9px;
+  margin-bottom:clamp(26px,3.4vw,42px);
+}
+.sec-idx{
+  font-family:var(--mono); font-size:.76rem; font-weight:600; letter-spacing:.08em; color:var(--acc-2);
+}
+.sec-title{
+  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
+  font-size:clamp(2rem,4.6vw,3.4rem); line-height:.95; letter-spacing:.005em;
+}
+.sec-note{ color:var(--muted); font-size:.94rem; line-height:1.5; max-width:52ch; }
+@media (min-width:900px){
+  .sec-head{ grid-template-columns:1fr minmax(0,300px); column-gap:40px; row-gap:12px; }
+  .sec-idx{ grid-column:1; grid-row:1; align-self:end; }
+  .sec-title{ grid-column:1/-1; grid-row:2; }
+  .sec-note{ grid-column:2; grid-row:1; justify-self:end; align-self:end; text-align:right; }
+}
+
+/* services */
+.services-grid{ display:grid; grid-template-columns:1fr; column-gap:36px; }
+.srv{
+  border-top:1px solid var(--line); padding:17px 0 22px;
+  display:flex; flex-direction:column; transition:border-color .15s ease;
+}
+.srv:hover{ border-top-color:var(--acc); }
+.srv-n{ font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--muted); }
+.srv-t{
+  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
+  font-size:1.3rem; line-height:1.06; letter-spacing:.01em; margin-top:10px;
+}
+.srv-d{ color:var(--muted); font-size:.92rem; line-height:1.5; margin:8px 0 18px; }
+.srv-p{
+  margin-top:auto; font-family:var(--mono); font-weight:600; font-size:1rem;
+  display:flex; align-items:baseline; gap:7px;
+}
+.srv-p .from{ font-weight:400; font-size:.78rem; color:var(--muted); }
+@media (min-width:620px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1000px){ .services-grid{ grid-template-columns:repeat(3,1fr); } }
+
+/* steps */
+.steps{ display:grid; grid-template-columns:1fr; gap:0; }
+.step{ border-top:1px solid var(--ink); padding:15px 0 24px; }
+.step-n{
+  display:block; font-family:var(--oswald); font-weight:700;
+  font-size:clamp(2.4rem,3.4vw,3.1rem); line-height:.9; color:var(--acc);
+  font-variant-numeric:tabular-nums;
+}
+.step-t{
+  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
+  font-size:1.14rem; letter-spacing:.02em; margin-top:12px;
+}
+.step-d{ color:var(--muted); font-size:.92rem; line-height:1.5; margin-top:6px; max-width:40ch; }
+@media (min-width:620px){ .steps{ grid-template-columns:repeat(2,1fr); column-gap:32px; } }
+@media (min-width:1000px){ .steps{ grid-template-columns:repeat(4,1fr); column-gap:30px; } }
+
+/* why (dark band) */
+.why{
+  margin-top:clamp(64px,9vw,120px);
+  background:var(--ink); color:var(--paper);
+  padding:clamp(48px,6.5vw,84px) 0;
+}
+.why .sec-note{ color:var(--muted-d); }
+.why .sec-idx{ color:var(--acc); }
+.why-grid{ display:grid; grid-template-columns:1fr; }
+.why-item{ padding:18px 0 24px; border-top:1px solid var(--line-d); }
+.why-n{ font-family:var(--mono); font-size:.72rem; font-weight:600; letter-spacing:.08em; color:var(--acc); }
+.why-t{
+  font-family:var(--oswald); font-weight:500; text-transform:uppercase;
+  font-size:1.22rem; line-height:1.1; letter-spacing:.01em; margin-top:9px;
+}
+.why-d{ color:var(--muted-d); font-size:.93rem; line-height:1.5; margin-top:8px; max-width:42ch; }
+@media (min-width:620px){
+  .why-grid{ grid-template-columns:repeat(2,1fr); column-gap:48px; }
+}
+
+/* prices */
+.prices-layout{ display:grid; gap:34px; }
+.price-table{ width:100%; border-collapse:collapse; }
+.price-table caption{ text-align:left; }
+.price-table th{
+  font-family:var(--mono); font-weight:500; font-size:.68rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); text-align:left;
+  padding:10px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+}
+.price-table td{
+  padding:14px 0; border-bottom:1px solid var(--line); font-size:.97rem; font-weight:500;
+  vertical-align:baseline;
+}
+.price-table tr:hover td{ background:rgba(22,19,14,.02); }
+.price-table th:last-child, .price-table td:last-child{ text-align:right; white-space:nowrap; }
+.price-table td.pr{ font-family:var(--mono); font-weight:600; font-size:.96rem; padding-left:16px; }
+.price-aside{ border-top:1px solid var(--ink); padding-top:16px; }
+.price-aside-k{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+}
+.price-aside-t{
+  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
+  font-size:1.35rem; line-height:1.1; margin-top:10px;
+}
+.price-aside-d{ color:var(--muted); font-size:.92rem; line-height:1.55; margin:10px 0 20px; }
+.price-aside .btn{ width:100%; }
+@media (min-width:1000px){
+  .prices-layout{ grid-template-columns:minmax(0,1fr) 300px; gap:72px; align-items:start; }
+}
+
+/* faq */
+.faq{ max-width:840px; border-bottom:1px solid var(--line); }
+.faq details{ border-top:1px solid var(--line); }
+.faq summary{
+  list-style:none; cursor:pointer; display:flex; justify-content:space-between;
+  align-items:baseline; gap:20px; padding:19px 0; font-weight:600; font-size:1.04rem; line-height:1.4;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{
+  content:"+"; font-family:var(--mono); font-weight:400; font-size:1.45rem; line-height:1;
+  color:var(--acc-2); flex:none; transition:transform .16s ease;
+}
+.faq details[open] summary::after{ transform:rotate(45deg); }
+.faq summary:hover{ color:var(--acc-2); }
+.faq-a{ padding:0 44px 22px 0; color:var(--muted); font-size:.97rem; line-height:1.6; }
+@media (max-width:520px){
+  .faq summary{ font-size:.98rem; }
+  .faq-a{ padding-right:8px; }
+}
+
+/* booking */
+#booking{
+  margin-top:clamp(64px,9vw,120px);
+  background:var(--paper-2);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:clamp(48px,6.5vw,84px) 0;
+}
+.booking-grid{ display:grid; gap:40px; }
+.booking-info .sec-idx{ display:block; margin-bottom:10px; }
+.booking-info .sec-title{ font-size:clamp(2.2rem,4.6vw,3.3rem); }
+.booking-sub{ color:var(--ink-2); font-size:1rem; line-height:1.6; margin-top:18px; max-width:40ch; }
+.booking-phone{ margin-top:30px; border-top:1px solid var(--line); padding-top:16px; }
+.contact-k{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+}
+.phone-link{
+  display:inline-block; margin-top:8px;
+  font-family:var(--mono); font-weight:600; font-size:1.35rem; letter-spacing:-.01em;
+  text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:3px;
+  white-space:nowrap;
+}
+.phone-link:hover{ border-color:var(--ink); color:var(--acc-2); }
+@media (min-width:980px){
+  .booking-grid{ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:72px; align-items:start; }
+}
+
+/* form */
+.form-grid{ display:grid; grid-template-columns:1fr; gap:18px 16px; }
+.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.field label{ font-size:.8rem; font-weight:600; letter-spacing:.02em; color:var(--ink-2); }
+.opt{ font-weight:400; font-size:.74rem; color:var(--muted); }
+.field input, .field select, .field textarea{
+  width:100%; font-size:1rem; line-height:1.3; color:var(--ink);
+  background:var(--field); border:1px solid var(--line); border-radius:2px;
+  padding:13px 14px; min-height:50px;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+.field textarea{ min-height:96px; resize:vertical; }
+.field select{
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316130E' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
+}
+.field select:disabled{ opacity:.55; }
+.field input::placeholder, .field textarea::placeholder{ color:#9A9385; }
+.field input:focus, .field select:focus, .field textarea:focus{
+  border-color:var(--ink); box-shadow:0 0 0 2px rgba(222,85,28,.28); outline:none;
+}
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible{
+  outline:2px solid var(--acc); outline-offset:1px;
+}
+.field [aria-invalid="true"]{ border-color:var(--danger); background:#FBF2EE; }
+.field [aria-invalid="true"]:focus{ box-shadow:0 0 0 2px rgba(158,42,30,.2); }
+.hint{ font-size:.75rem; color:var(--muted); line-height:1.35; }
+.err{ font-size:.8rem; font-weight:500; color:var(--danger); line-height:1.35; }
+.form-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:26px; }
+.form-note{ flex:1 1 240px; font-size:.78rem; line-height:1.45; color:var(--muted); }
+.btn-submit{ width:100%; }
+@media (min-width:620px){
+  .form-grid{ grid-template-columns:1fr 1fr; }
+  .col-2{ grid-column:1/-1; }
+  .btn-submit{ width:auto; min-width:230px; }
+}
+noscript p{ margin-top:14px; font-size:.85rem; color:var(--muted); }
+
+/* done */
+.done{ border:1px solid var(--ink); background:var(--field); padding:clamp(22px,3vw,38px); }
+.done:focus{ outline:none; }
+.done-k{ font-family:var(--mono); font-size:.7rem; font-weight:600; letter-spacing:.12em; color:var(--acc-2); }
+.done-t{
+  font-family:var(--oswald); font-weight:600; text-transform:uppercase;
+  font-size:clamp(2rem,3.4vw,2.6rem); line-height:1; margin-top:10px;
+}
+.done-t:focus{ outline:none; }
+.done-when{ font-family:var(--mono); font-size:1.05rem; font-weight:600; margin-top:14px; }
+.done-list{ margin-top:22px; border-top:1px solid var(--line); }
+.done-list div{
+  display:flex; justify-content:space-between; align-items:baseline; gap:18px;
+  padding:10px 0; border-bottom:1px solid var(--line); font-size:.92rem;
+}
+.done-list dt{ color:var(--muted); flex:none; }
+.done-list dd{ text-align:right; font-weight:600; }
+.done-note{ margin:16px 0 22px; color:var(--muted); font-size:.86rem; line-height:1.5; max-width:52ch; }
+
+/* contacts */
+.contacts-grid{ display:grid; grid-template-columns:1fr; }
+.contact{ border-top:1px solid var(--ink); padding:15px 0 22px; }
+.contact-v{ margin-top:9px; font-size:1.02rem; line-height:1.55; font-weight:500; }
+.contact-v a{ text-decoration:none; border-bottom:1px solid var(--line); }
+.contact-v a:hover{ border-color:var(--ink); color:var(--acc-2); }
+.contact-v .mono{ font-size:.95rem; font-weight:500; }
+@media (min-width:760px){
+  .contacts-grid{ grid-template-columns:repeat(3,1fr); column-gap:40px; }
+}
+
+/* footer */
+.foot{
+  margin-top:clamp(56px,8vw,96px);
+  background:var(--ink); color:var(--muted-d);
+  padding:34px 0 26px;
+}
+.foot-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; }
+.foot .logo{ background:var(--paper); color:var(--ink); }
+.foot-nav{ display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.86rem; }
+.foot-nav a{ text-decoration:none; }
+.foot-nav a:hover{ color:var(--paper); }
+.foot-legal{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px;
+  margin-top:24px; padding-top:16px; border-top:1px solid var(--line-d);
+  font-size:.76rem; line-height:1.5;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">До вмісту</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="ДЕМО — на початок сторінки">ДЕМО</a>
+    <div class="hdr-right">
+      <nav class="nav" aria-label="Основна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#how">Як працюємо</a>
+        <a href="#prices">Ціни</a>
+        <a href="#faq">Питання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a class="hdr-tel mono" href="tel:+380440000000">+380 44 000 00 00</a>
+      <a class="btn btn-primary btn-sm" href="#booking">Записатися</a>
+    </div>
+  </div>
+  <nav class="wrap hdr-sub" aria-label="Швидкі посилання">
+    <a href="#services">Послуги</a>
+    <a href="#prices">Ціни</a>
+    <a href="#faq">Питання</a>
+    <a href="#booking">Запис</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span>АВТОСЕРВІС · КИЇВ</span>
+        <span>ПН–СБ · 09:00–19:00</span>
+      </div>
+
+      <h1 class="hero-h">
+        <span>Лагодження</span>
+        <span>без сюрпризів</span>
+        <span class="acc">у рахунку</span>
+      </h1>
+
+      <div class="hero-row">
+        <div class="hero-lead">
+          <p class="hero-sub">Діагностика, технічне обслуговування, ходова й гальма. Складаємо кошторис до початку робіт і не беремося за те, чого ви не погоджували.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#booking">Записатися</a>
+            <a class="btn btn-ghost" href="#prices">Подивитися ціни <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <aside class="hero-side" aria-label="Графік і адреса">
+          <p class="hero-side-t">ПРИЙМАЄМО</p>
+          <p>Пн–Сб 09:00–19:00<br>Нд — вихідний</p>
+          <p>вул. Прикладна, 1<br>Київ</p>
+        </aside>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <p class="fact-t">Ціна — до робіт</p>
+          <p class="fact-d">Кошторис складаємо після огляду. Сума не змінюється без вашого «так».</p>
+        </div>
+        <div class="fact">
+          <p class="fact-t">Запис на конкретний час</p>
+          <p class="fact-d">Ви приїжджаєте до своєї години, а не чекаєте, коли звільниться пост.</p>
+        </div>
+        <div class="fact">
+          <p class="fact-t">Пояснюємо, що і чому</p>
+          <p class="fact-d">Кожна заміна — з причиною простими словами, а не «так треба».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx mono">01</span>
+        <h2 class="sec-title" id="services-title">Що робимо</h2>
+        <p class="sec-note">Ціни — за роботу, без вартості запчастин. Точну суму називаємо після огляду.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="srv">
+          <span class="srv-n mono">01</span>
+          <h3 class="srv-t">Технічне обслуговування</h3>
+          <p class="srv-d">Заміна оливи, фільтрів, перевірка рідин і ременів.</p>
+          <p class="srv-p"><span class="from">від</span> 900 ₴</p>
+        </article>
+        <article class="srv">
+          <span class="srv-n mono">02</span>
+          <h3 class="srv-t">Комп'ютерна діагностика</h3>
+          <p class="srv-d">Зчитуємо помилки, перевіряємо датчики й живі дані.</p>
+          <p class="srv-p"><span class="from">від</span> 500 ₴</p>
+        </article>
+        <article class="srv">
+          <span class="srv-n mono">03</span>
+          <h3 class="srv-t">Гальмівна система</h3>
+          <p class="srv-d">Колодки, диски, супорти, гальмівна рідина.</p>
+          <p class="srv-p"><span class="from">від</span> 700 ₴</p>
+        </article>
+        <article class="srv">
+          <span class="srv-n mono">04</span>
+          <h3 class="srv-t">Ходова частина</h3>
+          <p class="srv-d">Амортизатори, важелі, сайлентблоки, кульові, розвал-сходження.</p>
+          <p class="srv-p"><span class="from">від</span> 650 ₴</p>
+        </article>
+        <article class="srv">
+          <span class="srv-n mono">05</span>
+          <h3 class="srv-t">Шиномонтаж</h3>
+          <p class="srv-d">Сезонне перевзуття, балансування, ремонт проколів.</p>
+          <p class="srv-p"><span class="from">від</span> 300 ₴</p>
+        </article>
+        <article class="srv">
+          <span class="srv-n mono">06</span>
+          <h3 class="srv-t">Кондиціонер</h3>
+          <p class="srv-d">Перевірка на витік, заправка, діагностика компресора.</p>
+          <p class="srv-p"><span class="from">від</span> 900 ₴</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx mono">02</span>
+        <h2 class="sec-title" id="how-title">Як працюємо</h2>
+        <p class="sec-note">Від заявки до видачі — зрозумілі кроки, без «залиште, ми подивимось».</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;margin:0;padding:0;">
+        <li class="step">
+          <span class="step-n mono" aria-hidden="true">01</span>
+          <h3 class="step-t">Заявка</h3>
+          <p class="step-d">Залишаєте форму або дзвоните. Підтверджуємо дату й час.</p>
+        </li>
+        <li class="step">
+          <span class="step-n mono" aria-hidden="true">02</span>
+          <h3 class="step-t">Діагностика</h3>
+          <p class="step-d">Оглядаємо авто, зчитуємо помилки й складаємо кошторис.</p>
+        </li>
+        <li class="step">
+          <span class="step-n mono" aria-hidden="true">03</span>
+          <h3 class="step-t">Погодження</h3>
+          <p class="step-d">Ви бачите ціну й перелік робіт. Без вашого «так» не починаємо.</p>
+        </li>
+        <li class="step">
+          <span class="step-n mono" aria-hidden="true">04</span>
+          <h3 class="step-t">Ремонт і видача</h3>
+          <p class="step-d">Виконуємо роботи, показуємо зняті деталі, віддаємо авто.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why sec" id="why" aria-labelledby="why-title" style="padding-top:0;">
+    <div class="wrap" style="padding-top:clamp(48px,6.5vw,84px);">
+      <div class="sec-head">
+        <span class="sec-idx mono">03</span>
+        <h2 class="sec-title" id="why-title">Чому ми</h2>
+        <p class="sec-note">Чотири речі, які для нас не опція, а нормальна робота.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-n mono">01</span>
+          <h3 class="why-t">Кошторис до робіт</h3>
+          <p class="why-d">Ціна, яку назвали, не змінюється без вашого погодження. Нові знахідки — окремий дзвінок і окреме «так».</p>
+        </div>
+        <div class="why-item">
+          <span class="why-n mono">02</span>
+          <h3 class="why-t">Показуємо, що зняли</h3>
+          <p class="why-d">Старі деталі не зникають у смітнику — можна подивитися, що саме було не так.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-n mono">03</span>
+          <h3 class="why-t">Один майстер на авто</h3>
+          <p class="why-d">Від діагностики до видачі — одна відповідальна людина, яку можна спитати про все.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-n mono">04</span>
+          <h3 class="why-t">Запис на час</h3>
+          <p class="why-d">Приїжджаєте до своєї години. Якщо щось змінюється з нашого боку — телефонуємо першими.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="sec" id="prices" aria-labelledby="prices-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx mono">04</span>
+        <h2 class="sec-title" id="prices-title">Ціни на роботи</h2>
+        <p class="sec-note">Прайс за роботу. Запчастини й матеріали — окремо, за погодженням.</p>
+      </div>
+
+      <div class="prices-layout">
+        <table class="price-table">
+          <caption class="sr-only">Орієнтовні ціни на роботи, у гривнях</caption>
+          <thead>
+            <tr>
+              <th scope="col">Робота</th>
+              <th scope="col">Ціна, ₴</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Заміна оливи та оливного фільтра</td><td class="pr">450 ₴</td></tr>
+            <tr><td>Заміна повітряного або салонного фільтра</td><td class="pr">250 ₴</td></tr>
+            <tr><td>Комп'ютерна діагностика</td><td class="pr">500 ₴</td></tr>
+            <tr><td>Заміна передніх гальмівних колодок</td><td class="pr">700 ₴</td></tr>
+            <tr><td>Заміна амортизатора (одна сторона)</td><td class="pr">900 ₴</td></tr>
+            <tr><td>Розвал-сходження</td><td class="pr">650 ₴</td></tr>
+            <tr><td>Заправка кондиціонера</td><td class="pr">950 ₴</td></tr>
+          </tbody>
+        </table>
+
+        <aside class="price-aside" aria-label="Про ціни">
+          <p class="price-aside-k">Як формується сума</p>
+          <p class="price-aside-t">Точна ціна — після огляду</p>
+          <p class="price-aside-d">Кошторис погоджуємо до початку робіт. Якщо під час ремонту знаходимо щось нове — зупиняємось і телефонуємо вам.</p>
+          <a class="btn btn-primary" href="#booking">Записатися</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx mono">05</span>
+        <h2 class="sec-title" id="faq-title">Часті питання</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Чи можна приїхати без запису?</summary>
+          <p class="faq-a">Так, якщо є вільний час. Але із записом авто беремо в роботу в призначену годину, а не «коли звільнимось».</p>
+        </details>
+        <details>
+          <summary>Скільки коштує діагностика?</summary>
+          <p class="faq-a">Комп'ютерна діагностика — 500 ₴. Після неї ви отримуєте кошторис і вирішуєте, чи робити ремонт.</p>
+        </details>
+        <details>
+          <summary>Чи можна зі своїми запчастинами?</summary>
+          <p class="faq-a">Так. У такому разі гарантія діє на виконану роботу, а не на деталь.</p>
+        </details>
+        <details>
+          <summary>Як швидко виконуєте роботи?</summary>
+          <p class="faq-a">Залежить від обсягу. Точний строк називаємо після огляду й фіксуємо в наряді-замовленні.</p>
+        </details>
+        <details>
+          <summary>Чи є гарантія на роботи?</summary>
+          <p class="faq-a">Так, на виконані роботи діє гарантія. Умови фіксуємо в наряді-замовленні під час видачі авто.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" aria-labelledby="booking-title">
+    <div class="wrap booking-grid">
+      <div class="booking-info">
+        <span class="sec-idx mono">06 / запис</span>
+        <h2 class="sec-title" id="booking-title">Запишіться <br>на час</h2>
+        <p class="booking-sub">Оберіть послугу, день і час. Адміністратор передзвонить, щоб підтвердити запис — дата й час закріпляться за вами.</p>
+        <div class="booking-phone">
+          <p class="contact-k">Або телефоном</p>
+          <a class="phone-link" href="tel:+380440000000">+380 44 000 00 00</a>
+        </div>
+      </div>
+
+      <div>
+        <form id="booking-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Ім'я</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Олександр" required aria-describedby="err-name">
+              <p class="err" id="err-name" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-phone">Телефон</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (67) 123-45-67" required aria-describedby="hint-phone err-phone">
+              <p class="hint" id="hint-phone">Формат: +380 (XX) XXX-XX-XX</p>
+              <p class="err" id="err-phone" role="alert" hidden></p>
+            </div>
+
+            <div class="field col-2">
+              <label for="f-car">Авто</label>
+              <input id="f-car" name="car" type="text" autocomplete="off" placeholder="Наприклад, Volkswagen Golf 2016" required aria-describedby="err-car">
+              <p class="err" id="err-car" role="alert" hidden></p>
+            </div>
+
+            <div class="field col-2">
+              <label for="f-service">Послуга</label>
+              <select id="f-service" name="service" required aria-describedby="err-service">
+                <option value="">Оберіть послугу</option>
+                <option>Технічне обслуговування (ТО)</option>
+                <option>Комп'ютерна діагностика</option>
+                <option>Гальмівна система</option>
+                <option>Ходова частина</option>
+                <option>Шиномонтаж</option>
+                <option>Кондиціонер</option>
+                <option>Інше / не знаю</option>
+              </select>
+              <p class="err" id="err-service" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-date">Дата</label>
+              <input id="f-date" name="date" type="date" required aria-describedby="hint-date err-date">
+              <p class="hint" id="hint-date">Пн–Сб, 09:00–19:00. Нд — вихідний.</p>
+              <p class="err" id="err-date" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-time">Час</label>
+              <select id="f-time" name="time" required aria-describedby="err-time">
+                <option value="">Оберіть час</option>
+              </select>
+              <p class="err" id="err-time" role="alert" hidden></p>
+            </div>
+
+            <div class="field col-2">
+              <label for="f-comment">Коментар <span class="opt">не обов'язково</span></label>
+              <textarea id="f-comment" name="comment" rows="3" maxlength="400" placeholder="Що турбує, коли зручно приїхати..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-submit" type="submit">Записатися</button>
+            <p class="form-note">Натискаючи «Записатися», ви погоджуєтеся, що з вами зв'яжуться щодо запису. Це демо: дані нікуди не надсилаються.</p>
+          </div>
+          <noscript><p>Для запису потрібен JavaScript — або телефонуйте за номером у розділі «Контакти».</p></noscript>
+        </form>
+
+        <div class="done" id="done" role="status" tabindex="-1" hidden>
+          <p class="done-k mono">ЗАПИС ПРИЙНЯТО</p>
+          <h3 class="done-t" id="done-title" tabindex="-1">Чекаємо на вас</h3>
+          <p class="done-when" id="done-when"></p>
+          <dl class="done-list">
+            <div><dt>Послуга</dt><dd id="done-service"></dd></div>
+            <div><dt>Авто</dt><dd id="done-car"></dd></div>
+            <div><dt>Ім'я</dt><dd id="done-name"></dd></div>
+            <div><dt>Телефон</dt><dd id="done-phone"></dd></div>
+          </dl>
+          <p class="done-note">Адміністратор зателефонує на вказаний номер, щоб підтвердити запис. Це демо: заявка нікуди не надіслана.</p>
+          <button class="btn btn-ghost" type="button" id="again">Записати ще раз</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="sec" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx mono">07</span>
+        <h2 class="sec-title" id="contacts-title">Контакти</h2>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact">
+          <p class="contact-k">Адреса</p>
+          <p class="contact-v">вул. Прикладна, 1<br>Київ</p>
+        </div>
+        <div class="contact">
+          <p class="contact-k">Графік</p>
+          <p class="contact-v"><span class="mono">Пн–Сб: 09:00–19:00</span><br><span class="mono">Нд: вихідний</span></p>
+        </div>
+        <div class="contact">
+          <p class="contact-k">Телефон</p>
+          <p class="contact-v"><a class="mono" href="tel:+380440000000">+380 (44) 000 00 00</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo" href="#top" aria-label="ДЕМО — на початок сторінки">ДЕМО</a>
+      <nav class="foot-nav" aria-label="Навігація в підвалі">
+        <a href="#services">Послуги</a>
+        <a href="#how">Як працюємо</a>
+        <a href="#prices">Ціни</a>
+        <a href="#faq">Питання</a>
+        <a href="#booking">Запис</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> ДЕМО. Демо-сторінка: назва, контакти й ціни — плейсхолдери.</span>
+      <span>Лендінг автосервісу · приклад</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s) { return document.querySelector(s); };
+  var form = $('#booking-form');
+  var done = $('#done');
+  var dateIn = $('#f-date');
+  var timeSel = $('#f-time');
+  var phoneIn = $('#f-phone');
+
+  var SLOTS = ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00'];
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function today() { return iso(new Date()); }
+
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- errors ---------- */
+  var ERR = {
+    name: '#err-name', phone: '#err-phone', car: '#err-car',
+    service: '#err-service', date: '#err-date', time: '#err-time'
+  };
+  var CTRL = {
+    name: '#f-name', phone: '#f-phone', car: '#f-car',
+    service: '#f-service', date: '#f-date', time: '#f-time'
+  };
+
+  function setError(key, msg) {
+    var err = $(ERR[key]);
+    var el = $(CTRL[key]);
+    if (!err || !el) return;
+    if (msg) {
+      err.textContent = msg;
+      err.hidden = false;
+      el.setAttribute('aria-invalid', 'true');
+    } else {
+      err.textContent = '';
+      err.hidden = true;
+      el.removeAttribute('aria-invalid');
+    }
+  }
+
+  function clearErrors() {
+    Object.keys(ERR).forEach(function (k) { setError(k, ''); });
+  }
+
+  Object.keys(ERR).forEach(function (k) {
+    var el = $(CTRL[k]);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') setError(k, '');
+    });
+  });
+
+  /* ---------- phone mask: +380 (XX) XXX-XX-XX ---------- */
+  function fmtPhone(d) {
+    if (!d.length) return '+380 ';
+    var out = '+380 (' + d.slice(0, 2);
+    if (d.length >= 2) {
+      out += ')';
+      if (d.length > 2) out += ' ' + d.slice(2, 5);
+      if (d.length > 5) out += '-' + d.slice(5, 7);
+      if (d.length > 7) out += '-' + d.slice(7, 9);
+    }
+    return out;
+  }
+
+  function phoneDigits(str) {
+    var d = String(str).replace(/\D/g, '');
+    if (d.indexOf('380') === 0) d = d.slice(3);
+    else if (d.indexOf('80') === 0) d = d.slice(2);
+    d = d.replace(/^0+/, '');
+    return d.slice(0, 9);
+  }
+
+  phoneIn.addEventListener('input', function () {
+    phoneIn.value = fmtPhone(phoneDigits(phoneIn.value));
+    if (phoneIn.getAttribute('aria-invalid') === 'true') setError('phone', '');
+    try { phoneIn.setSelectionRange(phoneIn.value.length, phoneIn.value.length); } catch (e) {}
+  });
+
+  phoneIn.addEventListener('keydown', function (e) {
+    if (e.key !== 'Backspace' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (phoneIn.selectionStart !== phoneIn.selectionEnd) return;
+    if (phoneIn.selectionStart !== phoneIn.value.length) return;
+    var d = phoneDigits(phoneIn.value);
+    e.preventDefault();
+    if (!d.length) { phoneIn.value = ''; return; }
+    d = d.slice(0, -1);
+    phoneIn.value = fmtPhone(d);
+    try { phoneIn.setSelectionRange(phoneIn.value.length, phoneIn.value.length); } catch (err) {}
+  });
+
+  phoneIn.addEventListener('focus', function () {
+    if (!phoneIn.value.trim()) phoneIn.value = '+380 ';
+  });
+
+  phoneIn.addEventListener('blur', function () {
+    if (phoneIn.value.trim() === '+380') phoneIn.value = '';
+  });
+
+  /* ---------- date + time slots ---------- */
+  function dateProblem(d) {
+    if (!d) return '';
+    if (d < today()) return 'Ця дата вже минула — оберіть іншу';
+    if (new Date(d + 'T12:00:00').getDay() === 0) return 'Неділя — вихідний. Оберіть інший день';
+    return '';
+  }
+
+  function buildTimes() {
+    var prev = timeSel.value;
+    var d = dateIn.value;
+    var note = '';
+
+    if (d) {
+      if (d < today()) note = 'Дата вже минула';
+      else if (new Date(d + 'T12:00:00').getDay() === 0) note = 'Неділя — вихідний';
+    }
+
+    if (note) {
+      var only = document.createElement('option');
+      only.value = '';
+      only.textContent = note;
+      timeSel.innerHTML = '';
+      timeSel.appendChild(only);
+      timeSel.disabled = true;
+      timeSel.value = '';
+      return;
+    }
+
+    var now = new Date();
+    var isToday = d === today();
+    var cutoff = new Date(now.getTime() + 30 * 60000);
+    var avail = 0;
+
+    timeSel.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = 'Оберіть час';
+    timeSel.appendChild(ph);
+
+    SLOTS.forEach(function (s) {
+      var parts = s.split(':');
+      var dis = false;
+      if (isToday) {
+        var t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), +parts[0], +parts[1], 0, 0);
+        if (t <= cutoff) dis = true;
+      }
+      var o = document.createElement('option');
+      o.value = s;
+      o.textContent = dis ? s + ' — недоступно' : s;
+      o.disabled = dis;
+      timeSel.appendChild(o);
+      if (!dis) avail++;
+    });
+
+    if (!avail) {
+      var none = document.createElement('option');
+      none.value = '';
+      none.textContent = 'На сьогодні час закінчився — оберіть інший день';
+      timeSel.innerHTML = '';
+      timeSel.appendChild(none);
+      timeSel.disabled = true;
+      timeSel.value = '';
+      return;
+    }
+
+    timeSel.disabled = false;
+    if (prev) {
+      var match = Array.prototype.slice.call(timeSel.options).filter(function (o) {
+        return o.value === prev && !o.disabled;
+      })[0];
+      if (match) timeSel.value = prev;
+    }
+  }
+
+  dateIn.min = today();
+  buildTimes();
+
+  dateIn.addEventListener('change', function () {
+    var problem = dateProblem(dateIn.value);
+    setError('date', problem);
+    if (problem) setError('time', '');
+    buildTimes();
+  });
+
+  /* ---------- submit ---------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var firstBad = null;
+    function bad(key, msg) {
+      setError(key, msg);
+      if (!firstBad) firstBad = $(CTRL[key]);
+    }
+
+    var name = $('#f-name').value.trim();
+    var car = $('#f-car').value.trim();
+    var serviceSel = $('#f-service');
+    var service = serviceSel.value;
+    var d = dateIn.value;
+    var t = timeSel.value;
+
+    if (!name) bad('name', 'Вкажіть ім\'я');
+    else if (name.length < 2) bad('name', 'Ім\'я — щонайменше 2 символи');
+    else setError('name', '');
+
+    if (phoneDigits(phoneIn.value).length !== 9) bad('phone', 'Введіть номер повністю: +380 (XX) XXX-XX-XX');
+    else setError('phone', '');
+
+    if (!car) bad('car', 'Вкажіть марку й модель авто');
+    else if (car.length < 2) bad('car', 'Замало тексту — вкажіть марку й модель');
+    else setError('car', '');
+
+    if (!service) bad('service', 'Оберіть послугу зі списку');
+    else setError('service', '');
+
+    if (!d) bad('date', 'Оберіть дату');
+    else {
+      var problem = dateProblem(d);
+      if (problem) bad('date', problem);
+      else setError('date', '');
+    }
+
+    if (!t || timeSel.disabled) bad('time', 'Оберіть час візиту');
+    else setError('time', '');
+
+    if (firstBad) { firstBad.focus(); return; }
+
+    var when = new Date(d + 'T' + t + ':00');
+    var dateText;
+    try {
+      dateText = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }).format(when);
+    } catch (err) {
+      dateText = d;
+    }
+    dateText = dateText.charAt(0).toUpperCase() + dateText.slice(1);
+
+    $('#done-when').textContent = dateText + ', ' + t;
+    $('#done-service').textContent = serviceSel.options[serviceSel.selectedIndex].textContent;
+    $('#done-car').textContent = car;
+    $('#done-name').textContent = name;
+    $('#done-phone').textContent = phoneIn.value;
+
+    form.hidden = true;
+    done.hidden = false;
+    try { done.scrollIntoView({ block: 'nearest' }); } catch (err) {}
+    $('#done-title').focus();
+  });
+
+  /* ---------- reset ---------- */
+  $('#again').addEventListener('click', function () {
+    form.reset();
+    clearErrors();
+    phoneIn.value = '';
+    dateIn.min = today();
+    timeSel.disabled = false;
+    buildTimes();
+    done.hidden = true;
+    form.hidden = false;
+    $('#f-name').focus();
+  });
+})();
+</script>
+</body>
+</html>
