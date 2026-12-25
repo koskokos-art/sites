@@ -512,6 +512,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
       cx=x0+(-cw*0.62-x0)*e5; rot=-3.1-5*e5; scl=1+0.07*e5; em=.8; tr=1; moving=1;
     } else { op=0; }
 
+    if(rot<0) bot += (cw*0.5)*Math.abs(Math.sin(rot*Math.PI/180))*0.9;
     car.style.opacity=op;
     car.style.transform='translate('+(cx-cw/2)+'px,'+(bot-ch)+'px) rotate('+rot.toFixed(2)+'deg) scale('+scl.toFixed(3)+')';
 
