@@ -474,7 +474,7 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
     ctx.setTransform(dpr,0,0,dpr,0,0);
     cw=car.clientWidth; ch=car.clientHeight;
     baseCx = W>820 ? W*0.755 : W*0.5;
-    baseBot = H - Math.max(18, H*0.05);
+    baseBot = H - Math.max(30, H*0.085);
     if(reduce){ car.style.transform='translate('+(baseCx-cw/2)+'px,'+(baseBot-ch)+'px)'; }
   }
   window.addEventListener('resize',size);
