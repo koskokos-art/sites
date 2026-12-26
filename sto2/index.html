@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" media="(min-width: 821px)" href="../img/sto/car-cut-1600.webp">
 <style>
 :root{
   --paper:#FFFFFF;--card:#FFFFFF;--ink:#0C0C0E;--muted:#6A6C70;--line:rgba(12,12,14,.13);--line-2:rgba(12,12,14,.3);
@@ -60,7 +61,8 @@ p{margin:0 0 16px}
 .hero{position:relative;min-height:min(100svh,880px);background:#fff;color:var(--ink);overflow:hidden;display:flex;align-items:center}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 540px at 72% 46%,#F1F1F1 0%,rgba(255,255,255,0) 72%);pointer-events:none}
 .hero__car{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:min(44vw,620px);z-index:1;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(10,10,12,.16))}
-.hero__car>img{width:100%;display:block}
+.hero__car picture{display:block}
+.hero__car img{width:100%;height:auto;display:block}
 .wheel{position:absolute;border-radius:50%;overflow:hidden;pointer-events:none}
 .wheel img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
 .hero__fx{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -207,7 +209,10 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
 
 <section class="hero" id="top">
   <div class="hero__car" id="carWrap" aria-hidden="true">
-    <img id="car" src="../img/sto/car-cut.png" alt="">
+    <picture>
+      <source type="image/webp" srcset="../img/sto/car-cut-900.webp 900w, ../img/sto/car-cut-1600.webp 1600w" sizes="(max-width: 1080px) 40vw, 44vw">
+      <img id="car" src="../img/sto/car-cut.png" alt="" width="1200" height="639" fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="wrap hero__inner">
    <div class="hero__copy">
@@ -249,16 +254,16 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color
   <div class="wrap">
     <div class="gal">
       <figure class="shot gal__big rv" style="margin:0">
-        <img src="../img/sto/mech.webp?v=2" alt="Механік працює під капотом" loading="lazy">
+        <img src="../img/sto/mech.webp?v=2" alt="Механік працює під капотом" loading="lazy" decoding="async">
         <figcaption>Працюємо без поспіху <span>Кожен вузол — під контролем</span></figcaption>
       </figure>
       <div class="gal__col">
         <figure class="shot rv" style="margin:0;--d:80ms">
-          <img src="../img/sto/brake.webp?v=2" alt="Заміна гальмівного диска" loading="lazy">
+          <img src="../img/sto/brake.webp?v=2" alt="Заміна гальмівного диска" loading="lazy" decoding="async">
           <figcaption>Гальма <span>Замір товщини</span></figcaption>
         </figure>
         <figure class="shot rv" style="margin:0;--d:160ms">
-          <img src="../img/sto/engine.webp?v=2" alt="Диагностика двигуна" loading="lazy">
+          <img src="../img/sto/engine.webp?v=2" alt="Диагностика двигуна" loading="lazy" decoding="async">
           <figcaption>Двигун <span>Сканер і руки</span></figcaption>
         </figure>
       </div>
